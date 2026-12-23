@@ -3,62 +3,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sandelf — Agenda de Servicio Técnico</title>
+  <title>SANDELF — Servicio Técnico Especializado</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --border: #334155;
+      --bg: #070f21;
+      --bg-gradient: radial-gradient(circle at top right, #1e1342 0%, #0d1633 42%, #070f21 100%);
+      --surface: #0e1830;
+      --surface-2: #162344;
+      --border: #2a355c;
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #0ea5e9;
-      --primary-hover: #0284c7;
-      --accent: #38bdf8;
-      --pending: #f59e0b;
-      --progress: #38bdf8;
+      --muted: #a3b3cf;
+      --red: #d62828;
+      --red-hover: #b91c1c;
+      --violet: #7c3aed;
+      --violet-hover: #6d28d9;
+      --violet-soft: #a78bfa;
+      --cyan: #38bdf8;
+      --blue: #1d4ed8;
+      --diag: #f59e0b;
+      --plan: #8b5cf6;
+      --exec: #38bdf8;
       --done: #10b981;
-      --danger: #ef4444;
       --radius: 12px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
     body {
       background: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
       padding: 16px;
     }
 
-    .container { max-width: 960px; margin: 0 auto; }
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    /* Logo SVG circular fiel al PDF de SANDELF */
+    .sandelf-logo {
+      width: 82px;
+      height: 82px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 16px rgba(214, 40, 40, 0.35));
+    }
+    .sandelf-logo.sm { width: 56px; height: 56px; }
 
     /* Auth Gate */
     #auth-screen {
-      max-width: 400px;
-      margin: 12vh auto;
+      max-width: 420px;
+      margin: 8vh auto;
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 4px solid var(--red);
+      border-bottom: 4px solid var(--violet);
       border-radius: 16px;
-      padding: 32px 24px;
+      padding: 36px 26px;
       text-align: center;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
     }
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 56px; height: 56px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
-      color: #fff;
-      font-weight: 800;
-      font-size: 24px;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 20px rgba(14,165,233,0.35);
+    #auth-screen h1 {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      margin-top: 12px;
+      color: #ffffff;
     }
-    #auth-screen h1 { font-size: 22px; margin-bottom: 6px; letter-spacing: 0.3px; }
-    #auth-screen p { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    #auth-screen .subtitle {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--violet-soft);
+      text-transform: uppercase;
+      margin: 4px 0 14px;
+    }
+    #auth-screen p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+      line-height: 1.45;
+    }
 
     /* Header */
     header {
@@ -66,16 +95,37 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 16px;
+      gap: 14px;
+      background: linear-gradient(135deg, #0e1830 0%, #1a153a 100%);
+      border: 1px solid var(--border);
+      border-bottom: 3px solid var(--red);
+      border-radius: var(--radius);
+      padding: 14px 18px;
       margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
     }
-    .header-brand { display: flex; align-items: center; gap: 12px; }
-    .header-brand .brand-logo { width: 42px; height: 42px; font-size: 18px; margin-bottom: 0; border-radius: 10px; }
-    .header-brand h1 { font-size: 20px; line-height: 1.2; }
-    .header-brand span { font-size: 12px; color: var(--accent); font-weight: 500; }
-
+    .header-brand { display: flex; align-items: center; gap: 14px; }
+    .header-brand h1 {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      line-height: 1.1;
+    }
+    .header-brand span {
+      display: block;
+      font-size: 11px;
+      color: var(--violet-soft);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .header-brand small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
     .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     /* Buttons */
@@ -84,39 +134,50 @@
       border: none;
       border-radius: 8px;
       padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: background 0.15s, opacity 0.15s;
+      transition: background 0.15s, transform 0.1s;
       text-decoration: none;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
+    button:active, .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--red); color: #fff; }
+    .btn-primary:hover { background: var(--red-hover); }
+    .btn-violet { background: var(--violet); color: #fff; }
+    .btn-violet:hover { background: var(--violet-hover); }
     .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-secondary:hover { background: #273449; }
-    .btn-danger { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
-    .btn-danger:hover { background: rgba(239,68,68,0.28); }
-    .btn-wa { background: #16a34a; color: #fff; padding: 6px 10px; font-size: 12px; }
-    .btn-map { background: #0284c7; color: #fff; padding: 6px 10px; font-size: 12px; }
+    .btn-secondary:hover { background: #23335e; }
+    .btn-danger {
+      background: rgba(214, 40, 40, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(214, 40, 40, 0.45);
+    }
+    .btn-danger:hover { background: rgba(214, 40, 40, 0.35); }
+    .btn-wa { background: #16a34a; color: #fff; padding: 6px 11px; font-size: 12px; }
+    .btn-map { background: var(--violet); color: #fff; padding: 6px 11px; font-size: 12px; }
 
     /* Stats */
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
       gap: 10px;
       margin-bottom: 18px;
     }
     .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 3px solid var(--violet);
       border-radius: var(--radius);
       padding: 12px 14px;
     }
-    .stat-card .label { font-size: 12px; color: var(--muted); }
-    .stat-card .value { font-size: 22px; font-weight: 700; margin-top: 2px; }
+    .stat-card:nth-child(2) { border-top-color: var(--diag); }
+    .stat-card:nth-child(3) { border-top-color: var(--red); }
+    .stat-card:nth-child(4) { border-top-color: var(--done); }
+    .stat-card .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-card .value { font-size: 24px; font-weight: 800; margin-top: 2px; }
 
     /* Controls */
     .controls {
@@ -134,28 +195,36 @@
       font-size: 14px;
       outline: none;
     }
-    .controls input { flex: 1; min-width: 180px; }
-    .controls input:focus, .controls select:focus { border-color: var(--primary); }
+    .controls input { flex: 1; min-width: 200px; }
+    .controls input:focus, .controls select:focus { border-color: var(--violet-soft); }
 
     /* Form Panel */
     #form-panel {
       background: var(--surface);
-      border: 1px solid var(--primary);
+      border: 1px solid var(--violet);
+      border-top: 4px solid var(--red);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 20px;
       margin-bottom: 20px;
       display: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
     }
     #form-panel.open { display: block; }
-    #form-panel h2 { font-size: 16px; margin-bottom: 14px; color: var(--accent); }
+    #form-panel h2 {
+      font-size: 16px;
+      margin-bottom: 16px;
+      color: var(--violet-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
     }
     .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-group.full { grid-column: 1 / -1; }
-    .form-group label { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .form-group label { font-size: 12px; color: var(--muted); font-weight: 600; }
     .form-group input, .form-group select, .form-group textarea {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -165,25 +234,26 @@
       font-size: 14px;
       outline: none;
     }
-    .form-group textarea { resize: vertical; min-height: 70px; }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); }
-    .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .form-group textarea { resize: vertical; min-height: 75px; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--violet-soft); }
+    .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 
     /* Job Cards */
     #jobs-list { display: grid; gap: 12px; }
     .job-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
+      border-left: 5px solid var(--violet);
       border-radius: var(--radius);
       padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .job-card.status-Pendiente { border-left-color: var(--pending); }
-    .job-card.status-En\ proceso { border-left-color: var(--progress); }
-    .job-card.status-Finalizado { border-left-color: var(--done); }
+    .job-card.st-Diagnostico { border-left-color: var(--diag); }
+    .job-card.st-Plan { border-left-color: var(--violet); }
+    .job-card.st-Ejecucion { border-left-color: var(--red); }
+    .job-card.st-Finalizado { border-left-color: var(--done); }
 
     .job-top {
       display: flex;
@@ -192,8 +262,10 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .job-client { font-size: 16px; font-weight: 700; }
+    .job-client { font-size: 17px; font-weight: 800; color: #fff; }
     .job-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .badge {
       font-size: 11px;
       font-weight: 700;
@@ -202,14 +274,26 @@
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
-    .badge-Pendiente { background: rgba(245,158,11,0.18); color: #fcd34d; }
-    .badge-En\ proceso { background: rgba(56,189,248,0.18); color: #7dd3fc; }
-    .badge-Finalizado { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+    .badge-Diagnostico { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .badge-Plan { background: rgba(139, 92, 246, 0.22); color: #ddd6fe; border: 1px solid rgba(139, 92, 246, 0.4); }
+    .badge-Ejecucion { background: rgba(214, 40, 40, 0.2); color: #fca5a5; border: 1px solid rgba(214, 40, 40, 0.4); }
+    .badge-Finalizado { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .badge-gas {
+      background: rgba(124, 58, 237, 0.2);
+      color: #c4b5fd;
+      border: 1px solid rgba(167, 139, 250, 0.4);
+    }
 
-    .job-details { font-size: 14px; color: #e2e8f0; line-height: 1.45; }
-    .job-details strong { color: var(--accent); font-weight: 600; }
+    .job-area {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--violet-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .job-details { font-size: 14px; color: #e2e8f0; line-height: 1.5; }
+    .job-details strong { color: #fca5a5; font-weight: 600; }
 
-    .job-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .job-footer {
       display: flex;
       justify-content: space-between;
@@ -217,8 +301,9 @@
       flex-wrap: wrap;
       gap: 8px;
       padding-top: 10px;
-      border-top: 1px solid rgba(51,65,85,0.6);
+      border-top: 1px solid rgba(42, 53, 92, 0.85);
     }
+    .job-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     .empty-state {
       text-align: center;
@@ -229,24 +314,38 @@
       border-radius: var(--radius);
     }
 
-    /* Toast */
+    footer {
+      margin-top: 28px;
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      line-height: 1.6;
+    }
+    footer strong { color: #fff; }
+    footer a { color: var(--violet-soft); text-decoration: none; }
+
     #toast {
       position: fixed;
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: #1e293b;
+      background: var(--surface-2);
       color: #fff;
       border: 1px solid var(--border);
       padding: 10px 18px;
       border-radius: 8px;
       font-size: 13px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
       display: none;
       z-index: 999;
+      max-width: 92vw;
+      text-align: center;
     }
-    #toast.error { background: #7f1d1d; border-color: #ef4444; }
-    #toast.success { background: #064e3b; border-color: #10b981; }
+    #toast.error { background: #7f1d1d; border-color: #ef4444; color: #fee2e2; }
+    #toast.success { background: #064e3b; border-color: #10b981; color: #d1fae5; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -254,10 +353,28 @@
 
   <!-- Pantalla de inicio de sesión -->
   <div id="auth-screen">
-    <div class="brand-logo">S</div>
-    <h1>Sandelf</h1>
-    <p>Agenda de Servicio Técnico<br>Refrigeración y Lavarropas</p>
-    <button id="btn-login" class="btn-primary" style="width:100%; padding:12px;">
+    <svg class="sandelf-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Sandelf">
+      <defs>
+        <path id="topArcAuth" d="M 18,60 A 42,42 0 1,1 102,60" />
+      </defs>
+      <circle cx="60" cy="60" r="56" fill="#0d1b3e" stroke="#d62828" stroke-width="6"/>
+      <circle cx="60" cy="60" r="46" fill="#e0f2fe" stroke="#b91c1c" stroke-width="2"/>
+      <text font-size="6.4" font-weight="800" fill="#ffffff" letter-spacing="0.4">
+        <textPath href="#topArcAuth" startOffset="50%" text-anchor="middle">SERVICIO TÉCNICO DE REFRIGERACIÓN</textPath>
+      </text>
+      <!-- Copo tricolor azul / violeta / rojo -->
+      <g stroke-width="5.5" stroke-linecap="round">
+        <line x1="60" y1="22" x2="60" y2="98" stroke="#7c3aed"/>
+        <line x1="27" y1="41" x2="93" y2="79" stroke="#1d4ed8"/>
+        <line x1="93" y1="41" x2="27" y2="79" stroke="#d62828"/>
+      </g>
+      <rect x="8" y="47" width="104" height="26" rx="4" fill="#0b1530" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="60" y="65" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900" letter-spacing="1.4">SANDELF</text>
+    </svg>
+    <h1>SANDELF</h1>
+    <div class="subtitle">Servicio Técnico Especializado</div>
+    <p>Refrigeración · Climatización · Sistemas Centrales<br>Córdoba Capital · +17 años de experiencia</p>
+    <button id="btn-login" class="btn-primary" style="width:100%; padding:13px; font-size:14px;">
       Ingresar con Google
     </button>
     <p id="auth-error" style="color:#fca5a5; margin-top:14px; font-size:13px;" class="hidden"></p>
@@ -267,94 +384,140 @@
   <div id="app" class="container hidden">
     <header>
       <div class="header-brand">
-        <div class="brand-logo">S</div>
+        <svg class="sandelf-logo sm" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Sandelf">
+          <defs>
+            <path id="topArcHdr" d="M 18,60 A 42,42 0 1,1 102,60" />
+          </defs>
+          <circle cx="60" cy="60" r="56" fill="#0d1b3e" stroke="#d62828" stroke-width="6"/>
+          <circle cx="60" cy="60" r="46" fill="#e0f2fe" stroke="#b91c1c" stroke-width="2"/>
+          <text font-size="6.4" font-weight="800" fill="#ffffff" letter-spacing="0.4">
+            <textPath href="#topArcHdr" startOffset="50%" text-anchor="middle">SERVICIO TÉCNICO DE REFRIGERACIÓN</textPath>
+          </text>
+          <g stroke-width="5.5" stroke-linecap="round">
+            <line x1="60" y1="22" x2="60" y2="98" stroke="#7c3aed"/>
+            <line x1="27" y1="41" x2="93" y2="79" stroke="#1d4ed8"/>
+            <line x1="93" y1="41" x2="27" y2="79" stroke="#d62828"/>
+          </g>
+          <rect x="8" y="47" width="104" height="26" rx="4" fill="#0b1530" stroke="#ffffff" stroke-width="1.5"/>
+          <text x="60" y="65" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900" letter-spacing="1.4">SANDELF</text>
+        </svg>
         <div>
-          <h1>Sandelf</h1>
-          <span>Refrigeración y Lavarropas</span>
+          <h1>SANDELF</h1>
+          <span>Refrigeración · Climatización · Sistemas Centrales</span>
+          <small>Julio A. Roca 964, B.° Observatorio · Córdoba Capital</small>
         </div>
       </div>
       <div class="header-actions">
-        <button id="btn-toggle-form" class="btn-primary">+ Nuevo trabajo</button>
-        <button id="btn-export" class="btn-secondary">Exportar CSV</button>
+        <button id="btn-toggle-form" class="btn-primary">+ Nueva orden</button>
+        <button id="btn-export" class="btn-violet">Exportar CSV</button>
         <button id="btn-logout" class="btn-secondary">Salir</button>
       </div>
     </header>
 
     <div class="stats">
       <div class="stat-card">
-        <div class="label">Total</div>
+        <div class="label">Total órdenes</div>
         <div class="value" id="stat-total">0</div>
       </div>
       <div class="stat-card">
-        <div class="label">Pendientes</div>
-        <div class="value" style="color:var(--pending)" id="stat-pending">0</div>
+        <div class="label">01 · Diagnóstico</div>
+        <div class="value" style="color:var(--diag)" id="stat-diag">0</div>
       </div>
       <div class="stat-card">
-        <div class="label">En proceso</div>
-        <div class="value" style="color:var(--progress)" id="stat-progress">0</div>
+        <div class="label">02-03 · En proceso</div>
+        <div class="value" style="color:#fca5a5" id="stat-exec">0</div>
       </div>
       <div class="stat-card">
-        <div class="label">Finalizados</div>
+        <div class="label">04 · Verificación / OK</div>
         <div class="value" style="color:var(--done)" id="stat-done">0</div>
       </div>
     </div>
 
     <section id="form-panel">
-      <h2 id="form-title">Registrar nuevo trabajo</h2>
+      <h2 id="form-title">Registrar nueva intervención</h2>
       <form id="job-form">
         <input type="hidden" id="job-id" />
         <div class="form-grid">
           <div class="form-group">
-            <label for="cliente">Cliente *</label>
-            <input type="text" id="cliente" required placeholder="Ej: Juan Pérez" />
+            <label for="cliente">Cliente / Establecimiento *</label>
+            <input type="text" id="cliente" required placeholder="Ej: Supermercado / Juan Pérez" />
           </div>
           <div class="form-group">
             <label for="telefono">Teléfono / WhatsApp</label>
-            <input type="tel" id="telefono" placeholder="Ej: 3511234567" />
+            <input type="tel" id="telefono" placeholder="Ej: 3513166998" />
           </div>
           <div class="form-group full">
             <label for="direccion">Dirección / Ubicación</label>
-            <input type="text" id="direccion" placeholder="Ej: Av. Colón 1234, Córdoba" />
+            <input type="text" id="direccion" placeholder="Ej: Av. Colón 1234, Córdoba Capital" />
           </div>
           <div class="form-group">
-            <label for="equipo">Equipo</label>
-            <input type="text" id="equipo" placeholder="Ej: Heladera No Frost / Lavarropas Drean" />
+            <label for="area">Área de especialización</label>
+            <select id="area">
+              <option value="Refrigeración Comercial y Familiar">01 · Refrigeración Comercial y Familiar</option>
+              <option value="Refrigeración Industrial y Cámaras">02 · Refrigeración Industrial y Cámaras</option>
+              <option value="Aire Acondicionado y Centrales">03 · Aire Acondicionado y Sistemas Centrales</option>
+              <option value="Aire Acondicionado del Automotor">04 · Aire Acondicionado del Automotor</option>
+              <option value="Lavarropas Automáticos">05 · Lavarropas Automáticos</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="equipo">Equipo / Marca / Modelo</label>
+            <input type="text" id="equipo" placeholder="Ej: Split Inverter 3000F / Cámara baja temp." />
+          </div>
+          <div class="form-group">
+            <label for="refrigerante">Gas refrigerante</label>
+            <select id="refrigerante">
+              <option value="">No aplica / A definir</option>
+              <option value="R-410A">R-410A (Mezcla HFC)</option>
+              <option value="R-32">R-32 (HFC nueva generación)</option>
+              <option value="R-22">R-22 (HCFC)</option>
+              <option value="R-134a">R-134a (Comercial / Automotor)</option>
+              <option value="R-600a">R-600a (Isobutano familiar)</option>
+            </select>
           </div>
           <div class="form-group">
             <label for="fecha">Fecha</label>
             <input type="date" id="fecha" />
           </div>
           <div class="form-group">
-            <label for="estado">Estado</label>
+            <label for="estado">Etapa de trabajo</label>
             <select id="estado">
-              <option value="Pendiente">Pendiente</option>
-              <option value="En proceso">En proceso</option>
-              <option value="Finalizado">Finalizado</option>
+              <option value="Diagnóstico">01 · Diagnóstico</option>
+              <option value="Plan de intervención">02 · Plan de intervención</option>
+              <option value="Ejecución">03 · Ejecución</option>
+              <option value="Finalizado">04 · Verificación / Finalizado</option>
             </select>
           </div>
           <div class="form-group full">
-            <label for="trabajo">Falla / Trabajo realizado *</label>
-            <textarea id="trabajo" required placeholder="Describí la falla reportada o la reparación realizada..."></textarea>
+            <label for="trabajo">Falla detectada / Trabajo realizado *</label>
+            <textarea id="trabajo" required placeholder="Describí el diagnóstico, detección de pérdidas, repuestos o control de funcionamiento..."></textarea>
           </div>
         </div>
         <div class="form-actions">
           <button type="button" id="btn-cancel" class="btn-secondary">Cancelar</button>
-          <button type="submit" class="btn-primary">Guardar</button>
+          <button type="submit" id="btn-save" class="btn-primary">Guardar orden</button>
         </div>
       </form>
     </section>
 
     <div class="controls">
-      <input type="text" id="search-input" placeholder="Buscar por cliente, dirección, equipo o trabajo..." />
+      <input type="text" id="search-input" placeholder="Buscar por cliente, dirección, equipo, gas o trabajo..." />
       <select id="filter-status">
-        <option value="Todos">Todos los estados</option>
-        <option value="Pendiente">Pendientes</option>
-        <option value="En proceso">En proceso</option>
-        <option value="Finalizado">Finalizados</option>
+        <option value="Todos">Todas las etapas</option>
+        <option value="Diagnóstico">01 · Diagnóstico</option>
+        <option value="Plan de intervención">02 · Plan de intervención</option>
+        <option value="Ejecución">03 · Ejecución</option>
+        <option value="Finalizado">04 · Verificación / Finalizado</option>
       </select>
     </div>
 
     <main id="jobs-list"></main>
+
+    <footer>
+      <strong>SANDELF · Servicio Técnico Especializado</strong><br>
+      Julio A. Roca 964, B.° Observatorio, Córdoba Capital · Tel/WhatsApp: 351 316-6998 / 351 519-8123<br>
+      Instagram: <a href="https://instagram.com/sandelf_reparacion" target="_blank" rel="noopener">@sandelf_reparacion</a>
+    </footer>
   </div>
 
   <div id="toast"></div>
@@ -363,11 +526,11 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
-      getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+      getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
       getFirestore, collection, addDoc, updateDoc, deleteDoc, doc,
-      onSnapshot, query, orderBy, enableIndexedDbPersistence
+      onSnapshot, enableIndexedDbPersistence
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -391,12 +554,12 @@
     let jobs = [];
     let unsubscribe = null;
 
-    // UI Elements
     const authScreen = document.getElementById("auth-screen");
     const authError = document.getElementById("auth-error");
     const appEl = document.getElementById("app");
     const formPanel = document.getElementById("form-panel");
     const jobForm = document.getElementById("job-form");
+    const btnSave = document.getElementById("btn-save");
     const jobsList = document.getElementById("jobs-list");
     const searchInput = document.getElementById("search-input");
     const filterStatus = document.getElementById("filter-status");
@@ -406,7 +569,7 @@
       toastEl.textContent = msg;
       toastEl.className = type;
       toastEl.style.display = "block";
-      setTimeout(() => { toastEl.style.display = "none"; }, 3000);
+      setTimeout(() => { toastEl.style.display = "none"; }, 3600);
     }
 
     function esc(str) {
@@ -416,6 +579,13 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
+    }
+
+    function statusKey(estado) {
+      if (estado === "Diagnóstico" || estado === "Pendiente") return "Diagnostico";
+      if (estado === "Plan de intervención") return "Plan";
+      if (estado === "Ejecución" || estado === "En proceso") return "Ejecucion";
+      return "Finalizado";
     }
 
     function formatWaLink(phone) {
@@ -430,14 +600,29 @@
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
     }
 
-    // Auth
+    function todayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now - offset).toISOString().split("T")[0];
+    }
+
     document.getElementById("btn-login").addEventListener("click", async () => {
       authError.classList.add("hidden");
+      const provider = new GoogleAuthProvider();
       try {
-        await signInWithPopup(auth, new GoogleAuthProvider());
+        await signInWithPopup(auth, provider);
       } catch (err) {
-        authError.textContent = "Error al iniciar sesión: " + err.message;
-        authError.classList.remove("hidden");
+        if (err.code === "auth/popup-blocked" || err.code === "auth/popup-closed-by-user") {
+          try {
+            await signInWithRedirect(auth, provider);
+          } catch (e2) {
+            authError.textContent = "Error al iniciar sesión: " + e2.message;
+            authError.classList.remove("hidden");
+          }
+        } else {
+          authError.textContent = "Error al iniciar sesión: " + err.message;
+          authError.classList.remove("hidden");
+        }
       }
     });
 
@@ -450,7 +635,7 @@
         if (!unsubscribe) listenJobs();
       } else if (user) {
         signOut(auth);
-        authError.textContent = "Cuenta no autorizada para esta agenda.";
+        authError.textContent = "Cuenta no autorizada para esta agenda (" + (user.email || "") + ").";
         authError.classList.remove("hidden");
       } else {
         authScreen.classList.remove("hidden");
@@ -460,26 +645,28 @@
     });
 
     function listenJobs() {
-      const q = query(jobsCol, orderBy("fecha", "desc"));
-      unsubscribe = onSnapshot(q, (snap) => {
-        jobs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      unsubscribe = onSnapshot(jobsCol, (snap) => {
+        jobs = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => String(b.fecha || "").localeCompare(String(a.fecha || "")));
         render();
       }, (err) => {
-        showToast("Error de sincronización: " + err.message, "error");
+        showToast("Error de lectura/permisos en Firestore: " + err.message, "error");
       });
     }
 
-    // Form controls
     function openForm(job = null) {
-      document.getElementById("form-title").textContent = job ? "Editar trabajo" : "Registrar nuevo trabajo";
+      document.getElementById("form-title").textContent = job ? "Editar intervención" : "Registrar nueva intervención";
       document.getElementById("job-id").value = job ? job.id : "";
-      document.getElementById("cliente").value = job ? job.cliente : "";
-      document.getElementById("telefono").value = job ? job.telefono : "";
-      document.getElementById("direccion").value = job ? job.direccion : "";
-      document.getElementById("equipo").value = job ? job.equipo : "";
-      document.getElementById("fecha").value = job && job.fecha ? job.fecha : new Date().toISOString().split("T")[0];
-      document.getElementById("estado").value = job ? job.estado : "Pendiente";
-      document.getElementById("trabajo").value = job ? job.trabajo : "";
+      document.getElementById("cliente").value = job ? (job.cliente || "") : "";
+      document.getElementById("telefono").value = job ? (job.telefono || "") : "";
+      document.getElementById("direccion").value = job ? (job.direccion || "") : "";
+      document.getElementById("area").value = job && job.area ? job.area : "Refrigeración Comercial y Familiar";
+      document.getElementById("equipo").value = job ? (job.equipo || "") : "";
+      document.getElementById("refrigerante").value = job && job.refrigerante ? job.refrigerante : "";
+      document.getElementById("fecha").value = job && job.fecha ? job.fecha : todayISO();
+      document.getElementById("estado").value = job && job.estado ? job.estado : "Diagnóstico";
+      document.getElementById("trabajo").value = job ? (job.trabajo || "") : "";
       formPanel.classList.add("open");
       formPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
@@ -503,59 +690,74 @@
         cliente: document.getElementById("cliente").value.trim(),
         telefono: document.getElementById("telefono").value.trim(),
         direccion: document.getElementById("direccion").value.trim(),
+        area: document.getElementById("area").value,
         equipo: document.getElementById("equipo").value.trim(),
-        fecha: document.getElementById("fecha").value || new Date().toISOString().split("T")[0],
+        refrigerante: document.getElementById("refrigerante").value,
+        fecha: document.getElementById("fecha").value || todayISO(),
         estado: document.getElementById("estado").value,
         trabajo: document.getElementById("trabajo").value.trim(),
         actualizado: new Date().toISOString()
       };
 
+      btnSave.disabled = true;
+      btnSave.textContent = "Guardando...";
       try {
         if (id) {
           await updateDoc(doc(db, "trabajos_sandelf", id), data);
-          showToast("Trabajo actualizado");
+          showToast("Orden actualizada");
         } else {
           await addDoc(jobsCol, data);
-          showToast("Trabajo guardado en la nube");
+          showToast("Orden guardada en la nube");
         }
         closeForm();
       } catch (err) {
-        showToast("Error al guardar: " + err.message, "error");
+        if (String(err.code).includes("permission-denied") || String(err.message).includes("permissions")) {
+          showToast("Permiso denegado en Firestore: revisá que las Reglas usen .lower() == 'arielsoldado8@gmail.com'", "error");
+        } else {
+          showToast("Error al guardar: " + err.message, "error");
+        }
+      } finally {
+        btnSave.disabled = false;
+        btnSave.textContent = "Guardar orden";
       }
     });
 
-    // Render
     function render() {
       const q = searchInput.value.trim().toLowerCase();
       const status = filterStatus.value;
 
       document.getElementById("stat-total").textContent = jobs.length;
-      document.getElementById("stat-pending").textContent = jobs.filter(j => j.estado === "Pendiente").length;
-      document.getElementById("stat-progress").textContent = jobs.filter(j => j.estado === "En proceso").length;
-      document.getElementById("stat-done").textContent = jobs.filter(j => j.estado === "Finalizado").length;
+      document.getElementById("stat-diag").textContent = jobs.filter(j => statusKey(j.estado) === "Diagnostico").length;
+      document.getElementById("stat-exec").textContent = jobs.filter(j => statusKey(j.estado) === "Plan" || statusKey(j.estado) === "Ejecucion").length;
+      document.getElementById("stat-done").textContent = jobs.filter(j => statusKey(j.estado) === "Finalizado").length;
 
       const filtered = jobs.filter(j => {
         const matchStatus = status === "Todos" || j.estado === status;
-        const text = `${j.cliente} ${j.telefono} ${j.direccion} ${j.equipo} ${j.trabajo}`.toLowerCase();
+        const text = `${j.cliente || ""} ${j.telefono || ""} ${j.direccion || ""} ${j.area || ""} ${j.equipo || ""} ${j.refrigerante || ""} ${j.trabajo || ""}`.toLowerCase();
         return matchStatus && (!q || text.includes(q));
       });
 
       if (!filtered.length) {
-        jobsList.innerHTML = `<div class="empty-state">No hay trabajos para mostrar con ese filtro.</div>`;
+        jobsList.innerHTML = `<div class="empty-state">No hay órdenes registradas con ese filtro.</div>`;
         return;
       }
 
       jobsList.innerHTML = filtered.map(j => {
+        const sk = statusKey(j.estado);
         const wa = formatWaLink(j.telefono);
         const maps = formatMapsLink(j.direccion);
         return `
-          <article class="job-card status-${esc(j.estado)}">
+          <article class="job-card st-${sk}">
             <div class="job-top">
               <div>
+                ${j.area ? `<div class="job-area">${esc(j.area)}</div>` : ""}
                 <div class="job-client">${esc(j.cliente)}</div>
                 <div class="job-meta">${esc(j.fecha || "Sin fecha")}${j.equipo ? " • " + esc(j.equipo) : ""}</div>
               </div>
-              <span class="badge badge-${esc(j.estado)}">${esc(j.estado)}</span>
+              <div class="badges">
+                ${j.refrigerante ? `<span class="badge badge-gas">${esc(j.refrigerante)}</span>` : ""}
+                <span class="badge badge-${sk}">${esc(j.estado)}</span>
+              </div>
             </div>
             <div class="job-details">
               ${j.direccion ? `<div><strong>Ubicación:</strong> ${esc(j.direccion)}</div>` : ""}
@@ -584,10 +786,10 @@
 
       jobsList.querySelectorAll(".btn-del").forEach(btn => {
         btn.addEventListener("click", async () => {
-          if (!confirm("¿Eliminar este registro?")) return;
+          if (!confirm("¿Eliminar esta orden?")) return;
           try {
             await deleteDoc(doc(db, "trabajos_sandelf", btn.dataset.id));
-            showToast("Registro eliminado");
+            showToast("Orden eliminada");
           } catch (err) {
             showToast("Error al eliminar: " + err.message, "error");
           }
@@ -598,18 +800,17 @@
     searchInput.addEventListener("input", render);
     filterStatus.addEventListener("change", render);
 
-    // Export CSV
     document.getElementById("btn-export").addEventListener("click", () => {
       if (!jobs.length) return showToast("No hay datos para exportar", "error");
-      const headers = ["Fecha", "Cliente", "Teléfono", "Dirección", "Equipo", "Estado", "Trabajo"];
-      const rows = jobs.map(j => [j.fecha, j.cliente, j.telefono, j.direccion, j.equipo, j.estado, j.trabajo]
+      const headers = ["Fecha", "Cliente", "Teléfono", "Dirección", "Área", "Equipo", "Gas", "Estado", "Trabajo"];
+      const rows = jobs.map(j => [j.fecha, j.cliente, j.telefono, j.direccion, j.area || "", j.equipo, j.refrigerante || "", j.estado, j.trabajo]
         .map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
       const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `sandelf_agenda_${new Date().toISOString().split("T")[0]}.csv`;
+      a.download = `sandelf_ordenes_${todayISO()}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     });
