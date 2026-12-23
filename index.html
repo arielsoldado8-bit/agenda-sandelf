@@ -163,4 +163,456 @@
       padding: 10px;
       border-radius: 8px;
       font-size: 14px;
-      outline
+      outline: none;
+    }
+    .form-group textarea { resize: vertical; min-height: 70px; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); }
+    .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+
+    /* Job Cards */
+    #jobs-list { display: grid; gap: 12px; }
+    .job-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .job-card.status-Pendiente { border-left-color: var(--pending); }
+    .job-card.status-En\ proceso { border-left-color: var(--progress); }
+    .job-card.status-Finalizado { border-left-color: var(--done); }
+
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .job-client { font-size: 16px; font-weight: 700; }
+    .job-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .badge-Pendiente { background: rgba(245,158,11,0.18); color: #fcd34d; }
+    .badge-En\ proceso { background: rgba(56,189,248,0.18); color: #7dd3fc; }
+    .badge-Finalizado { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+
+    .job-details { font-size: 14px; color: #e2e8f0; line-height: 1.45; }
+    .job-details strong { color: var(--accent); font-weight: 600; }
+
+    .job-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .job-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(51,65,85,0.6);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      display: none;
+      z-index: 999;
+    }
+    #toast.error { background: #7f1d1d; border-color: #ef4444; }
+    #toast.success { background: #064e3b; border-color: #10b981; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla de inicio de sesión -->
+  <div id="auth-screen">
+    <div class="brand-logo">S</div>
+    <h1>Sandelf</h1>
+    <p>Agenda de Servicio Técnico<br>Refrigeración y Lavarropas</p>
+    <button id="btn-login" class="btn-primary" style="width:100%; padding:12px;">
+      Ingresar con Google
+    </button>
+    <p id="auth-error" style="color:#fca5a5; margin-top:14px; font-size:13px;" class="hidden"></p>
+  </div>
+
+  <!-- Aplicación principal -->
+  <div id="app" class="container hidden">
+    <header>
+      <div class="header-brand">
+        <div class="brand-logo">S</div>
+        <div>
+          <h1>Sandelf</h1>
+          <span>Refrigeración y Lavarropas</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-toggle-form" class="btn-primary">+ Nuevo trabajo</button>
+        <button id="btn-export" class="btn-secondary">Exportar CSV</button>
+        <button id="btn-logout" class="btn-secondary">Salir</button>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="label">Total</div>
+        <div class="value" id="stat-total">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Pendientes</div>
+        <div class="value" style="color:var(--pending)" id="stat-pending">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">En proceso</div>
+        <div class="value" style="color:var(--progress)" id="stat-progress">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Finalizados</div>
+        <div class="value" style="color:var(--done)" id="stat-done">0</div>
+      </div>
+    </div>
+
+    <section id="form-panel">
+      <h2 id="form-title">Registrar nuevo trabajo</h2>
+      <form id="job-form">
+        <input type="hidden" id="job-id" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="cliente">Cliente *</label>
+            <input type="text" id="cliente" required placeholder="Ej: Juan Pérez" />
+          </div>
+          <div class="form-group">
+            <label for="telefono">Teléfono / WhatsApp</label>
+            <input type="tel" id="telefono" placeholder="Ej: 3511234567" />
+          </div>
+          <div class="form-group full">
+            <label for="direccion">Dirección / Ubicación</label>
+            <input type="text" id="direccion" placeholder="Ej: Av. Colón 1234, Córdoba" />
+          </div>
+          <div class="form-group">
+            <label for="equipo">Equipo</label>
+            <input type="text" id="equipo" placeholder="Ej: Heladera No Frost / Lavarropas Drean" />
+          </div>
+          <div class="form-group">
+            <label for="fecha">Fecha</label>
+            <input type="date" id="fecha" />
+          </div>
+          <div class="form-group">
+            <label for="estado">Estado</label>
+            <select id="estado">
+              <option value="Pendiente">Pendiente</option>
+              <option value="En proceso">En proceso</option>
+              <option value="Finalizado">Finalizado</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="trabajo">Falla / Trabajo realizado *</label>
+            <textarea id="trabajo" required placeholder="Describí la falla reportada o la reparación realizada..."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="btn-cancel" class="btn-secondary">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="controls">
+      <input type="text" id="search-input" placeholder="Buscar por cliente, dirección, equipo o trabajo..." />
+      <select id="filter-status">
+        <option value="Todos">Todos los estados</option>
+        <option value="Pendiente">Pendientes</option>
+        <option value="En proceso">En proceso</option>
+        <option value="Finalizado">Finalizados</option>
+      </select>
+    </div>
+
+    <main id="jobs-list"></main>
+  </div>
+
+  <div id="toast"></div>
+
+  <!-- Firebase SDK (modular) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, updateDoc, deleteDoc, doc,
+      onSnapshot, query, orderBy, enableIndexedDbPersistence
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD8zyLtxnR7AXksjF8F5uy8JM1Bh69_yUU",
+      authDomain: "sandelf-1b3ca.firebaseapp.com",
+      projectId: "sandelf-1b3ca",
+      storageBucket: "sandelf-1b3ca.firebasestorage.app",
+      messagingSenderId: "814123228742",
+      appId: "1:814123228742:web:aeca2e2dac671db7bdb447",
+      measurementId: "G-7W8N7PZ9ET"
+    };
+
+    const ALLOWED_EMAIL = "arielsoldado8@gmail.com";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    enableIndexedDbPersistence(db).catch(() => {});
+
+    const jobsCol = collection(db, "trabajos_sandelf");
+    let jobs = [];
+    let unsubscribe = null;
+
+    // UI Elements
+    const authScreen = document.getElementById("auth-screen");
+    const authError = document.getElementById("auth-error");
+    const appEl = document.getElementById("app");
+    const formPanel = document.getElementById("form-panel");
+    const jobForm = document.getElementById("job-form");
+    const jobsList = document.getElementById("jobs-list");
+    const searchInput = document.getElementById("search-input");
+    const filterStatus = document.getElementById("filter-status");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg, type = "success") {
+      toastEl.textContent = msg;
+      toastEl.className = type;
+      toastEl.style.display = "block";
+      setTimeout(() => { toastEl.style.display = "none"; }, 3000);
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatWaLink(phone) {
+      const clean = String(phone || "").replace(/\D/g, "");
+      if (!clean) return "";
+      const full = clean.startsWith("54") ? clean : `549${clean}`;
+      return `https://wa.me/${full}`;
+    }
+
+    function formatMapsLink(address) {
+      if (!address) return "";
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+    }
+
+    // Auth
+    document.getElementById("btn-login").addEventListener("click", async () => {
+      authError.classList.add("hidden");
+      try {
+        await signInWithPopup(auth, new GoogleAuthProvider());
+      } catch (err) {
+        authError.textContent = "Error al iniciar sesión: " + err.message;
+        authError.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("btn-logout").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+      if (user && (user.email || "").toLowerCase() === ALLOWED_EMAIL) {
+        authScreen.classList.add("hidden");
+        appEl.classList.remove("hidden");
+        if (!unsubscribe) listenJobs();
+      } else if (user) {
+        signOut(auth);
+        authError.textContent = "Cuenta no autorizada para esta agenda.";
+        authError.classList.remove("hidden");
+      } else {
+        authScreen.classList.remove("hidden");
+        appEl.classList.add("hidden");
+        if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+      }
+    });
+
+    function listenJobs() {
+      const q = query(jobsCol, orderBy("fecha", "desc"));
+      unsubscribe = onSnapshot(q, (snap) => {
+        jobs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        render();
+      }, (err) => {
+        showToast("Error de sincronización: " + err.message, "error");
+      });
+    }
+
+    // Form controls
+    function openForm(job = null) {
+      document.getElementById("form-title").textContent = job ? "Editar trabajo" : "Registrar nuevo trabajo";
+      document.getElementById("job-id").value = job ? job.id : "";
+      document.getElementById("cliente").value = job ? job.cliente : "";
+      document.getElementById("telefono").value = job ? job.telefono : "";
+      document.getElementById("direccion").value = job ? job.direccion : "";
+      document.getElementById("equipo").value = job ? job.equipo : "";
+      document.getElementById("fecha").value = job && job.fecha ? job.fecha : new Date().toISOString().split("T")[0];
+      document.getElementById("estado").value = job ? job.estado : "Pendiente";
+      document.getElementById("trabajo").value = job ? job.trabajo : "";
+      formPanel.classList.add("open");
+      formPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function closeForm() {
+      jobForm.reset();
+      document.getElementById("job-id").value = "";
+      formPanel.classList.remove("open");
+    }
+
+    document.getElementById("btn-toggle-form").addEventListener("click", () => {
+      if (formPanel.classList.contains("open")) closeForm();
+      else openForm();
+    });
+    document.getElementById("btn-cancel").addEventListener("click", closeForm);
+
+    jobForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("job-id").value;
+      const data = {
+        cliente: document.getElementById("cliente").value.trim(),
+        telefono: document.getElementById("telefono").value.trim(),
+        direccion: document.getElementById("direccion").value.trim(),
+        equipo: document.getElementById("equipo").value.trim(),
+        fecha: document.getElementById("fecha").value || new Date().toISOString().split("T")[0],
+        estado: document.getElementById("estado").value,
+        trabajo: document.getElementById("trabajo").value.trim(),
+        actualizado: new Date().toISOString()
+      };
+
+      try {
+        if (id) {
+          await updateDoc(doc(db, "trabajos_sandelf", id), data);
+          showToast("Trabajo actualizado");
+        } else {
+          await addDoc(jobsCol, data);
+          showToast("Trabajo guardado en la nube");
+        }
+        closeForm();
+      } catch (err) {
+        showToast("Error al guardar: " + err.message, "error");
+      }
+    });
+
+    // Render
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const status = filterStatus.value;
+
+      document.getElementById("stat-total").textContent = jobs.length;
+      document.getElementById("stat-pending").textContent = jobs.filter(j => j.estado === "Pendiente").length;
+      document.getElementById("stat-progress").textContent = jobs.filter(j => j.estado === "En proceso").length;
+      document.getElementById("stat-done").textContent = jobs.filter(j => j.estado === "Finalizado").length;
+
+      const filtered = jobs.filter(j => {
+        const matchStatus = status === "Todos" || j.estado === status;
+        const text = `${j.cliente} ${j.telefono} ${j.direccion} ${j.equipo} ${j.trabajo}`.toLowerCase();
+        return matchStatus && (!q || text.includes(q));
+      });
+
+      if (!filtered.length) {
+        jobsList.innerHTML = `<div class="empty-state">No hay trabajos para mostrar con ese filtro.</div>`;
+        return;
+      }
+
+      jobsList.innerHTML = filtered.map(j => {
+        const wa = formatWaLink(j.telefono);
+        const maps = formatMapsLink(j.direccion);
+        return `
+          <article class="job-card status-${esc(j.estado)}">
+            <div class="job-top">
+              <div>
+                <div class="job-client">${esc(j.cliente)}</div>
+                <div class="job-meta">${esc(j.fecha || "Sin fecha")}${j.equipo ? " • " + esc(j.equipo) : ""}</div>
+              </div>
+              <span class="badge badge-${esc(j.estado)}">${esc(j.estado)}</span>
+            </div>
+            <div class="job-details">
+              ${j.direccion ? `<div><strong>Ubicación:</strong> ${esc(j.direccion)}</div>` : ""}
+              <div><strong>Trabajo:</strong> ${esc(j.trabajo)}</div>
+            </div>
+            <div class="job-footer">
+              <div class="job-links">
+                ${wa ? `<a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+                ${maps ? `<a class="btn btn-map" href="${maps}" target="_blank" rel="noopener">Maps</a>` : ""}
+              </div>
+              <div class="job-links">
+                <button class="btn-secondary btn-edit" data-id="${esc(j.id)}" style="padding:6px 10px; font-size:12px;">Editar</button>
+                <button class="btn-danger btn-del" data-id="${esc(j.id)}" style="padding:6px 10px; font-size:12px;">Eliminar</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      jobsList.querySelectorAll(".btn-edit").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const found = jobs.find(x => x.id === btn.dataset.id);
+          if (found) openForm(found);
+        });
+      });
+
+      jobsList.querySelectorAll(".btn-del").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("¿Eliminar este registro?")) return;
+          try {
+            await deleteDoc(doc(db, "trabajos_sandelf", btn.dataset.id));
+            showToast("Registro eliminado");
+          } catch (err) {
+            showToast("Error al eliminar: " + err.message, "error");
+          }
+        });
+      });
+    }
+
+    searchInput.addEventListener("input", render);
+    filterStatus.addEventListener("change", render);
+
+    // Export CSV
+    document.getElementById("btn-export").addEventListener("click", () => {
+      if (!jobs.length) return showToast("No hay datos para exportar", "error");
+      const headers = ["Fecha", "Cliente", "Teléfono", "Dirección", "Equipo", "Estado", "Trabajo"];
+      const rows = jobs.map(j => [j.fecha, j.cliente, j.telefono, j.direccion, j.equipo, j.estado, j.trabajo]
+        .map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
+      const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sandelf_agenda_${new Date().toISOString().split("T")[0]}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
