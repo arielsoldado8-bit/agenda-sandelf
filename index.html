@@ -43,7 +43,6 @@
 
     .container { max-width: 1000px; margin: 0 auto; }
 
-    /* Logo real de Sandelf */
     .sandelf-logo-img {
       width: 96px;
       height: 96px;
@@ -60,7 +59,6 @@
       border-width: 2.5px;
     }
 
-    /* Auth Gate */
     #auth-screen {
       max-width: 420px;
       margin: 8vh auto;
@@ -95,7 +93,6 @@
       line-height: 1.45;
     }
 
-    /* Header */
     header {
       display: flex;
       flex-wrap: wrap;
@@ -111,12 +108,7 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
     }
     .header-brand { display: flex; align-items: center; gap: 14px; }
-    .header-brand h1 {
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 1.2px;
-      line-height: 1.1;
-    }
+    .header-brand h1 { font-size: 22px; font-weight: 900; letter-spacing: 1.2px; line-height: 1.1; }
     .header-brand span {
       display: block;
       font-size: 11px;
@@ -126,15 +118,9 @@
       text-transform: uppercase;
       margin-top: 2px;
     }
-    .header-brand small {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .header-brand small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
     .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    /* Buttons */
     button, .btn {
       cursor: pointer;
       border: none;
@@ -164,8 +150,8 @@
     .btn-danger:hover { background: rgba(214, 40, 40, 0.35); }
     .btn-wa { background: #16a34a; color: #fff; padding: 6px 11px; font-size: 12px; }
     .btn-map { background: var(--violet); color: #fff; padding: 6px 11px; font-size: 12px; }
+    .btn-budget { background: #0ea5e9; color: #fff; padding: 6px 11px; font-size: 12px; }
 
-    /* Stats */
     .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -185,13 +171,7 @@
     .stat-card .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
     .stat-card .value { font-size: 24px; font-weight: 800; margin-top: 2px; }
 
-    /* Controls */
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
     .controls input, .controls select {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -204,7 +184,6 @@
     .controls input { flex: 1; min-width: 200px; }
     .controls input:focus, .controls select:focus { border-color: var(--violet-soft); }
 
-    /* Form Panel */
     #form-panel {
       background: var(--surface);
       border: 1px solid var(--violet);
@@ -223,11 +202,7 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-group.full { grid-column: 1 / -1; }
     .form-group label { font-size: 12px; color: var(--muted); font-weight: 600; }
@@ -242,9 +217,20 @@
     }
     .form-group textarea { resize: vertical; min-height: 75px; }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--violet-soft); }
+    .budget-total-box {
+      background: rgba(124, 58, 237, 0.16);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #ddd6fe;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
     .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 
-    /* Job Cards */
     #jobs-list { display: grid; gap: 12px; }
     .job-card {
       background: var(--surface);
@@ -261,13 +247,7 @@
     .job-card.st-Ejecucion { border-left-color: var(--red); }
     .job-card.st-Finalizado { border-left-color: var(--done); }
 
-    .job-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
     .job-client { font-size: 17px; font-weight: 800; color: #fff; }
     .job-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
@@ -284,19 +264,10 @@
     .badge-Plan { background: rgba(139, 92, 246, 0.22); color: #ddd6fe; border: 1px solid rgba(139, 92, 246, 0.4); }
     .badge-Ejecucion { background: rgba(214, 40, 40, 0.2); color: #fca5a5; border: 1px solid rgba(214, 40, 40, 0.4); }
     .badge-Finalizado { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
-    .badge-gas {
-      background: rgba(124, 58, 237, 0.2);
-      color: #c4b5fd;
-      border: 1px solid rgba(167, 139, 250, 0.4);
-    }
+    .badge-gas { background: rgba(124, 58, 237, 0.2); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.4); }
+    .badge-price { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
 
-    .job-area {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--violet-soft);
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
+    .job-area { font-size: 12px; font-weight: 700; color: var(--violet-soft); text-transform: uppercase; letter-spacing: 0.3px; }
     .job-details { font-size: 14px; color: #e2e8f0; line-height: 1.5; }
     .job-details strong { color: #fca5a5; font-weight: 600; }
 
@@ -357,9 +328,8 @@
 </head>
 <body>
 
-  <!-- Pantalla de inicio de sesión -->
   <div id="auth-screen">
-    <img src="logo.jpg" alt="Logo Sandelf" class="sandelf-logo-img" />
+    <img src="logo.jpg.png" alt="Logo Sandelf" class="sandelf-logo-img" />
     <h1>SANDELF</h1>
     <div class="subtitle">Servicio Técnico Especializado</div>
     <p>Refrigeración · Climatización · Sistemas Centrales<br>Córdoba Capital · +17 años de experiencia</p>
@@ -369,11 +339,10 @@
     <p id="auth-error" style="color:#fca5a5; margin-top:14px; font-size:13px;" class="hidden"></p>
   </div>
 
-  <!-- Aplicación principal -->
   <div id="app" class="container hidden">
     <header>
       <div class="header-brand">
-        <img src="logo.jpg" alt="Logo Sandelf" class="sandelf-logo-img sm" />
+        <img src="logo.jpg.png" alt="Logo Sandelf" class="sandelf-logo-img sm" />
         <div>
           <h1>SANDELF</h1>
           <span>Refrigeración · Climatización · Sistemas Centrales</span>
@@ -381,7 +350,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <button id="btn-toggle-form" class="btn-primary">+ Nueva orden</button>
+        <button id="btn-toggle-form" class="btn-primary">+ Nueva orden / Presupuesto</button>
         <button id="btn-export" class="btn-violet">Exportar CSV</button>
         <button id="btn-logout" class="btn-secondary">Salir</button>
       </div>
@@ -407,7 +376,7 @@
     </div>
 
     <section id="form-panel">
-      <h2 id="form-title">Registrar nueva intervención</h2>
+      <h2 id="form-title">Registrar nueva intervención / presupuesto</h2>
       <form id="job-form">
         <input type="hidden" id="job-id" />
         <div class="form-grid">
@@ -461,6 +430,20 @@
               <option value="Finalizado">04 · Verificación / Finalizado</option>
             </select>
           </div>
+          <div class="form-group">
+            <label for="mano_obra">Mano de obra ($)</label>
+            <input type="number" id="mano_obra" min="0" step="100" placeholder="0" />
+          </div>
+          <div class="form-group">
+            <label for="materiales">Repuestos / Materiales ($)</label>
+            <input type="number" id="materiales" min="0" step="100" placeholder="0" />
+          </div>
+          <div class="form-group full">
+            <div class="budget-total-box">
+              <span>TOTAL PRESUPUESTO</span>
+              <span id="total-preview">$0</span>
+            </div>
+          </div>
           <div class="form-group full">
             <label for="trabajo">Falla detectada / Trabajo realizado *</label>
             <textarea id="trabajo" required placeholder="Describí el diagnóstico, detección de pérdidas, repuestos o control de funcionamiento..."></textarea>
@@ -495,7 +478,6 @@
 
   <div id="toast"></div>
 
-  <!-- Firebase SDK (modular) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
@@ -537,6 +519,9 @@
     const searchInput = document.getElementById("search-input");
     const filterStatus = document.getElementById("filter-status");
     const toastEl = document.getElementById("toast");
+    const manoObraEl = document.getElementById("mano_obra");
+    const materialesEl = document.getElementById("materiales");
+    const totalPreviewEl = document.getElementById("total-preview");
 
     function showToast(msg, type = "success") {
       toastEl.textContent = msg;
@@ -554,6 +539,17 @@
         .replace(/'/g, "&#039;");
     }
 
+    function money(n) {
+      return "$" + Number(n || 0).toLocaleString("es-AR");
+    }
+
+    function updateTotalPreview() {
+      const total = Number(manoObraEl.value || 0) + Number(materialesEl.value || 0);
+      totalPreviewEl.textContent = money(total);
+    }
+    manoObraEl.addEventListener("input", updateTotalPreview);
+    materialesEl.addEventListener("input", updateTotalPreview);
+
     function statusKey(estado) {
       if (estado === "Diagnóstico" || estado === "Pendiente") return "Diagnostico";
       if (estado === "Plan de intervención") return "Plan";
@@ -561,11 +557,13 @@
       return "Finalizado";
     }
 
-    function formatWaLink(phone) {
+    function formatWaLink(phone, text = "") {
       const clean = String(phone || "").replace(/\D/g, "");
       if (!clean) return "";
       const full = clean.startsWith("54") ? clean : `549${clean}`;
-      return `https://wa.me/${full}`;
+      return text
+        ? `https://wa.me/${full}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/${full}`;
     }
 
     function formatMapsLink(address) {
@@ -629,7 +627,7 @@
     }
 
     function openForm(job = null) {
-      document.getElementById("form-title").textContent = job ? "Editar intervención" : "Registrar nueva intervención";
+      document.getElementById("form-title").textContent = job ? "Editar intervención / presupuesto" : "Registrar nueva intervención / presupuesto";
       document.getElementById("job-id").value = job ? job.id : "";
       document.getElementById("cliente").value = job ? (job.cliente || "") : "";
       document.getElementById("telefono").value = job ? (job.telefono || "") : "";
@@ -639,7 +637,10 @@
       document.getElementById("refrigerante").value = job && job.refrigerante ? job.refrigerante : "";
       document.getElementById("fecha").value = job && job.fecha ? job.fecha : todayISO();
       document.getElementById("estado").value = job && job.estado ? job.estado : "Diagnóstico";
+      manoObraEl.value = job && job.mano_obra ? job.mano_obra : "";
+      materialesEl.value = job && job.materiales ? job.materiales : "";
       document.getElementById("trabajo").value = job ? (job.trabajo || "") : "";
+      updateTotalPreview();
       formPanel.classList.add("open");
       formPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
@@ -647,6 +648,7 @@
     function closeForm() {
       jobForm.reset();
       document.getElementById("job-id").value = "";
+      updateTotalPreview();
       formPanel.classList.remove("open");
     }
 
@@ -659,6 +661,8 @@
     jobForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const id = document.getElementById("job-id").value;
+      const mano_obra = Number(manoObraEl.value || 0);
+      const materiales = Number(materialesEl.value || 0);
       const data = {
         cliente: document.getElementById("cliente").value.trim(),
         telefono: document.getElementById("telefono").value.trim(),
@@ -668,6 +672,9 @@
         refrigerante: document.getElementById("refrigerante").value,
         fecha: document.getElementById("fecha").value || todayISO(),
         estado: document.getElementById("estado").value,
+        mano_obra,
+        materiales,
+        total: mano_obra + materiales,
         trabajo: document.getElementById("trabajo").value.trim(),
         actualizado: new Date().toISOString()
       };
@@ -695,6 +702,23 @@
       }
     });
 
+    function buildBudgetText(j) {
+      const mo = Number(j.mano_obra || 0);
+      const mat = Number(j.materiales || 0);
+      const tot = Number(j.total || (mo + mat));
+      return [
+        `PRESUPUESTO — SANDELF Servicio Técnico`,
+        `Cliente: ${j.cliente || "-"}`,
+        j.equipo ? `Equipo: ${j.equipo}` : "",
+        j.refrigerante ? `Refrigerante: ${j.refrigerante}` : "",
+        `Detalle: ${j.trabajo || "-"}`,
+        mo ? `Mano de obra: ${money(mo)}` : "",
+        mat ? `Repuestos / Materiales: ${money(mat)}` : "",
+        `TOTAL: ${money(tot)}`,
+        `Julio A. Roca 964, B.° Observatorio · Córdoba`
+      ].filter(Boolean).join("\n");
+    }
+
     function render() {
       const q = searchInput.value.trim().toLowerCase();
       const status = filterStatus.value;
@@ -717,7 +741,9 @@
 
       jobsList.innerHTML = filtered.map(j => {
         const sk = statusKey(j.estado);
+        const total = Number(j.total || (Number(j.mano_obra || 0) + Number(j.materiales || 0)));
         const wa = formatWaLink(j.telefono);
+        const waBudget = formatWaLink(j.telefono, buildBudgetText(j));
         const maps = formatMapsLink(j.direccion);
         return `
           <article class="job-card st-${sk}">
@@ -728,6 +754,7 @@
                 <div class="job-meta">${esc(j.fecha || "Sin fecha")}${j.equipo ? " • " + esc(j.equipo) : ""}</div>
               </div>
               <div class="badges">
+                ${total > 0 ? `<span class="badge badge-price">${money(total)}</span>` : ""}
                 ${j.refrigerante ? `<span class="badge badge-gas">${esc(j.refrigerante)}</span>` : ""}
                 <span class="badge badge-${sk}">${esc(j.estado)}</span>
               </div>
@@ -739,6 +766,7 @@
             <div class="job-footer">
               <div class="job-links">
                 ${wa ? `<a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+                ${waBudget ? `<a class="btn btn-budget" href="${waBudget}" target="_blank" rel="noopener">Presupuesto WA</a>` : ""}
                 ${maps ? `<a class="btn btn-map" href="${maps}" target="_blank" rel="noopener">Maps</a>` : ""}
               </div>
               <div class="job-links">
@@ -775,9 +803,12 @@
 
     document.getElementById("btn-export").addEventListener("click", () => {
       if (!jobs.length) return showToast("No hay datos para exportar", "error");
-      const headers = ["Fecha", "Cliente", "Teléfono", "Dirección", "Área", "Equipo", "Gas", "Estado", "Trabajo"];
-      const rows = jobs.map(j => [j.fecha, j.cliente, j.telefono, j.direccion, j.area || "", j.equipo, j.refrigerante || "", j.estado, j.trabajo]
-        .map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
+      const headers = ["Fecha", "Cliente", "Teléfono", "Dirección", "Área", "Equipo", "Gas", "Estado", "Mano de obra", "Materiales", "Total", "Trabajo"];
+      const rows = jobs.map(j => [
+        j.fecha, j.cliente, j.telefono, j.direccion, j.area || "", j.equipo,
+        j.refrigerante || "", j.estado, j.mano_obra || 0, j.materiales || 0,
+        j.total || (Number(j.mano_obra || 0) + Number(j.materiales || 0)), j.trabajo
+      ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
       const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
