@@ -6,30 +6,37 @@
   <meta name="theme-color" content="#d62828" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="logo.jpg.png" />
   <link rel="apple-touch-icon" href="logo.jpg.png" />
   <title>SANDELF — Servicio Técnico Especializado</title>
   <style>
     :root {
-      --bg: #070f21;
-      --bg-gradient: radial-gradient(circle at top right, #1e1342 0%, #0d1633 42%, #070f21 100%);
-      --surface: #0e1830;
-      --surface-2: #162344;
-      --border: #2a355c;
-      --text: #f8fafc;
-      --muted: #a3b3cf;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
       --red: #d62828;
       --red-hover: #b91c1c;
-      --violet: #7c3aed;
-      --violet-hover: #6d28d9;
-      --violet-soft: #a78bfa;
-      --diag: #f59e0b;
-      --plan: #8b5cf6;
-      --exec: #38bdf8;
-      --done: #10b981;
+      --violet: #6d28d9;
+      --violet-hover: #5b21b6;
+      --violet-soft: #ede9fe;
+      --diag: #d97706;
+      --diag-bg: #fef3c7;
+      --plan: #6d28d9;
+      --plan-bg: #ede9fe;
+      --exec: #dc2626;
+      --exec-bg: #fee2e2;
+      --done: #059669;
+      --done-bg: #d1fae5;
       --radius: 12px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
 
     * {
@@ -41,8 +48,6 @@
 
     body {
       background: var(--bg);
-      background-image: var(--bg-gradient);
-      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
       padding: 16px;
@@ -51,18 +56,18 @@
     .container { max-width: 1000px; margin: 0 auto; }
 
     .sandelf-logo-img {
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--red);
-      box-shadow: 0 6px 18px rgba(214, 40, 40, 0.35);
-      background: #0e1830;
+      box-shadow: 0 4px 14px rgba(214, 40, 40, 0.22);
+      background: #ffffff;
       flex-shrink: 0;
     }
     .sandelf-logo-img.sm {
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       border-width: 2.5px;
     }
 
@@ -71,15 +76,14 @@
       margin: 8vh auto;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--red);
-      border-bottom: 4px solid var(--violet);
+      border-top: 5px solid var(--red);
       border-radius: 16px;
       padding: 36px 26px;
       text-align: center;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+      box-shadow: var(--shadow-md);
     }
-    #auth-screen h1 { font-size: 27px; font-weight: 900; letter-spacing: 1.5px; margin-top: 14px; color: #ffffff; }
-    #auth-screen .subtitle { font-size: 12px; font-weight: 700; letter-spacing: 0.8px; color: var(--violet-soft); text-transform: uppercase; margin: 4px 0 14px; }
+    #auth-screen h1 { font-size: 26px; font-weight: 900; letter-spacing: 1.5px; margin-top: 14px; color: var(--text); }
+    #auth-screen .subtitle { font-size: 12px; font-weight: 700; letter-spacing: 0.8px; color: var(--violet); text-transform: uppercase; margin: 4px 0 14px; }
     #auth-screen p { color: var(--muted); font-size: 14px; margin-bottom: 24px; line-height: 1.45; }
 
     header {
@@ -88,18 +92,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      background: linear-gradient(135deg, #0e1830 0%, #1a153a 100%);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-bottom: 3px solid var(--red);
+      border-bottom: 4px solid var(--red);
       border-radius: var(--radius);
       padding: 14px 18px;
       margin-bottom: 18px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--shadow);
     }
     .header-brand { display: flex; align-items: center; gap: 14px; }
-    .header-brand h1 { font-size: 22px; font-weight: 900; letter-spacing: 1.2px; line-height: 1.1; }
-    .header-brand span { display: block; font-size: 11px; color: var(--violet-soft); font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-top: 2px; }
-    .header-brand small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .header-brand h1 { font-size: 22px; font-weight: 900; letter-spacing: 1.2px; line-height: 1.1; color: var(--text); }
+    .header-brand span { display: block; font-size: 11px; color: var(--violet); font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-top: 2px; }
+    .header-brand small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
     .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     button, .btn {
@@ -121,23 +125,32 @@
     .btn-primary:hover { background: var(--red-hover); }
     .btn-violet { background: var(--violet); color: #fff; }
     .btn-violet:hover { background: var(--violet-hover); }
-    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-secondary:hover { background: #23335e; }
-    .btn-danger { background: rgba(214, 40, 40, 0.18); color: #fca5a5; border: 1px solid rgba(214, 40, 40, 0.45); }
-    .btn-danger:hover { background: rgba(214, 40, 40, 0.35); }
-    .btn-wa { background: #16a34a; color: #fff; padding: 6px 11px; font-size: 12px; }
-    .btn-map { background: var(--violet); color: #fff; padding: 6px 11px; font-size: 12px; }
-    .btn-pdf { background: #d62828; color: #fff; padding: 6px 11px; font-size: 12px; }
-    .btn-pdf:hover { background: #b91c1c; }
+    .btn-secondary { background: var(--surface-2); color: var(--text-soft); border: 1px solid var(--border-strong); }
+    .btn-secondary:hover { background: #e2e8f0; }
+    .btn-danger { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-wa { background: #16a34a; color: #fff; padding: 7px 12px; font-size: 12px; }
+    .btn-wa:hover { background: #15803d; }
+    .btn-map { background: #f1f5f9; color: var(--violet); border: 1px solid #ddd6fe; padding: 7px 12px; font-size: 12px; }
+    .btn-map:hover { background: #ede9fe; }
+    .btn-pdf { background: var(--red); color: #fff; padding: 7px 12px; font-size: 12px; }
+    .btn-pdf:hover { background: var(--red-hover); }
 
     /* Stats & Finanzas */
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 12px; }
-    .stat-card { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--violet); border-radius: var(--radius); padding: 12px 14px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--violet);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
     .stat-card:nth-child(2) { border-top-color: var(--diag); }
     .stat-card:nth-child(3) { border-top-color: var(--red); }
     .stat-card:nth-child(4) { border-top-color: var(--done); }
-    .stat-card .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
-    .stat-card .value { font-size: 23px; font-weight: 800; margin-top: 2px; }
+    .stat-card .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600; }
+    .stat-card .value { font-size: 24px; font-weight: 800; margin-top: 2px; color: var(--text); }
 
     .finance-bar {
       display: grid;
@@ -146,71 +159,131 @@
       margin-bottom: 18px;
     }
     .finance-card {
-      background: linear-gradient(135deg, #0e1830 0%, #19133a 100%);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--done);
+      border-left: 5px solid var(--done);
       border-radius: var(--radius);
-      padding: 12px 16px;
+      padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      box-shadow: var(--shadow);
     }
     .finance-card.pending { border-left-color: var(--diag); }
-    .finance-card .f-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
-    .finance-card .f-val { font-size: 20px; font-weight: 900; color: #6ee7b7; }
-    .finance-card.pending .f-val { color: #fcd34d; }
+    .finance-card .f-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700; }
+    .finance-card .f-val { font-size: 22px; font-weight: 900; color: var(--done); margin-top: 2px; }
+    .finance-card.pending .f-val { color: var(--diag); }
 
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-    .controls input, .controls select { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 14px; outline: none; }
+    /* Pestañas para dividir Presupuestos / En proceso vs Trabajos Finalizados */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--text-soft);
+      border: none;
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--red);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+    }
+    .tab-btn.active.done-tab {
+      color: var(--done);
+    }
+    .tab-count {
+      background: #cbd5e1;
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .tab-btn.active .tab-count { background: #fee2e2; color: var(--red); }
+    .tab-btn.active.done-tab .tab-count { background: var(--done-bg); color: var(--done); }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .controls input, .controls select {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
     .controls input { flex: 1; min-width: 200px; }
-    .controls input:focus, .controls select:focus { border-color: var(--violet-soft); }
+    .controls input:focus, .controls select:focus { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12); }
 
     #form-panel {
       background: var(--surface);
-      border: 1px solid var(--violet);
+      border: 1px solid var(--border-strong);
       border-top: 4px solid var(--red);
       border-radius: var(--radius);
       padding: 20px;
       margin-bottom: 20px;
       display: none;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      box-shadow: var(--shadow-md);
     }
     #form-panel.open { display: block; }
-    #form-panel h2 { font-size: 16px; margin-bottom: 16px; color: var(--violet-soft); text-transform: uppercase; letter-spacing: 0.5px; }
+    #form-panel h2 { font-size: 15px; margin-bottom: 16px; color: var(--violet); text-transform: uppercase; letter-spacing: 0.5px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-group.full { grid-column: 1 / -1; }
-    .form-group label { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .form-group input, .form-group select, .form-group textarea { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 10px; border-radius: 8px; font-size: 14px; outline: none; }
+    .form-group label { font-size: 12px; color: var(--text-soft); font-weight: 700; }
+    .form-group input, .form-group select, .form-group textarea {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
     .form-group textarea { resize: vertical; min-height: 75px; }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--violet-soft); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--violet);
+      background: #ffffff;
+    }
 
     .budget-total-box {
-      background: rgba(124, 58, 237, 0.16);
-      border: 1px solid rgba(167, 139, 250, 0.45);
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
       border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 14px;
+      padding: 12px 14px;
+      font-size: 14.5px;
       font-weight: 800;
-      color: #ddd6fe;
+      color: var(--violet);
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
       align-items: center;
       justify-content: space-between;
     }
-    .photo-preview-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 6px;
-    }
+    .photo-preview-wrap { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
     .photo-thumb {
       width: 72px;
       height: 72px;
       object-fit: cover;
       border-radius: 8px;
-      border: 1px solid var(--violet-soft);
+      border: 1px solid var(--border-strong);
       cursor: pointer;
     }
     .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
@@ -225,30 +298,31 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      box-shadow: var(--shadow);
     }
     .job-card.st-Diagnostico { border-left-color: var(--diag); }
-    .job-card.st-Plan { border-left-color: var(--violet); }
-    .job-card.st-Ejecucion { border-left-color: var(--red); }
+    .job-card.st-Plan { border-left-color: var(--plan); }
+    .job-card.st-Ejecucion { border-left-color: var(--exec); }
     .job-card.st-Finalizado { border-left-color: var(--done); }
 
     .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
-    .job-client { font-size: 17px; font-weight: 800; color: #fff; }
-    .job-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .job-client { font-size: 17px; font-weight: 800; color: var(--text); }
+    .job-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 
     .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.4px; }
-    .badge-Diagnostico { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
-    .badge-Plan { background: rgba(139, 92, 246, 0.22); color: #ddd6fe; border: 1px solid rgba(139, 92, 246, 0.4); }
-    .badge-Ejecucion { background: rgba(214, 40, 40, 0.2); color: #fca5a5; border: 1px solid rgba(214, 40, 40, 0.4); }
-    .badge-Finalizado { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
-    .badge-gas { background: rgba(124, 58, 237, 0.2); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.4); }
-    .badge-price { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
-    .badge-debt { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }
-    .badge-warranty { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.3px; }
+    .badge-Diagnostico { background: var(--diag-bg); color: #92400e; }
+    .badge-Plan { background: var(--plan-bg); color: #5b21b6; }
+    .badge-Ejecucion { background: var(--exec-bg); color: #991b1b; }
+    .badge-Finalizado { background: var(--done-bg); color: #065f46; }
+    .badge-gas { background: #ede9fe; color: #5b21b6; }
+    .badge-price { background: #d1fae5; color: #065f46; }
+    .badge-debt { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .badge-warranty { background: #e0f2fe; color: #0369a1; }
 
-    .job-area { font-size: 12px; font-weight: 700; color: var(--violet-soft); text-transform: uppercase; letter-spacing: 0.3px; }
-    .job-details { font-size: 14px; color: #e2e8f0; line-height: 1.5; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .job-details strong { color: #fca5a5; font-weight: 600; }
+    .job-area { font-size: 11.5px; font-weight: 700; color: var(--violet); text-transform: uppercase; letter-spacing: 0.3px; }
+    .job-details { font-size: 14px; color: var(--text-soft); line-height: 1.5; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .job-details strong { color: var(--text); font-weight: 700; }
 
     .job-footer {
       display: flex;
@@ -257,43 +331,57 @@
       flex-wrap: wrap;
       gap: 8px;
       padding-top: 10px;
-      border-top: 1px solid rgba(42, 53, 92, 0.85);
+      border-top: 1px solid var(--border);
     }
     .job-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-    .empty-state { text-align: center; padding: 40px 20px; color: var(--muted); background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); }
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+    }
 
-    footer { margin-top: 28px; padding: 16px; text-align: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); line-height: 1.6; }
-    footer strong { color: #fff; }
-    footer a { color: var(--violet-soft); text-decoration: none; }
+    footer {
+      margin-top: 28px;
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border-strong);
+      line-height: 1.6;
+    }
+    footer strong { color: var(--text); }
+    footer a { color: var(--violet); text-decoration: none; font-weight: 600; }
 
     #toast {
       position: fixed;
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--surface-2);
+      background: #0f172a;
       color: #fff;
-      border: 1px solid var(--border);
       padding: 10px 18px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.3);
       display: none;
       z-index: 999;
       max-width: 92vw;
       text-align: center;
     }
-    #toast.error { background: #7f1d1d; border-color: #ef4444; color: #fee2e2; }
-    #toast.success { background: #064e3b; border-color: #10b981; color: #d1fae5; }
+    #toast.error { background: #b91c1c; }
+    #toast.success { background: #047857; }
     .hidden { display: none !important; }
 
     /* ===== MODAL VISTA PREVIA PDF ===== */
     #pdf-modal {
       position: fixed;
       inset: 0;
-      background: rgba(5, 10, 24, 0.88);
+      background: rgba(15, 23, 42, 0.72);
       z-index: 2000;
       overflow-y: auto;
       padding: 20px 12px;
@@ -312,6 +400,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 14px;
+      box-shadow: var(--shadow-md);
     }
     .pdf-sheet {
       max-width: 794px;
@@ -320,7 +409,7 @@
       color: #0f172a;
       border-radius: 8px;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
     .pdf-header {
       background: #0b1630;
@@ -387,7 +476,7 @@
     <button id="btn-login" class="btn-primary" style="width:100%; padding:13px; font-size:14px;">
       Ingresar con Google
     </button>
-    <p id="auth-error" style="color:#fca5a5; margin-top:14px; font-size:13px;" class="hidden"></p>
+    <p id="auth-error" style="color:#b91c1c; margin-top:14px; font-size:13px;" class="hidden"></p>
   </div>
 
   <div id="app" class="container hidden">
@@ -418,10 +507,10 @@
       </div>
       <div class="stat-card">
         <div class="label">02-03 · En proceso</div>
-        <div class="value" style="color:#fca5a5" id="stat-exec">0</div>
+        <div class="value" style="color:var(--red)" id="stat-exec">0</div>
       </div>
       <div class="stat-card">
-        <div class="label">04 · Verificación / OK</div>
+        <div class="label">04 · Finalizados</div>
         <div class="value" style="color:var(--done)" id="stat-done">0</div>
       </div>
     </div>
@@ -526,7 +615,7 @@
           <div class="form-group full">
             <div class="budget-total-box">
               <span>TOTAL: <strong id="total-preview">$0</strong></span>
-              <span style="color:#fde68a;">SALDO: <strong id="saldo-preview">$0</strong></span>
+              <span style="color:#b45309;">SALDO: <strong id="saldo-preview">$0</strong></span>
             </div>
           </div>
           <div class="form-group full">
@@ -549,14 +638,23 @@
       </form>
     </section>
 
+    <!-- Selector de vista: Presupuestos / En proceso vs Trabajos Finalizados -->
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tab-active">
+        Presupuestos / En proceso <span class="tab-count" id="count-active">0</span>
+      </button>
+      <button type="button" class="tab-btn done-tab" id="tab-done">
+        Trabajos Finalizados <span class="tab-count" id="count-done">0</span>
+      </button>
+    </div>
+
     <div class="controls">
       <input type="text" id="search-input" placeholder="Buscar por cliente, dirección, equipo, gas o trabajo..." />
-      <select id="filter-status">
+      <select id="filter-substatus">
         <option value="Todos">Todas las etapas</option>
         <option value="Diagnóstico">01 · Diagnóstico</option>
         <option value="Plan de intervención">02 · Plan de intervención</option>
         <option value="Ejecución">03 · Ejecución</option>
-        <option value="Finalizado">04 · Verificación / Finalizado</option>
       </select>
     </div>
 
@@ -572,7 +670,7 @@
   <!-- Vista previa e impresión del Presupuesto en PDF -->
   <div id="pdf-modal">
     <div class="pdf-toolbar">
-      <span style="font-size:13px; font-weight:700; color:#e2e8f0;">Vista previa de Presupuesto PDF</span>
+      <span style="font-size:13px; font-weight:700; color:var(--text);">Vista previa de Presupuesto PDF</span>
       <div style="display:flex; gap:8px;">
         <button id="btn-print-pdf" class="btn-primary">Guardar PDF / Imprimir</button>
         <button id="btn-close-pdf" class="btn-secondary">Cerrar</button>
@@ -614,6 +712,7 @@
     let jobs = [];
     let unsubscribe = null;
     let currentFotoBase64 = "";
+    let activeTab = "active"; // "active" | "done"
 
     const authScreen = document.getElementById("auth-screen");
     const authError = document.getElementById("auth-error");
@@ -623,7 +722,9 @@
     const btnSave = document.getElementById("btn-save");
     const jobsList = document.getElementById("jobs-list");
     const searchInput = document.getElementById("search-input");
-    const filterStatus = document.getElementById("filter-status");
+    const filterSubStatus = document.getElementById("filter-substatus");
+    const tabActiveBtn = document.getElementById("tab-active");
+    const tabDoneBtn = document.getElementById("tab-done");
     const toastEl = document.getElementById("toast");
     const manoObraEl = document.getElementById("mano_obra");
     const materialesEl = document.getElementById("materiales");
@@ -635,6 +736,22 @@
     const fotoContainer = document.getElementById("foto-preview-container");
     const pdfModal = document.getElementById("pdf-modal");
     const pdfContent = document.getElementById("pdf-content");
+
+    tabActiveBtn.addEventListener("click", () => {
+      activeTab = "active";
+      tabActiveBtn.classList.add("active");
+      tabDoneBtn.classList.remove("active");
+      filterSubStatus.classList.remove("hidden");
+      render();
+    });
+
+    tabDoneBtn.addEventListener("click", () => {
+      activeTab = "done";
+      tabDoneBtn.classList.add("active");
+      tabActiveBtn.classList.remove("active");
+      filterSubStatus.classList.add("hidden");
+      render();
+    });
 
     function showToast(msg, type = "success") {
       toastEl.textContent = msg;
@@ -667,7 +784,6 @@
     materialesEl.addEventListener("input", updateTotalPreview);
     senaEl.addEventListener("input", updateTotalPreview);
 
-    // Compresión automática de imagen para guardarla liviana en Firestore
     fotoInput.addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -983,13 +1099,19 @@
 
     function render() {
       const q = searchInput.value.trim().toLowerCase();
-      const status = filterStatus.value;
+      const subStatus = filterSubStatus.value;
       const currentMonth = todayISO().slice(0, 7);
+
+      const activeJobs = jobs.filter(j => statusKey(j.estado) !== "Finalizado");
+      const doneJobs = jobs.filter(j => statusKey(j.estado) === "Finalizado");
 
       document.getElementById("stat-total").textContent = jobs.length;
       document.getElementById("stat-diag").textContent = jobs.filter(j => statusKey(j.estado) === "Diagnostico").length;
       document.getElementById("stat-exec").textContent = jobs.filter(j => statusKey(j.estado) === "Plan" || statusKey(j.estado) === "Ejecucion").length;
-      document.getElementById("stat-done").textContent = jobs.filter(j => statusKey(j.estado) === "Finalizado").length;
+      document.getElementById("stat-done").textContent = doneJobs.length;
+
+      document.getElementById("count-active").textContent = activeJobs.length;
+      document.getElementById("count-done").textContent = doneJobs.length;
 
       const facturadoMes = jobs
         .filter(j => String(j.fecha || "").startsWith(currentMonth))
@@ -1004,14 +1126,15 @@
       document.getElementById("fin-month").textContent = money(facturadoMes);
       document.getElementById("fin-pending").textContent = money(pendienteCobro);
 
-      const filtered = jobs.filter(j => {
-        const matchStatus = status === "Todos" || j.estado === status;
+      const baseList = activeTab === "done" ? doneJobs : activeJobs;
+      const filtered = baseList.filter(j => {
+        const matchSub = activeTab === "done" || subStatus === "Todos" || j.estado === subStatus;
         const text = `${j.cliente || ""} ${j.telefono || ""} ${j.direccion || ""} ${j.area || ""} ${j.equipo || ""} ${j.refrigerante || ""} ${j.trabajo || ""}`.toLowerCase();
-        return matchStatus && (!q || text.includes(q));
+        return matchSub && (!q || text.includes(q));
       });
 
       if (!filtered.length) {
-        jobsList.innerHTML = `<div class="empty-state">No hay órdenes registradas con ese filtro.</div>`;
+        jobsList.innerHTML = `<div class="empty-state">${activeTab === "done" ? "Todavía no hay trabajos finalizados con ese filtro." : "No hay presupuestos ni órdenes en proceso con ese filtro."}</div>`;
         return;
       }
 
@@ -1090,7 +1213,7 @@
     }
 
     searchInput.addEventListener("input", render);
-    filterStatus.addEventListener("change", render);
+    filterSubStatus.addEventListener("change", render);
 
     document.getElementById("btn-export").addEventListener("click", () => {
       if (!jobs.length) return showToast("No hay datos para exportar", "error");
