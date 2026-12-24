@@ -3,26 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#d62828" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="logo.jpg.png" />
+  <link rel="apple-touch-icon" href="logo.jpg.png" />
   <title>SANDELF — Servicio Técnico Especializado</title>
   <style>
     :root {
-      --bg: #070f21;
-      --bg-gradient: radial-gradient(circle at top right, #1e1342 0%, #0d1633 42%, #070f21 100%);
-      --surface: #0e1830;
-      --surface-2: #162344;
-      --border: #2a355c;
-      --text: #f8fafc;
-      --muted: #a3b3cf;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
       --red: #d62828;
       --red-hover: #b91c1c;
-      --violet: #7c3aed;
-      --violet-hover: #6d28d9;
-      --violet-soft: #a78bfa;
-      --diag: #f59e0b;
-      --plan: #8b5cf6;
-      --exec: #38bdf8;
-      --done: #10b981;
+      --violet: #6d28d9;
+      --violet-hover: #5b21b6;
+      --diag: #d97706;
+      --diag-bg: #fef3c7;
+      --plan: #6d28d9;
+      --plan-bg: #ede9fe;
+      --exec: #dc2626;
+      --exec-bg: #fee2e2;
+      --done: #059669;
+      --done-bg: #d1fae5;
       --radius: 12px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
 
     * {
@@ -34,8 +47,6 @@
 
     body {
       background: var(--bg);
-      background-image: var(--bg-gradient);
-      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
       padding: 16px;
@@ -44,18 +55,18 @@
     .container { max-width: 1000px; margin: 0 auto; }
 
     .sandelf-logo-img {
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--red);
-      box-shadow: 0 6px 18px rgba(214, 40, 40, 0.35);
-      background: #0e1830;
+      box-shadow: 0 4px 14px rgba(214, 40, 40, 0.22);
+      background: #ffffff;
       flex-shrink: 0;
     }
     .sandelf-logo-img.sm {
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       border-width: 2.5px;
     }
 
@@ -64,34 +75,15 @@
       margin: 8vh auto;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--red);
-      border-bottom: 4px solid var(--violet);
+      border-top: 5px solid var(--red);
       border-radius: 16px;
       padding: 36px 26px;
       text-align: center;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+      box-shadow: var(--shadow-md);
     }
-    #auth-screen h1 {
-      font-size: 27px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      margin-top: 14px;
-      color: #ffffff;
-    }
-    #auth-screen .subtitle {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      color: var(--violet-soft);
-      text-transform: uppercase;
-      margin: 4px 0 14px;
-    }
-    #auth-screen p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 24px;
-      line-height: 1.45;
-    }
+    #auth-screen h1 { font-size: 26px; font-weight: 900; letter-spacing: 1.5px; margin-top: 14px; color: var(--text); }
+    #auth-screen .subtitle { font-size: 12px; font-weight: 700; letter-spacing: 0.8px; color: var(--violet); text-transform: uppercase; margin: 4px 0 14px; }
+    #auth-screen p { color: var(--muted); font-size: 14px; margin-bottom: 24px; line-height: 1.45; }
 
     header {
       display: flex;
@@ -99,26 +91,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      background: linear-gradient(135deg, #0e1830 0%, #1a153a 100%);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-bottom: 3px solid var(--red);
+      border-bottom: 4px solid var(--red);
       border-radius: var(--radius);
       padding: 14px 18px;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
     }
     .header-brand { display: flex; align-items: center; gap: 14px; }
-    .header-brand h1 { font-size: 22px; font-weight: 900; letter-spacing: 1.2px; line-height: 1.1; }
-    .header-brand span {
-      display: block;
-      font-size: 11px;
-      color: var(--violet-soft);
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-    .header-brand small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .header-brand h1 { font-size: 22px; font-weight: 900; letter-spacing: 1.2px; line-height: 1.1; color: var(--text); }
+    .header-brand span { display: block; font-size: 11px; color: var(--violet); font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-top: 2px; }
+    .header-brand small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
     .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     button, .btn {
@@ -136,45 +120,133 @@
       text-decoration: none;
     }
     button:active, .btn:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-primary { background: var(--red); color: #fff; }
     .btn-primary:hover { background: var(--red-hover); }
     .btn-violet { background: var(--violet); color: #fff; }
     .btn-violet:hover { background: var(--violet-hover); }
-    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-secondary:hover { background: #23335e; }
-    .btn-danger {
-      background: rgba(214, 40, 40, 0.18);
-      color: #fca5a5;
-      border: 1px solid rgba(214, 40, 40, 0.45);
-    }
-    .btn-danger:hover { background: rgba(214, 40, 40, 0.35); }
-    .btn-wa { background: #16a34a; color: #fff; padding: 6px 11px; font-size: 12px; }
-    .btn-map { background: var(--violet); color: #fff; padding: 6px 11px; font-size: 12px; }
-    .btn-budget { background: #0ea5e9; color: #fff; padding: 6px 11px; font-size: 12px; }
+    .btn-secondary { background: var(--surface-2); color: var(--text-soft); border: 1px solid var(--border-strong); }
+    .btn-secondary:hover { background: #e2e8f0; }
+    .btn-danger { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-wa { background: #16a34a; color: #fff; padding: 7px 12px; font-size: 12px; }
+    .btn-wa:hover { background: #15803d; }
+    .btn-map { background: #f1f5f9; color: var(--violet); border: 1px solid #ddd6fe; padding: 7px 12px; font-size: 12px; }
+    .btn-map:hover { background: #ede9fe; }
+    .btn-pdf { background: var(--red); color: #fff; padding: 7px 12px; font-size: 12px; }
+    .btn-pdf:hover { background: var(--red-hover); }
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
-    }
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
     .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-top: 3px solid var(--violet);
       border-radius: var(--radius);
       padding: 12px 14px;
+      box-shadow: var(--shadow);
     }
     .stat-card:nth-child(2) { border-top-color: var(--diag); }
     .stat-card:nth-child(3) { border-top-color: var(--red); }
     .stat-card:nth-child(4) { border-top-color: var(--done); }
-    .stat-card .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
-    .stat-card .value { font-size: 24px; font-weight: 800; margin-top: 2px; }
+    .stat-card .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600; }
+    .stat-card .value { font-size: 24px; font-weight: 800; margin-top: 2px; color: var(--text); }
 
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-    .controls input, .controls select {
+    /* Bloque financiero con botón para ocultar/mostrar */
+    .finance-wrapper {
+      margin-bottom: 18px;
+    }
+    .finance-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .finance-header span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .finance-toggle-btn {
+      padding: 5px 11px;
+      font-size: 12px;
+      background: var(--surface);
+      color: var(--text-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+    }
+    .finance-toggle-btn:hover { background: #e2e8f0; }
+
+    .finance-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .finance-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-left: 5px solid var(--done);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+    .finance-card.pending { border-left-color: var(--diag); }
+    .finance-card .f-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700; }
+    .finance-card .f-val { font-size: 22px; font-weight: 900; color: var(--done); margin-top: 2px; }
+    .finance-card.pending .f-val { color: var(--diag); }
+
+    /* Pestañas */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--text-soft);
+      border: none;
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--red);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+    }
+    .tab-btn.active.done-tab { color: var(--done); }
+    .tab-count {
+      background: #cbd5e1;
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .tab-btn.active .tab-count { background: #fee2e2; color: var(--red); }
+    .tab-btn.active.done-tab .tab-count { background: var(--done-bg); color: var(--done); }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .controls input, .controls select {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
       color: var(--text);
       padding: 10px 12px;
       border-radius: 8px;
@@ -182,33 +254,27 @@
       outline: none;
     }
     .controls input { flex: 1; min-width: 200px; }
-    .controls input:focus, .controls select:focus { border-color: var(--violet-soft); }
+    .controls input:focus, .controls select:focus { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12); }
 
     #form-panel {
       background: var(--surface);
-      border: 1px solid var(--violet);
+      border: 1px solid var(--border-strong);
       border-top: 4px solid var(--red);
       border-radius: var(--radius);
       padding: 20px;
       margin-bottom: 20px;
       display: none;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      box-shadow: var(--shadow-md);
     }
     #form-panel.open { display: block; }
-    #form-panel h2 {
-      font-size: 16px;
-      margin-bottom: 16px;
-      color: var(--violet-soft);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
+    #form-panel h2 { font-size: 15px; margin-bottom: 16px; color: var(--violet); text-transform: uppercase; letter-spacing: 0.5px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-group.full { grid-column: 1 / -1; }
-    .form-group label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .form-group label { font-size: 12px; color: var(--text-soft); font-weight: 700; }
     .form-group input, .form-group select, .form-group textarea {
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       color: var(--text);
       padding: 10px;
       border-radius: 8px;
@@ -216,19 +282,36 @@
       outline: none;
     }
     .form-group textarea { resize: vertical; min-height: 75px; }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--violet-soft); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--violet);
+      background: #ffffff;
+    }
+
     .budget-total-box {
-      background: rgba(124, 58, 237, 0.16);
-      border: 1px solid rgba(167, 139, 250, 0.45);
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
       border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 15px;
+      padding: 12px 14px;
+      font-size: 14.5px;
       font-weight: 800;
-      color: #ddd6fe;
+      color: var(--violet);
       display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
       align-items: center;
       justify-content: space-between;
     }
+    .photo-preview-wrap { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+    .photo-thumb {
+      width: 76px;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid var(--border-strong);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .photo-thumb:hover { transform: scale(1.04); border-color: var(--violet); }
     .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 
     #jobs-list { display: grid; gap: 12px; }
@@ -241,35 +324,31 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      box-shadow: var(--shadow);
     }
     .job-card.st-Diagnostico { border-left-color: var(--diag); }
-    .job-card.st-Plan { border-left-color: var(--violet); }
-    .job-card.st-Ejecucion { border-left-color: var(--red); }
+    .job-card.st-Plan { border-left-color: var(--plan); }
+    .job-card.st-Ejecucion { border-left-color: var(--exec); }
     .job-card.st-Finalizado { border-left-color: var(--done); }
 
     .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
-    .job-client { font-size: 17px; font-weight: 800; color: #fff; }
-    .job-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .job-client { font-size: 17px; font-weight: 800; color: var(--text); }
+    .job-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 
     .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-    .badge-Diagnostico { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
-    .badge-Plan { background: rgba(139, 92, 246, 0.22); color: #ddd6fe; border: 1px solid rgba(139, 92, 246, 0.4); }
-    .badge-Ejecucion { background: rgba(214, 40, 40, 0.2); color: #fca5a5; border: 1px solid rgba(214, 40, 40, 0.4); }
-    .badge-Finalizado { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
-    .badge-gas { background: rgba(124, 58, 237, 0.2); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.4); }
-    .badge-price { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.3px; }
+    .badge-Diagnostico { background: var(--diag-bg); color: #92400e; }
+    .badge-Plan { background: var(--plan-bg); color: #5b21b6; }
+    .badge-Ejecucion { background: var(--exec-bg); color: #991b1b; }
+    .badge-Finalizado { background: var(--done-bg); color: #065f46; }
+    .badge-gas { background: #ede9fe; color: #5b21b6; }
+    .badge-price { background: #d1fae5; color: #065f46; }
+    .badge-debt { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .badge-warranty { background: #e0f2fe; color: #0369a1; }
 
-    .job-area { font-size: 12px; font-weight: 700; color: var(--violet-soft); text-transform: uppercase; letter-spacing: 0.3px; }
-    .job-details { font-size: 14px; color: #e2e8f0; line-height: 1.5; }
-    .job-details strong { color: #fca5a5; font-weight: 600; }
+    .job-area { font-size: 11.5px; font-weight: 700; color: var(--violet); text-transform: uppercase; letter-spacing: 0.3px; }
+    .job-details { font-size: 14px; color: var(--text-soft); line-height: 1.5; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .job-details strong { color: var(--text); font-weight: 700; }
 
     .job-footer {
       display: flex;
@@ -278,7 +357,7 @@
       flex-wrap: wrap;
       gap: 8px;
       padding-top: 10px;
-      border-top: 1px solid rgba(42, 53, 92, 0.85);
+      border-top: 1px solid var(--border);
     }
     .job-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
@@ -287,7 +366,7 @@
       padding: 40px 20px;
       color: var(--muted);
       background: var(--surface);
-      border: 1px dashed var(--border);
+      border: 1px dashed var(--border-strong);
       border-radius: var(--radius);
     }
 
@@ -297,33 +376,148 @@
       text-align: center;
       font-size: 12px;
       color: var(--muted);
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-strong);
       line-height: 1.6;
     }
-    footer strong { color: #fff; }
-    footer a { color: var(--violet-soft); text-decoration: none; }
+    footer strong { color: var(--text); }
+    footer a { color: var(--violet); text-decoration: none; font-weight: 600; }
 
     #toast {
       position: fixed;
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--surface-2);
+      background: #0f172a;
       color: #fff;
-      border: 1px solid var(--border);
       padding: 10px 18px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.3);
       display: none;
-      z-index: 999;
+      z-index: 9999;
       max-width: 92vw;
       text-align: center;
     }
-    #toast.error { background: #7f1d1d; border-color: #ef4444; color: #fee2e2; }
-    #toast.success { background: #064e3b; border-color: #10b981; color: #d1fae5; }
+    #toast.error { background: #b91c1c; }
+    #toast.success { background: #047857; }
     .hidden { display: none !important; }
+
+    /* ===== VISOR MODAL DE FOTOS (LIGHTBOX) ===== */
+    #photo-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.9);
+      z-index: 3000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 14px;
+    }
+    #photo-modal.open { display: flex; }
+    #photo-modal img {
+      max-width: 96vw;
+      max-height: 78vh;
+      border-radius: 10px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      background: #fff;
+    }
+    .photo-modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* ===== MODAL VISTA PREVIA PDF ===== */
+    #pdf-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 2000;
+      overflow-y: auto;
+      padding: 20px 12px;
+      display: none;
+    }
+    #pdf-modal.open { display: block; }
+    .pdf-toolbar {
+      max-width: 794px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow-md);
+    }
+    .pdf-sheet {
+      max-width: 794px;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .pdf-header {
+      background: #0b1630;
+      color: #ffffff;
+      padding: 26px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 6px solid #d62828;
+    }
+    .pdf-brand { display: flex; align-items: center; gap: 16px; }
+    .pdf-logo { width: 78px; height: 78px; border-radius: 50%; object-fit: cover; border: 3px solid #d62828; background: #fff; }
+    .pdf-brand h2 { font-size: 26px; font-weight: 900; letter-spacing: 1.5px; margin: 0; }
+    .pdf-brand .pdf-sub { font-size: 11px; color: #c4b5fd; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; margin-top: 2px; }
+    .pdf-brand .pdf-contact { font-size: 11px; color: #cbd5e1; margin-top: 6px; line-height: 1.45; }
+    .pdf-doc-info { text-align: right; }
+    .pdf-doc-info .pdf-tag { display: inline-block; background: #7c3aed; color: #ffffff; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 6px; letter-spacing: 1px; text-transform: uppercase; }
+    .pdf-doc-info .pdf-num { font-size: 14px; font-weight: 800; margin-top: 8px; }
+    .pdf-doc-info .pdf-date { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+
+    .pdf-body { padding: 28px 32px; }
+    .pdf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+    .pdf-box { border: 1px solid #cbd5e1; border-left: 4px solid #7c3aed; border-radius: 6px; padding: 12px 14px; background: #f8fafc; }
+    .pdf-box.red-accent { border-left-color: #d62828; }
+    .pdf-box h4 { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: #64748b; margin-bottom: 6px; }
+    .pdf-box p { font-size: 13px; color: #0f172a; line-height: 1.5; }
+
+    .pdf-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
+    .pdf-table th { background: #0b1630; color: #ffffff; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; padding: 10px 12px; }
+    .pdf-table th:last-child, .pdf-table td:last-child { text-align: right; }
+    .pdf-table td { padding: 12px; font-size: 13.5px; border-bottom: 1px solid #e2e8f0; color: #1e293b; vertical-align: top; }
+
+    .pdf-total-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; margin-bottom: 22px; }
+    .pdf-sub-row { min-width: 260px; display: flex; justify-content: space-between; font-size: 13px; color: #334155; padding: 2px 6px; }
+    .pdf-total-box { min-width: 260px; background: #0b1630; color: #ffffff; border-radius: 8px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; border-left: 6px solid #d62828; }
+    .pdf-total-box span { font-size: 12px; font-weight: 700; letter-spacing: 0.8px; color: #cbd5e1; }
+    .pdf-total-box strong { font-size: 22px; font-weight: 900; color: #ffffff; }
+
+    .pdf-notes { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px 14px; font-size: 11.5px; color: #475569; line-height: 1.5; margin-bottom: 28px; }
+    .pdf-signs { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 34px; text-align: center; }
+    .pdf-sign-line { border-top: 1px solid #64748b; padding-top: 6px; font-size: 11.5px; color: #475569; font-weight: 600; }
+    .pdf-footer { background: #f1f5f9; border-top: 2px solid #7c3aed; padding: 12px 32px; text-align: center; font-size: 11px; color: #475569; }
+
+    @media print {
+      body { background: #fff !important; padding: 0 !important; }
+      #auth-screen, #app, #toast, #photo-modal, .pdf-toolbar { display: none !important; }
+      #pdf-modal { position: static !important; display: block !important; background: #fff !important; padding: 0 !important; overflow: visible !important; }
+      .pdf-sheet { box-shadow: none !important; border-radius: 0 !important; max-width: 100% !important; }
+      .pdf-header, .pdf-table th, .pdf-total-box, .pdf-doc-info .pdf-tag, .pdf-footer {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -336,7 +530,7 @@
     <button id="btn-login" class="btn-primary" style="width:100%; padding:13px; font-size:14px;">
       Ingresar con Google
     </button>
-    <p id="auth-error" style="color:#fca5a5; margin-top:14px; font-size:13px;" class="hidden"></p>
+    <p id="auth-error" style="color:#b91c1c; margin-top:14px; font-size:13px;" class="hidden"></p>
   </div>
 
   <div id="app" class="container hidden">
@@ -367,11 +561,32 @@
       </div>
       <div class="stat-card">
         <div class="label">02-03 · En proceso</div>
-        <div class="value" style="color:#fca5a5" id="stat-exec">0</div>
+        <div class="value" style="color:var(--red)" id="stat-exec">0</div>
       </div>
       <div class="stat-card">
-        <div class="label">04 · Verificación / OK</div>
+        <div class="label">04 · Finalizados</div>
         <div class="value" style="color:var(--done)" id="stat-done">0</div>
+      </div>
+    </div>
+
+    <div class="finance-wrapper">
+      <div class="finance-header">
+        <span>Resumen de caja (privado)</span>
+        <button type="button" id="btn-toggle-finance" class="finance-toggle-btn">Mostrar importes</button>
+      </div>
+      <div class="finance-bar hidden" id="finance-bar">
+        <div class="finance-card">
+          <div>
+            <div class="f-label">Facturado este mes</div>
+            <div class="f-val" id="fin-month">$0</div>
+          </div>
+        </div>
+        <div class="finance-card pending">
+          <div>
+            <div class="f-label">Pendiente de cobro (saldos)</div>
+            <div class="f-val" id="fin-pending">$0</div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -382,15 +597,15 @@
         <div class="form-grid">
           <div class="form-group">
             <label for="cliente">Cliente / Establecimiento *</label>
-            <input type="text" id="cliente" required placeholder="Ej: Supermercado / Juan Pérez" />
+            <input type="text" id="cliente" required maxlength="120" placeholder="Ej: Supermercado / Juan Pérez" />
           </div>
           <div class="form-group">
             <label for="telefono">Teléfono / WhatsApp</label>
-            <input type="tel" id="telefono" placeholder="Ej: 3513166998" />
+            <input type="tel" id="telefono" maxlength="30" placeholder="Ej: 3513166998" />
           </div>
           <div class="form-group full">
             <label for="direccion">Dirección / Ubicación</label>
-            <input type="text" id="direccion" placeholder="Ej: Av. Colón 1234, Córdoba Capital" />
+            <input type="text" id="direccion" maxlength="180" placeholder="Ej: Av. Colón 1234, Córdoba Capital" />
           </div>
           <div class="form-group">
             <label for="area">Área de especialización</label>
@@ -404,7 +619,7 @@
           </div>
           <div class="form-group">
             <label for="equipo">Equipo / Marca / Modelo</label>
-            <input type="text" id="equipo" placeholder="Ej: Split Inverter 3000F / Cámara baja temp." />
+            <input type="text" id="equipo" maxlength="120" placeholder="Ej: Split Inverter 3000F / Cámara baja temp." />
           </div>
           <div class="form-group">
             <label for="refrigerante">Gas refrigerante</label>
@@ -431,6 +646,21 @@
             </select>
           </div>
           <div class="form-group">
+            <label for="garantia_dias">Garantía (días)</label>
+            <select id="garantia_dias">
+              <option value="0">Sin especificar</option>
+              <option value="30">30 días</option>
+              <option value="60">60 días</option>
+              <option value="90" selected>90 días</option>
+              <option value="180">180 días</option>
+              <option value="365">1 año (365 días)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="proxima_revision">Próxima revisión (preventivo)</label>
+            <input type="date" id="proxima_revision" />
+          </div>
+          <div class="form-group">
             <label for="mano_obra">Mano de obra ($)</label>
             <input type="number" id="mano_obra" min="0" step="100" placeholder="0" />
           </div>
@@ -438,15 +668,27 @@
             <label for="materiales">Repuestos / Materiales ($)</label>
             <input type="number" id="materiales" min="0" step="100" placeholder="0" />
           </div>
+          <div class="form-group">
+            <label for="sena">Seña / Entregado ($)</label>
+            <input type="number" id="sena" min="0" step="100" placeholder="0" />
+          </div>
           <div class="form-group full">
             <div class="budget-total-box">
-              <span>TOTAL PRESUPUESTO</span>
-              <span id="total-preview">$0</span>
+              <span>TOTAL: <strong id="total-preview">$0</strong></span>
+              <span style="color:#b45309;">SALDO: <strong id="saldo-preview">$0</strong></span>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label for="foto_input">Foto del equipo / etiqueta / antes-después (opcional)</label>
+            <input type="file" id="foto_input" accept="image/*" />
+            <div id="foto-preview-container" class="photo-preview-wrap hidden">
+              <img id="foto-preview" class="photo-thumb" alt="Vista previa" />
+              <button type="button" id="btn-remove-foto" class="btn-danger" style="padding:6px 10px; font-size:12px;">Quitar foto</button>
             </div>
           </div>
           <div class="form-group full">
             <label for="trabajo">Falla detectada / Trabajo realizado *</label>
-            <textarea id="trabajo" required placeholder="Describí el diagnóstico, detección de pérdidas, repuestos o control de funcionamiento..."></textarea>
+            <textarea id="trabajo" required maxlength="1500" placeholder="Describí el diagnóstico, detección de pérdidas, repuestos o control de funcionamiento..."></textarea>
           </div>
         </div>
         <div class="form-actions">
@@ -456,14 +698,22 @@
       </form>
     </section>
 
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tab-active">
+        Presupuestos / En proceso <span class="tab-count" id="count-active">0</span>
+      </button>
+      <button type="button" class="tab-btn done-tab" id="tab-done">
+        Trabajos Finalizados <span class="tab-count" id="count-done">0</span>
+      </button>
+    </div>
+
     <div class="controls">
       <input type="text" id="search-input" placeholder="Buscar por cliente, dirección, equipo, gas o trabajo..." />
-      <select id="filter-status">
+      <select id="filter-substatus">
         <option value="Todos">Todas las etapas</option>
         <option value="Diagnóstico">01 · Diagnóstico</option>
         <option value="Plan de intervención">02 · Plan de intervención</option>
         <option value="Ejecución">03 · Ejecución</option>
-        <option value="Finalizado">04 · Verificación / Finalizado</option>
       </select>
     </div>
 
@@ -474,6 +724,27 @@
       Julio A. Roca 964, B.° Observatorio, Córdoba Capital · Tel/WhatsApp: 351 316-6998 / 351 519-8123<br>
       Instagram: <a href="https://instagram.com/sandelf_reparacion" target="_blank" rel="noopener">@sandelf_reparacion</a>
     </footer>
+  </div>
+
+  <!-- Visor modal de fotos -->
+  <div id="photo-modal" role="dialog" aria-modal="true" aria-label="Foto del equipo">
+    <img id="photo-modal-img" alt="Foto ampliada del equipo" />
+    <div class="photo-modal-actions">
+      <a id="photo-modal-download" class="btn btn-violet" download="sandelf_equipo.jpg">Descargar foto</a>
+      <button type="button" id="photo-modal-close" class="btn-secondary">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Vista previa e impresión del Presupuesto en PDF -->
+  <div id="pdf-modal" role="dialog" aria-modal="true" aria-label="Vista previa PDF">
+    <div class="pdf-toolbar">
+      <span style="font-size:13px; font-weight:700; color:var(--text);">Vista previa de Presupuesto PDF</span>
+      <div style="display:flex; gap:8px;">
+        <button id="btn-print-pdf" class="btn-primary">Guardar PDF / Imprimir</button>
+        <button id="btn-close-pdf" class="btn-secondary">Cerrar</button>
+      </div>
+    </div>
+    <div id="pdf-content" class="pdf-sheet"></div>
   </div>
 
   <div id="toast"></div>
@@ -508,6 +779,9 @@
     const jobsCol = collection(db, "trabajos_sandelf");
     let jobs = [];
     let unsubscribe = null;
+    let currentFotoBase64 = "";
+    let activeTab = "active";
+    let showFinance = false;
 
     const authScreen = document.getElementById("auth-screen");
     const authError = document.getElementById("auth-error");
@@ -517,17 +791,105 @@
     const btnSave = document.getElementById("btn-save");
     const jobsList = document.getElementById("jobs-list");
     const searchInput = document.getElementById("search-input");
-    const filterStatus = document.getElementById("filter-status");
+    const filterSubStatus = document.getElementById("filter-substatus");
+    const tabActiveBtn = document.getElementById("tab-active");
+    const tabDoneBtn = document.getElementById("tab-done");
+    const financeBar = document.getElementById("finance-bar");
+    const btnToggleFinance = document.getElementById("btn-toggle-finance");
     const toastEl = document.getElementById("toast");
     const manoObraEl = document.getElementById("mano_obra");
     const materialesEl = document.getElementById("materiales");
+    const senaEl = document.getElementById("sena");
     const totalPreviewEl = document.getElementById("total-preview");
+    const saldoPreviewEl = document.getElementById("saldo-preview");
+    const fotoInput = document.getElementById("foto_input");
+    const fotoPreview = document.getElementById("foto-preview");
+    const fotoContainer = document.getElementById("foto-preview-container");
+    const photoModal = document.getElementById("photo-modal");
+    const photoModalImg = document.getElementById("photo-modal-img");
+    const photoModalDownload = document.getElementById("photo-modal-download");
+    const pdfModal = document.getElementById("pdf-modal");
+    const pdfContent = document.getElementById("pdf-content");
 
+    // Estado oculto/visible del resumen de caja
+    try {
+      showFinance = localStorage.getItem("sandelf_show_finance") === "1";
+    } catch (_) {
+      showFinance = false;
+    }
+    function applyFinanceVisibility() {
+      if (showFinance) {
+        financeBar.classList.remove("hidden");
+        btnToggleFinance.textContent = "Ocultar importes";
+      } else {
+        financeBar.classList.add("hidden");
+        btnToggleFinance.textContent = "Mostrar importes";
+      }
+    }
+    applyFinanceVisibility();
+    btnToggleFinance.addEventListener("click", () => {
+      showFinance = !showFinance;
+      try { localStorage.setItem("sandelf_show_finance", showFinance ? "1" : "0"); } catch (_) {}
+      applyFinanceVisibility();
+    });
+
+    function isSafeImageDataUrl(url) {
+      return typeof url === "string" && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(url);
+    }
+
+    function openPhotoModal(src, cliente = "equipo") {
+      if (!isSafeImageDataUrl(src)) {
+        showToast("No se pudo abrir la foto (formato inválido).", "error");
+        return;
+      }
+      photoModalImg.src = src;
+      photoModalDownload.href = src;
+      const safeName = String(cliente).replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 30) || "equipo";
+      photoModalDownload.download = `sandelf_${safeName}.jpg`;
+      photoModal.classList.add("open");
+    }
+    function closePhotoModal() {
+      photoModal.classList.remove("open");
+      photoModalImg.src = "";
+    }
+    document.getElementById("photo-modal-close").addEventListener("click", closePhotoModal);
+    photoModal.addEventListener("click", (e) => {
+      if (e.target === photoModal) closePhotoModal();
+    });
+    fotoPreview.addEventListener("click", () => {
+      if (currentFotoBase64) openPhotoModal(currentFotoBase64, "vista_previa");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closePhotoModal();
+        pdfModal.classList.remove("open");
+      }
+    });
+
+    tabActiveBtn.addEventListener("click", () => {
+      activeTab = "active";
+      tabActiveBtn.classList.add("active");
+      tabDoneBtn.classList.remove("active");
+      filterSubStatus.classList.remove("hidden");
+      render();
+    });
+
+    tabDoneBtn.addEventListener("click", () => {
+      activeTab = "done";
+      tabDoneBtn.classList.add("active");
+      tabActiveBtn.classList.remove("active");
+      filterSubStatus.classList.add("hidden");
+      render();
+    });
+
+    let toastTimer = null;
     function showToast(msg, type = "success") {
-      toastEl.textContent = msg;
+      toastEl.textContent = String(msg || "");
       toastEl.className = type;
       toastEl.style.display = "block";
-      setTimeout(() => { toastEl.style.display = "none"; }, 3600);
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toastEl.style.display = "none"; }, 3800);
     }
 
     function esc(str) {
@@ -539,16 +901,72 @@
         .replace(/'/g, "&#039;");
     }
 
+    function safeNumber(v) {
+      const n = Number(v);
+      return Number.isFinite(n) && n >= 0 ? n : 0;
+    }
+
     function money(n) {
-      return "$" + Number(n || 0).toLocaleString("es-AR");
+      return "$" + safeNumber(n).toLocaleString("es-AR");
     }
 
     function updateTotalPreview() {
-      const total = Number(manoObraEl.value || 0) + Number(materialesEl.value || 0);
+      const total = safeNumber(manoObraEl.value) + safeNumber(materialesEl.value);
+      const sena = safeNumber(senaEl.value);
+      const saldo = Math.max(0, total - sena);
       totalPreviewEl.textContent = money(total);
+      saldoPreviewEl.textContent = money(saldo);
     }
     manoObraEl.addEventListener("input", updateTotalPreview);
     materialesEl.addEventListener("input", updateTotalPreview);
+    senaEl.addEventListener("input", updateTotalPreview);
+
+    fotoInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!file.type || !file.type.startsWith("image/")) {
+        showToast("Seleccioná un archivo de imagen válido.", "error");
+        fotoInput.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => showToast("No se pudo leer la imagen.", "error");
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onerror = () => showToast("Formato de imagen no compatible.", "error");
+        img.onload = () => {
+          try {
+            const canvas = document.createElement("canvas");
+            const maxW = 720;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const compressed = canvas.toDataURL("image/jpeg", 0.65);
+            if (compressed.length > 650000) {
+              showToast("La imagen es muy pesada. Probá con otra más chica.", "error");
+              fotoInput.value = "";
+              return;
+            }
+            currentFotoBase64 = compressed;
+            fotoPreview.src = currentFotoBase64;
+            fotoContainer.classList.remove("hidden");
+          } catch (_) {
+            showToast("Error al procesar la foto.", "error");
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("btn-remove-foto").addEventListener("click", () => {
+      currentFotoBase64 = "";
+      fotoInput.value = "";
+      fotoPreview.src = "";
+      fotoContainer.classList.add("hidden");
+    });
 
     function statusKey(estado) {
       if (estado === "Diagnóstico" || estado === "Pendiente") return "Diagnostico";
@@ -557,24 +975,29 @@
       return "Finalizado";
     }
 
-    function formatWaLink(phone, text = "") {
+    function formatWaLink(phone) {
       const clean = String(phone || "").replace(/\D/g, "");
-      if (!clean) return "";
+      if (clean.length < 7) return "";
       const full = clean.startsWith("54") ? clean : `549${clean}`;
-      return text
-        ? `https://wa.me/${full}?text=${encodeURIComponent(text)}`
-        : `https://wa.me/${full}`;
+      return `https://wa.me/${full}`;
     }
 
     function formatMapsLink(address) {
-      if (!address) return "";
-      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+      const addr = String(address || "").trim();
+      if (!addr) return "";
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`;
     }
 
     function todayISO() {
       const now = new Date();
       const offset = now.getTimezoneOffset() * 60000;
       return new Date(now - offset).toISOString().split("T")[0];
+    }
+
+    function formatDateAR(iso) {
+      if (!iso) return "-";
+      const parts = String(iso).split("-");
+      return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : String(iso);
     }
 
     document.getElementById("btn-login").addEventListener("click", async () => {
@@ -584,12 +1007,8 @@
         await signInWithPopup(auth, provider);
       } catch (err) {
         if (err.code === "auth/popup-blocked" || err.code === "auth/popup-closed-by-user") {
-          try {
-            await signInWithRedirect(auth, provider);
-          } catch (e2) {
-            authError.textContent = "Error al iniciar sesión: " + e2.message;
-            authError.classList.remove("hidden");
-          }
+          try { await signInWithRedirect(auth, provider); }
+          catch (e2) { authError.textContent = "Error al iniciar sesión: " + e2.message; authError.classList.remove("hidden"); }
         } else {
           authError.textContent = "Error al iniciar sesión: " + err.message;
           authError.classList.remove("hidden");
@@ -637,9 +1056,24 @@
       document.getElementById("refrigerante").value = job && job.refrigerante ? job.refrigerante : "";
       document.getElementById("fecha").value = job && job.fecha ? job.fecha : todayISO();
       document.getElementById("estado").value = job && job.estado ? job.estado : "Diagnóstico";
+      document.getElementById("garantia_dias").value = job && job.garantia_dias !== undefined ? String(job.garantia_dias) : "90";
+      document.getElementById("proxima_revision").value = job && job.proxima_revision ? job.proxima_revision : "";
       manoObraEl.value = job && job.mano_obra ? job.mano_obra : "";
       materialesEl.value = job && job.materiales ? job.materiales : "";
+      senaEl.value = job && job.sena ? job.sena : "";
       document.getElementById("trabajo").value = job ? (job.trabajo || "") : "";
+
+      if (job && isSafeImageDataUrl(job.foto)) {
+        currentFotoBase64 = job.foto;
+        fotoPreview.src = job.foto;
+        fotoContainer.classList.remove("hidden");
+      } else {
+        currentFotoBase64 = "";
+        fotoInput.value = "";
+        fotoPreview.src = "";
+        fotoContainer.classList.add("hidden");
+      }
+
       updateTotalPreview();
       formPanel.classList.add("open");
       formPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -648,6 +1082,9 @@
     function closeForm() {
       jobForm.reset();
       document.getElementById("job-id").value = "";
+      currentFotoBase64 = "";
+      fotoInput.value = "";
+      fotoContainer.classList.add("hidden");
       updateTotalPreview();
       formPanel.classList.remove("open");
     }
@@ -661,10 +1098,20 @@
     jobForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const id = document.getElementById("job-id").value;
-      const mano_obra = Number(manoObraEl.value || 0);
-      const materiales = Number(materialesEl.value || 0);
+      const cliente = document.getElementById("cliente").value.trim();
+      const trabajo = document.getElementById("trabajo").value.trim();
+      if (!cliente || !trabajo) {
+        showToast("Completá cliente y detalle del trabajo.", "error");
+        return;
+      }
+
+      const mano_obra = safeNumber(manoObraEl.value);
+      const materiales = safeNumber(materialesEl.value);
+      const sena = safeNumber(senaEl.value);
+      const total = mano_obra + materiales;
+      const saldo = Math.max(0, total - sena);
       const data = {
-        cliente: document.getElementById("cliente").value.trim(),
+        cliente,
         telefono: document.getElementById("telefono").value.trim(),
         direccion: document.getElementById("direccion").value.trim(),
         area: document.getElementById("area").value,
@@ -672,10 +1119,15 @@
         refrigerante: document.getElementById("refrigerante").value,
         fecha: document.getElementById("fecha").value || todayISO(),
         estado: document.getElementById("estado").value,
+        garantia_dias: safeNumber(document.getElementById("garantia_dias").value),
+        proxima_revision: document.getElementById("proxima_revision").value || "",
         mano_obra,
         materiales,
-        total: mano_obra + materiales,
-        trabajo: document.getElementById("trabajo").value.trim(),
+        sena,
+        total,
+        saldo,
+        foto: isSafeImageDataUrl(currentFotoBase64) ? currentFotoBase64 : "",
+        trabajo,
         actualizado: new Date().toISOString()
       };
 
@@ -691,92 +1143,225 @@
         }
         closeForm();
       } catch (err) {
-        if (String(err.code).includes("permission-denied") || String(err.message).includes("permissions")) {
-          showToast("Permiso denegado en Firestore: revisá que las Reglas usen .lower() == 'arielsoldado8@gmail.com'", "error");
-        } else {
-          showToast("Error al guardar: " + err.message, "error");
-        }
+        showToast("Error al guardar: " + err.message, "error");
       } finally {
         btnSave.disabled = false;
         btnSave.textContent = "Guardar orden";
       }
     });
 
-    function buildBudgetText(j) {
-      const mo = Number(j.mano_obra || 0);
-      const mat = Number(j.materiales || 0);
-      const tot = Number(j.total || (mo + mat));
-      return [
-        `PRESUPUESTO — SANDELF Servicio Técnico`,
-        `Cliente: ${j.cliente || "-"}`,
-        j.equipo ? `Equipo: ${j.equipo}` : "",
-        j.refrigerante ? `Refrigerante: ${j.refrigerante}` : "",
-        `Detalle: ${j.trabajo || "-"}`,
-        mo ? `Mano de obra: ${money(mo)}` : "",
-        mat ? `Repuestos / Materiales: ${money(mat)}` : "",
-        `TOTAL: ${money(tot)}`,
-        `Julio A. Roca 964, B.° Observatorio · Córdoba`
-      ].filter(Boolean).join("\n");
+    function openPdfPreview(j) {
+      const mo = safeNumber(j.mano_obra);
+      const mat = safeNumber(j.materiales);
+      const sena = safeNumber(j.sena);
+      const tot = safeNumber(j.total || (mo + mat));
+      const saldo = Math.max(0, tot - sena);
+      const garantia = safeNumber(j.garantia_dias);
+      const num = String(j.id || "0001").slice(-5).toUpperCase();
+
+      pdfContent.innerHTML = `
+        <div class="pdf-header">
+          <div class="pdf-brand">
+            <img src="logo.jpg.png" alt="SANDELF" class="pdf-logo" />
+            <div>
+              <h2>SANDELF</h2>
+              <div class="pdf-sub">Refrigeración · Climatización · Sistemas Centrales</div>
+              <div class="pdf-contact">
+                Julio A. Roca 964, B.° Observatorio · Córdoba Capital<br>
+                WhatsApp: 351 316-6998 / 351 519-8123 · @sandelf_reparacion
+              </div>
+            </div>
+          </div>
+          <div class="pdf-doc-info">
+            <span class="pdf-tag">Presupuesto</span>
+            <div class="pdf-num">N.° ${esc(num)}</div>
+            <div class="pdf-date">Fecha: ${esc(formatDateAR(j.fecha || todayISO()))}</div>
+          </div>
+        </div>
+
+        <div class="pdf-body">
+          <div class="pdf-grid">
+            <div class="pdf-box">
+              <h4>Datos del Cliente</h4>
+              <p>
+                <strong>${esc(j.cliente || "-")}</strong><br>
+                ${j.telefono ? `Tel/WhatsApp: ${esc(j.telefono)}<br>` : ""}
+                ${j.direccion ? `Dirección: ${esc(j.direccion)}` : ""}
+              </p>
+            </div>
+            <div class="pdf-box red-accent">
+              <h4>Datos del Equipo / Servicio</h4>
+              <p>
+                ${j.area ? `<strong>${esc(j.area)}</strong><br>` : ""}
+                Equipo: ${esc(j.equipo || "-")}<br>
+                ${j.refrigerante ? `Refrigerante: ${esc(j.refrigerante)}<br>` : ""}
+                ${garantia > 0 ? `<strong>Garantía: ${garantia} días</strong>` : ""}
+              </p>
+            </div>
+          </div>
+
+          <table class="pdf-table">
+            <thead>
+              <tr>
+                <th>Concepto / Descripción</th>
+                <th>Importe</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Detalle técnico / Falla y trabajo a realizar</strong><br>
+                  ${esc(j.trabajo || "-")}
+                </td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Mano de obra especializada</td>
+                <td>${money(mo)}</td>
+              </tr>
+              <tr>
+                <td>Repuestos / Materiales</td>
+                <td>${money(mat)}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="pdf-total-wrap">
+            ${sena > 0 ? `<div class="pdf-sub-row"><span>Seña / Entregado:</span><strong>- ${money(sena)}</strong></div>` : ""}
+            <div class="pdf-total-box">
+              <span>${sena > 0 ? "SALDO RESTANTE" : "TOTAL PRESUPUESTO"}</span>
+              <strong>${money(sena > 0 ? saldo : tot)}</strong>
+            </div>
+            ${sena > 0 ? `<div class="pdf-sub-row" style="font-size:11.5px; color:#64748b;"><span>Total del trabajo:</span><span>${money(tot)}</span></div>` : ""}
+          </div>
+
+          <div class="pdf-notes">
+            <strong>Condiciones generales:</strong> Presupuesto válido por 10 días corridos a partir de la fecha de emisión.
+            ${garantia > 0 ? `Este trabajo cuenta con <strong>${garantia} días de garantía</strong> sobre la reparación realizada. ` : ""}
+            Todos los trabajos son realizados por técnico matriculado con más de 17 años de experiencia en refrigeración y climatización.
+            ${j.proxima_revision ? `<br><strong>Próxima revisión recomendada:</strong> ${esc(formatDateAR(j.proxima_revision))}.` : ""}
+          </div>
+
+          <div class="pdf-signs">
+            <div class="pdf-sign-line">Firma / Aclaración Cliente</div>
+            <div class="pdf-sign-line">SANDELF — Servicio Técnico</div>
+          </div>
+        </div>
+
+        <div class="pdf-footer">
+          SANDELF · Servicio Técnico Especializado · Julio A. Roca 964, B.° Observatorio, Córdoba Capital · Argentina
+        </div>
+      `;
+
+      pdfModal.classList.add("open");
     }
+
+    document.getElementById("btn-close-pdf").addEventListener("click", () => pdfModal.classList.remove("open"));
+    document.getElementById("btn-print-pdf").addEventListener("click", () => window.print());
 
     function render() {
       const q = searchInput.value.trim().toLowerCase();
-      const status = filterStatus.value;
+      const subStatus = filterSubStatus.value;
+      const currentMonth = todayISO().slice(0, 7);
+
+      const activeJobs = jobs.filter(j => statusKey(j.estado) !== "Finalizado");
+      const doneJobs = jobs.filter(j => statusKey(j.estado) === "Finalizado");
 
       document.getElementById("stat-total").textContent = jobs.length;
       document.getElementById("stat-diag").textContent = jobs.filter(j => statusKey(j.estado) === "Diagnostico").length;
       document.getElementById("stat-exec").textContent = jobs.filter(j => statusKey(j.estado) === "Plan" || statusKey(j.estado) === "Ejecucion").length;
-      document.getElementById("stat-done").textContent = jobs.filter(j => statusKey(j.estado) === "Finalizado").length;
+      document.getElementById("stat-done").textContent = doneJobs.length;
 
-      const filtered = jobs.filter(j => {
-        const matchStatus = status === "Todos" || j.estado === status;
+      document.getElementById("count-active").textContent = activeJobs.length;
+      document.getElementById("count-done").textContent = doneJobs.length;
+
+      const facturadoMes = jobs
+        .filter(j => String(j.fecha || "").startsWith(currentMonth))
+        .reduce((acc, j) => acc + safeNumber(j.total || (safeNumber(j.mano_obra) + safeNumber(j.materiales))), 0);
+
+      const pendienteCobro = jobs.reduce((acc, j) => {
+        const tot = safeNumber(j.total || (safeNumber(j.mano_obra) + safeNumber(j.materiales)));
+        const sena = safeNumber(j.sena);
+        return acc + Math.max(0, tot - sena);
+      }, 0);
+
+      document.getElementById("fin-month").textContent = money(facturadoMes);
+      document.getElementById("fin-pending").textContent = money(pendienteCobro);
+
+      const baseList = activeTab === "done" ? doneJobs : activeJobs;
+      const filtered = baseList.filter(j => {
+        const matchSub = activeTab === "done" || subStatus === "Todos" || j.estado === subStatus;
         const text = `${j.cliente || ""} ${j.telefono || ""} ${j.direccion || ""} ${j.area || ""} ${j.equipo || ""} ${j.refrigerante || ""} ${j.trabajo || ""}`.toLowerCase();
-        return matchStatus && (!q || text.includes(q));
+        return matchSub && (!q || text.includes(q));
       });
 
       if (!filtered.length) {
-        jobsList.innerHTML = `<div class="empty-state">No hay órdenes registradas con ese filtro.</div>`;
+        jobsList.innerHTML = `<div class="empty-state">${activeTab === "done" ? "Todavía no hay trabajos finalizados con ese filtro." : "No hay presupuestos ni órdenes en proceso con ese filtro."}</div>`;
         return;
       }
 
       jobsList.innerHTML = filtered.map(j => {
         const sk = statusKey(j.estado);
-        const total = Number(j.total || (Number(j.mano_obra || 0) + Number(j.materiales || 0)));
+        const total = safeNumber(j.total || (safeNumber(j.mano_obra) + safeNumber(j.materiales)));
+        const sena = safeNumber(j.sena);
+        const saldo = Math.max(0, total - sena);
+        const garantia = safeNumber(j.garantia_dias);
         const wa = formatWaLink(j.telefono);
-        const waBudget = formatWaLink(j.telefono, buildBudgetText(j));
         const maps = formatMapsLink(j.direccion);
+        const hasFoto = isSafeImageDataUrl(j.foto);
         return `
           <article class="job-card st-${sk}">
             <div class="job-top">
               <div>
                 ${j.area ? `<div class="job-area">${esc(j.area)}</div>` : ""}
                 <div class="job-client">${esc(j.cliente)}</div>
-                <div class="job-meta">${esc(j.fecha || "Sin fecha")}${j.equipo ? " • " + esc(j.equipo) : ""}</div>
+                <div class="job-meta">${esc(formatDateAR(j.fecha))}${j.equipo ? " • " + esc(j.equipo) : ""}</div>
               </div>
               <div class="badges">
-                ${total > 0 ? `<span class="badge badge-price">${money(total)}</span>` : ""}
+                ${total > 0 && saldo === 0 ? `<span class="badge badge-price">Pagado ${money(total)}</span>` : ""}
+                ${total > 0 && saldo > 0 ? `<span class="badge badge-debt">Saldo ${money(saldo)}</span>` : ""}
+                ${garantia > 0 ? `<span class="badge badge-warranty">Gar. ${garantia}d</span>` : ""}
                 ${j.refrigerante ? `<span class="badge badge-gas">${esc(j.refrigerante)}</span>` : ""}
                 <span class="badge badge-${sk}">${esc(j.estado)}</span>
               </div>
             </div>
             <div class="job-details">
-              ${j.direccion ? `<div><strong>Ubicación:</strong> ${esc(j.direccion)}</div>` : ""}
-              <div><strong>Trabajo:</strong> ${esc(j.trabajo)}</div>
+              <div style="flex:1; min-width:200px;">
+                ${j.direccion ? `<div><strong>Ubicación:</strong> ${esc(j.direccion)}</div>` : ""}
+                <div><strong>Trabajo:</strong> ${esc(j.trabajo)}</div>
+                ${j.proxima_revision ? `<div><strong>Próx. revisión:</strong> ${esc(formatDateAR(j.proxima_revision))}</div>` : ""}
+              </div>
+              ${hasFoto ? `<img src="${esc(j.foto)}" alt="Foto del equipo" class="photo-thumb js-open-photo" data-id="${esc(j.id)}" title="Tocá para ampliar" />` : ""}
             </div>
             <div class="job-footer">
               <div class="job-links">
-                ${wa ? `<a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
-                ${waBudget ? `<a class="btn btn-budget" href="${waBudget}" target="_blank" rel="noopener">Presupuesto WA</a>` : ""}
-                ${maps ? `<a class="btn btn-map" href="${maps}" target="_blank" rel="noopener">Maps</a>` : ""}
+                <button type="button" class="btn-pdf" data-id="${esc(j.id)}">Presupuesto PDF</button>
+                ${hasFoto ? `<button type="button" class="btn-secondary js-open-photo" data-id="${esc(j.id)}" style="padding:7px 11px; font-size:12px;">Ver foto</button>` : ""}
+                ${wa ? `<a class="btn btn-wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+                ${maps ? `<a class="btn btn-map" href="${esc(maps)}" target="_blank" rel="noopener">Maps</a>` : ""}
               </div>
               <div class="job-links">
-                <button class="btn-secondary btn-edit" data-id="${esc(j.id)}" style="padding:6px 10px; font-size:12px;">Editar</button>
-                <button class="btn-danger btn-del" data-id="${esc(j.id)}" style="padding:6px 10px; font-size:12px;">Eliminar</button>
+                <button type="button" class="btn-secondary btn-edit" data-id="${esc(j.id)}" style="padding:6px 10px; font-size:12px;">Editar</button>
+                <button type="button" class="btn-danger btn-del" data-id="${esc(j.id)}" style="padding:6px 10px; font-size:12px;">Eliminar</button>
               </div>
             </div>
           </article>
         `;
       }).join("");
+
+      jobsList.querySelectorAll(".js-open-photo").forEach(el => {
+        el.addEventListener("click", () => {
+          const found = jobs.find(x => x.id === el.dataset.id);
+          if (found && found.foto) openPhotoModal(found.foto, found.cliente);
+        });
+      });
+
+      jobsList.querySelectorAll(".btn-pdf").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const found = jobs.find(x => x.id === btn.dataset.id);
+          if (found) openPdfPreview(found);
+        });
+      });
 
       jobsList.querySelectorAll(".btn-edit").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -799,24 +1384,34 @@
     }
 
     searchInput.addEventListener("input", render);
-    filterStatus.addEventListener("change", render);
+    filterSubStatus.addEventListener("change", render);
 
     document.getElementById("btn-export").addEventListener("click", () => {
-      if (!jobs.length) return showToast("No hay datos para exportar", "error");
-      const headers = ["Fecha", "Cliente", "Teléfono", "Dirección", "Área", "Equipo", "Gas", "Estado", "Mano de obra", "Materiales", "Total", "Trabajo"];
-      const rows = jobs.map(j => [
-        j.fecha, j.cliente, j.telefono, j.direccion, j.area || "", j.equipo,
-        j.refrigerante || "", j.estado, j.mano_obra || 0, j.materiales || 0,
-        j.total || (Number(j.mano_obra || 0) + Number(j.materiales || 0)), j.trabajo
-      ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
-      const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `sandelf_ordenes_${todayISO()}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
+      try {
+        if (!jobs.length) return showToast("No hay datos para exportar", "error");
+        const headers = ["Fecha", "Cliente", "Teléfono", "Dirección", "Área", "Equipo", "Gas", "Estado", "Garantía (días)", "Próx. revisión", "Mano de obra", "Materiales", "Total", "Seña", "Saldo", "Trabajo"];
+        const rows = jobs.map(j => {
+          const tot = safeNumber(j.total || (safeNumber(j.mano_obra) + safeNumber(j.materiales)));
+          const sena = safeNumber(j.sena);
+          return [
+            j.fecha, j.cliente, j.telefono, j.direccion, j.area || "", j.equipo,
+            j.refrigerante || "", j.estado, safeNumber(j.garantia_dias), j.proxima_revision || "",
+            safeNumber(j.mano_obra), safeNumber(j.materiales), tot, sena, Math.max(0, tot - sena), j.trabajo
+          ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",");
+        });
+        const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `sandelf_ordenes_${todayISO()}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        showToast("Error al exportar CSV: " + err.message, "error");
+      }
     });
   </script>
 </body>
