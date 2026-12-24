@@ -34,7 +34,7 @@
       --done: #059669;
       --done-bg: #d1fae5;
       --radius: 12px;
-      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
 
@@ -52,11 +52,11 @@
       padding: 16px;
     }
 
-    .container { max-width: 1000px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; }
 
     .sandelf-logo-img {
-      width: 92px;
-      height: 92px;
+      width: 88px;
+      height: 88px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--red);
@@ -65,8 +65,8 @@
       flex-shrink: 0;
     }
     .sandelf-logo-img.sm {
-      width: 56px;
-      height: 56px;
+      width: 52px;
+      height: 52px;
       border-width: 2.5px;
     }
 
@@ -96,20 +96,20 @@
       border-bottom: 4px solid var(--red);
       border-radius: var(--radius);
       padding: 14px 18px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
-    .header-brand { display: flex; align-items: center; gap: 14px; }
-    .header-brand h1 { font-size: 22px; font-weight: 900; letter-spacing: 1.2px; line-height: 1.1; color: var(--text); }
-    .header-brand span { display: block; font-size: 11px; color: var(--violet); font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-top: 2px; }
-    .header-brand small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .header-brand { display: flex; align-items: center; gap: 12px; }
+    .header-brand h1 { font-size: 21px; font-weight: 900; letter-spacing: 1.2px; line-height: 1.1; color: var(--text); }
+    .header-brand span { display: block; font-size: 10.5px; color: var(--violet); font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-top: 2px; }
+    .header-brand small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
     .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     button, .btn {
       cursor: pointer;
       border: none;
       border-radius: 8px;
-      padding: 10px 14px;
+      padding: 9px 14px;
       font-size: 13px;
       font-weight: 700;
       display: inline-flex;
@@ -136,26 +136,25 @@
     .btn-pdf { background: var(--red); color: #fff; padding: 7px 12px; font-size: 12px; }
     .btn-pdf:hover { background: var(--red-hover); }
 
-    /* Stats */
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    /* Stats compactas */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); } }
     .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-top: 3px solid var(--violet);
       border-radius: var(--radius);
-      padding: 12px 14px;
+      padding: 10px 12px;
       box-shadow: var(--shadow);
     }
     .stat-card:nth-child(2) { border-top-color: var(--diag); }
     .stat-card:nth-child(3) { border-top-color: var(--red); }
     .stat-card:nth-child(4) { border-top-color: var(--done); }
-    .stat-card .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600; }
-    .stat-card .value { font-size: 24px; font-weight: 800; margin-top: 2px; color: var(--text); }
+    .stat-card .label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600; }
+    .stat-card .value { font-size: 22px; font-weight: 800; margin-top: 2px; color: var(--text); }
 
-    /* Bloque financiero con botón para ocultar/mostrar */
-    .finance-wrapper {
-      margin-bottom: 18px;
-    }
+    /* Bloque financiero privado (oculto por defecto) */
+    .finance-wrapper { margin-bottom: 16px; }
     .finance-header {
       display: flex;
       justify-content: space-between;
@@ -163,14 +162,14 @@
       margin-bottom: 8px;
     }
     .finance-header span {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
     .finance-toggle-btn {
-      padding: 5px 11px;
+      padding: 5px 12px;
       font-size: 12px;
       background: var(--surface);
       color: var(--text-soft);
@@ -189,61 +188,46 @@
       border: 1px solid var(--border);
       border-left: 5px solid var(--done);
       border-radius: var(--radius);
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      padding: 13px 16px;
       box-shadow: var(--shadow);
     }
     .finance-card.pending { border-left-color: var(--diag); }
     .finance-card .f-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700; }
-    .finance-card .f-val { font-size: 22px; font-weight: 900; color: var(--done); margin-top: 2px; }
+    .finance-card .f-val { font-size: 21px; font-weight: 900; color: var(--done); margin-top: 2px; }
     .finance-card.pending .f-val { color: var(--diag); }
 
     /* Pestañas */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 6px;
       background: #e2e8f0;
-      padding: 5px;
+      padding: 4px;
       border-radius: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .tab-btn {
       background: transparent;
       color: var(--text-soft);
       border: none;
       border-radius: 9px;
-      padding: 11px 14px;
-      font-size: 13.5px;
+      padding: 10px 12px;
+      font-size: 13px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       cursor: pointer;
-      transition: all 0.15s;
     }
     .tab-btn:hover { color: var(--text); }
-    .tab-btn.active {
-      background: var(--surface);
-      color: var(--red);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
-    }
+    .tab-btn.active { background: var(--surface); color: var(--red); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
     .tab-btn.active.done-tab { color: var(--done); }
-    .tab-count {
-      background: #cbd5e1;
-      color: var(--text);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
+    .tab-count { background: #cbd5e1; color: var(--text); font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
     .tab-btn.active .tab-count { background: #fee2e2; color: var(--red); }
     .tab-btn.active.done-tab .tab-count { background: var(--done-bg); color: var(--done); }
 
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     .controls input, .controls select {
       background: var(--surface);
       border: 1px solid var(--border-strong);
@@ -256,18 +240,19 @@
     .controls input { flex: 1; min-width: 200px; }
     .controls input:focus, .controls select:focus { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12); }
 
+    /* Formulario */
     #form-panel {
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-top: 4px solid var(--red);
       border-radius: var(--radius);
       padding: 20px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       display: none;
       box-shadow: var(--shadow-md);
     }
     #form-panel.open { display: block; }
-    #form-panel h2 { font-size: 15px; margin-bottom: 16px; color: var(--violet); text-transform: uppercase; letter-spacing: 0.5px; }
+    #form-panel h2 { font-size: 15px; margin-bottom: 14px; color: var(--violet); text-transform: uppercase; letter-spacing: 0.5px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-group.full { grid-column: 1 / -1; }
@@ -287,12 +272,31 @@
       background: #ffffff;
     }
 
+    /* Plantillas rápidas */
+    .templates-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .tpl-btn {
+      background: #f5f3ff;
+      color: var(--violet);
+      border: 1px solid #ddd6fe;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tpl-btn:hover { background: #ede9fe; border-color: var(--violet); }
+
     .budget-total-box {
       background: #f5f3ff;
       border: 1px solid #ddd6fe;
       border-radius: 8px;
       padding: 12px 14px;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--violet);
       display: flex;
@@ -303,40 +307,64 @@
     }
     .photo-preview-wrap { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
     .photo-thumb {
-      width: 76px;
-      height: 76px;
+      width: 72px;
+      height: 72px;
       object-fit: cover;
       border-radius: 8px;
       border: 2px solid var(--border-strong);
       cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s;
     }
-    .photo-thumb:hover { transform: scale(1.04); border-color: var(--violet); }
+    .photo-thumb:hover { border-color: var(--violet); }
     .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 
-    #jobs-list { display: grid; gap: 12px; }
+    /* Lista limpia en formato Acordeón (Nombre primero, detalles al tocar) */
+    #jobs-list { display: grid; gap: 8px; }
     .job-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-left: 5px solid var(--violet);
       border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      overflow: hidden;
       box-shadow: var(--shadow);
+      transition: border-color 0.15s;
     }
     .job-card.st-Diagnostico { border-left-color: var(--diag); }
     .job-card.st-Plan { border-left-color: var(--plan); }
     .job-card.st-Ejecucion { border-left-color: var(--exec); }
     .job-card.st-Finalizado { border-left-color: var(--done); }
 
-    .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
-    .job-client { font-size: 17px; font-weight: 800; color: var(--text); }
-    .job-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .job-header-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      border-radius: 0;
+    }
+    .job-header-btn:hover { background: var(--surface-2); }
+    .job-header-left { min-width: 0; flex: 1; }
+    .job-client { font-size: 16px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .job-meta { font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 500; }
+    .job-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .chevron { font-size: 12px; color: var(--muted); transition: transform 0.2s; font-weight: 800; }
+    .job-card.expanded .chevron { transform: rotate(180deg); color: var(--violet); }
 
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.3px; }
+    .job-body {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+      background: #fcfdff;
+    }
+    .job-card.expanded .job-body { display: block; }
+
+    .job-area { font-size: 11px; font-weight: 700; color: var(--violet); text-transform: uppercase; letter-spacing: 0.4px; margin-top: 12px; margin-bottom: 6px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+    .badge { font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.3px; }
     .badge-Diagnostico { background: var(--diag-bg); color: #92400e; }
     .badge-Plan { background: var(--plan-bg); color: #5b21b6; }
     .badge-Ejecucion { background: var(--exec-bg); color: #991b1b; }
@@ -346,8 +374,7 @@
     .badge-debt { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
     .badge-warranty { background: #e0f2fe; color: #0369a1; }
 
-    .job-area { font-size: 11.5px; font-weight: 700; color: var(--violet); text-transform: uppercase; letter-spacing: 0.3px; }
-    .job-details { font-size: 14px; color: var(--text-soft); line-height: 1.5; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .job-details { font-size: 13.5px; color: var(--text-soft); line-height: 1.5; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
     .job-details strong { color: var(--text); font-weight: 700; }
 
     .job-footer {
@@ -357,9 +384,9 @@
       flex-wrap: wrap;
       gap: 8px;
       padding-top: 10px;
-      border-top: 1px solid var(--border);
+      border-top: 1px dashed var(--border-strong);
     }
-    .job-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .job-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
     .empty-state {
       text-align: center;
@@ -403,7 +430,7 @@
     #toast.success { background: #047857; }
     .hidden { display: none !important; }
 
-    /* ===== VISOR MODAL DE FOTOS (LIGHTBOX) ===== */
+    /* ===== VISOR MODAL DE FOTOS ===== */
     #photo-modal {
       position: fixed;
       inset: 0;
@@ -424,12 +451,7 @@
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
       background: #fff;
     }
-    .photo-modal-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
+    .photo-modal-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
     /* ===== MODAL VISTA PREVIA PDF ===== */
     #pdf-modal {
@@ -484,25 +506,21 @@
     .pdf-doc-info .pdf-tag { display: inline-block; background: #7c3aed; color: #ffffff; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 6px; letter-spacing: 1px; text-transform: uppercase; }
     .pdf-doc-info .pdf-num { font-size: 14px; font-weight: 800; margin-top: 8px; }
     .pdf-doc-info .pdf-date { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
-
     .pdf-body { padding: 28px 32px; }
     .pdf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
     .pdf-box { border: 1px solid #cbd5e1; border-left: 4px solid #7c3aed; border-radius: 6px; padding: 12px 14px; background: #f8fafc; }
     .pdf-box.red-accent { border-left-color: #d62828; }
     .pdf-box h4 { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: #64748b; margin-bottom: 6px; }
     .pdf-box p { font-size: 13px; color: #0f172a; line-height: 1.5; }
-
     .pdf-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
     .pdf-table th { background: #0b1630; color: #ffffff; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; padding: 10px 12px; }
     .pdf-table th:last-child, .pdf-table td:last-child { text-align: right; }
     .pdf-table td { padding: 12px; font-size: 13.5px; border-bottom: 1px solid #e2e8f0; color: #1e293b; vertical-align: top; }
-
     .pdf-total-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; margin-bottom: 22px; }
     .pdf-sub-row { min-width: 260px; display: flex; justify-content: space-between; font-size: 13px; color: #334155; padding: 2px 6px; }
     .pdf-total-box { min-width: 260px; background: #0b1630; color: #ffffff; border-radius: 8px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; border-left: 6px solid #d62828; }
     .pdf-total-box span { font-size: 12px; font-weight: 700; letter-spacing: 0.8px; color: #cbd5e1; }
     .pdf-total-box strong { font-size: 22px; font-weight: 900; color: #ffffff; }
-
     .pdf-notes { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px 14px; font-size: 11.5px; color: #475569; line-height: 1.5; margin-bottom: 28px; }
     .pdf-signs { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 34px; text-align: center; }
     .pdf-sign-line { border-top: 1px solid #64748b; padding-top: 6px; font-size: 11.5px; color: #475569; font-weight: 600; }
@@ -544,7 +562,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <button id="btn-toggle-form" class="btn-primary">+ Nueva orden / Presupuesto</button>
+        <button id="btn-toggle-form" class="btn-primary">+ Nueva orden</button>
         <button id="btn-export" class="btn-violet">Exportar CSV</button>
         <button id="btn-logout" class="btn-secondary">Salir</button>
       </div>
@@ -552,19 +570,19 @@
 
     <div class="stats">
       <div class="stat-card">
-        <div class="label">Total órdenes</div>
+        <div class="label">Total</div>
         <div class="value" id="stat-total">0</div>
       </div>
       <div class="stat-card">
-        <div class="label">01 · Diagnóstico</div>
+        <div class="label">Diagnóstico</div>
         <div class="value" style="color:var(--diag)" id="stat-diag">0</div>
       </div>
       <div class="stat-card">
-        <div class="label">02-03 · En proceso</div>
+        <div class="label">En proceso</div>
         <div class="value" style="color:var(--red)" id="stat-exec">0</div>
       </div>
       <div class="stat-card">
-        <div class="label">04 · Finalizados</div>
+        <div class="label">Finalizados</div>
         <div class="value" style="color:var(--done)" id="stat-done">0</div>
       </div>
     </div>
@@ -576,16 +594,12 @@
       </div>
       <div class="finance-bar hidden" id="finance-bar">
         <div class="finance-card">
-          <div>
-            <div class="f-label">Facturado este mes</div>
-            <div class="f-val" id="fin-month">$0</div>
-          </div>
+          <div class="f-label">Facturado este mes</div>
+          <div class="f-val" id="fin-month">$0</div>
         </div>
         <div class="finance-card pending">
-          <div>
-            <div class="f-label">Pendiente de cobro (saldos)</div>
-            <div class="f-val" id="fin-pending">$0</div>
-          </div>
+          <div class="f-label">Pendiente de cobro (saldos)</div>
+          <div class="f-val" id="fin-pending">$0</div>
         </div>
       </div>
     </div>
@@ -660,6 +674,10 @@
             <label for="proxima_revision">Próxima revisión (preventivo)</label>
             <input type="date" id="proxima_revision" />
           </div>
+          <div class="form-group full">
+            <label>Plantillas rápidas (rellenan detalle y valores base editables)</label>
+            <div class="templates-bar" id="templates-bar"></div>
+          </div>
           <div class="form-group">
             <label for="mano_obra">Mano de obra ($)</label>
             <input type="number" id="mano_obra" min="0" step="100" placeholder="0" />
@@ -708,7 +726,7 @@
     </div>
 
     <div class="controls">
-      <input type="text" id="search-input" placeholder="Buscar por cliente, dirección, equipo, gas o trabajo..." />
+      <input type="text" id="search-input" placeholder="Buscar por nombre de cliente, dirección, equipo o gas..." />
       <select id="filter-substatus">
         <option value="Todos">Todas las etapas</option>
         <option value="Diagnóstico">01 · Diagnóstico</option>
@@ -771,6 +789,40 @@
 
     const ALLOWED_EMAIL = "arielsoldado8@gmail.com";
 
+    // Plantillas rápidas de tareas frecuentes (editables)
+    const QUICK_TEMPLATES = [
+      {
+        label: "Limpieza + control gas",
+        text: "Mantenimiento preventivo: limpieza de filtros, serpentina evaporadora y condensadora, control de drenaje, consumo eléctrico y presiones de gas refrigerante.",
+        mo: 45000, mat: 0
+      },
+      {
+        label: "Pérdida + soldadura + R-410A",
+        text: "Detección de pérdida mediante presurización con nitrógeno, reparación/soldadura, vacío profundo del circuito y recarga completa de gas refrigerante R-410A.",
+        mo: 95000, mat: 45000, gas: "R-410A"
+      },
+      {
+        label: "Cambio capacitor / plaqueta",
+        text: "Diagnóstico eléctrico, reemplazo de componente defectuoso (capacitor / plaqueta electrónica), prueba de arranque y control de amperaje.",
+        mo: 55000, mat: 25000
+      },
+      {
+        label: "Rodamientos / bomba lavarropas",
+        text: "Desarme de equipo, reemplazo de repuesto (rodamientos / retén / bomba de desagote), prueba de llenado, lavado y centrifugado.",
+        mo: 75000, mat: 35000, area: "Lavarropas Automáticos"
+      },
+      {
+        label: "A/C Automotor + carga",
+        text: "Prueba de estanqueidad en circuito de aire acondicionado automotor, vacío y carga de gas refrigerante R-134a con control de temperatura en salida.",
+        mo: 60000, mat: 30000, gas: "R-134a", area: "Aire Acondicionado del Automotor"
+      },
+      {
+        label: "Visita / Diagnóstico",
+        text: "Visita técnica en domicilio, inspección general del equipo, medición de parámetros y elaboración de diagnóstico y presupuesto.",
+        mo: 25000, mat: 0
+      }
+    ];
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -782,6 +834,7 @@
     let currentFotoBase64 = "";
     let activeTab = "active";
     let showFinance = false;
+    const expandedIds = new Set();
 
     const authScreen = document.getElementById("auth-screen");
     const authError = document.getElementById("auth-error");
@@ -811,20 +864,29 @@
     const pdfModal = document.getElementById("pdf-modal");
     const pdfContent = document.getElementById("pdf-content");
 
-    // Estado oculto/visible del resumen de caja
-    try {
-      showFinance = localStorage.getItem("sandelf_show_finance") === "1";
-    } catch (_) {
-      showFinance = false;
-    }
+    // Render botones de plantillas rápidas
+    const templatesBar = document.getElementById("templates-bar");
+    QUICK_TEMPLATES.forEach((tpl, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tpl-btn";
+      btn.textContent = tpl.label;
+      btn.addEventListener("click", () => {
+        document.getElementById("trabajo").value = tpl.text;
+        manoObraEl.value = tpl.mo || "";
+        materialesEl.value = tpl.mat || "";
+        if (tpl.gas) document.getElementById("refrigerante").value = tpl.gas;
+        if (tpl.area) document.getElementById("area").value = tpl.area;
+        updateTotalPreview();
+        showToast(`Plantilla "${tpl.label}" cargada`);
+      });
+      templatesBar.appendChild(btn);
+    });
+
+    try { showFinance = localStorage.getItem("sandelf_show_finance") === "1"; } catch (_) { showFinance = false; }
     function applyFinanceVisibility() {
-      if (showFinance) {
-        financeBar.classList.remove("hidden");
-        btnToggleFinance.textContent = "Ocultar importes";
-      } else {
-        financeBar.classList.add("hidden");
-        btnToggleFinance.textContent = "Mostrar importes";
-      }
+      financeBar.classList.toggle("hidden", !showFinance);
+      btnToggleFinance.textContent = showFinance ? "Ocultar importes" : "Mostrar importes";
     }
     applyFinanceVisibility();
     btnToggleFinance.addEventListener("click", () => {
@@ -853,18 +915,10 @@
       photoModalImg.src = "";
     }
     document.getElementById("photo-modal-close").addEventListener("click", closePhotoModal);
-    photoModal.addEventListener("click", (e) => {
-      if (e.target === photoModal) closePhotoModal();
-    });
-    fotoPreview.addEventListener("click", () => {
-      if (currentFotoBase64) openPhotoModal(currentFotoBase64, "vista_previa");
-    });
-
+    photoModal.addEventListener("click", (e) => { if (e.target === photoModal) closePhotoModal(); });
+    fotoPreview.addEventListener("click", () => { if (currentFotoBase64) openPhotoModal(currentFotoBase64, "vista_previa"); });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closePhotoModal();
-        pdfModal.classList.remove("open");
-      }
+      if (e.key === "Escape") { closePhotoModal(); pdfModal.classList.remove("open"); }
     });
 
     tabActiveBtn.addEventListener("click", () => {
@@ -889,7 +943,7 @@
       toastEl.className = type;
       toastEl.style.display = "block";
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { toastEl.style.display = "none"; }, 3800);
+      toastTimer = setTimeout(() => { toastEl.style.display = "none"; }, 3600);
     }
 
     function esc(str) {
@@ -913,9 +967,8 @@
     function updateTotalPreview() {
       const total = safeNumber(manoObraEl.value) + safeNumber(materialesEl.value);
       const sena = safeNumber(senaEl.value);
-      const saldo = Math.max(0, total - sena);
       totalPreviewEl.textContent = money(total);
-      saldoPreviewEl.textContent = money(saldo);
+      saldoPreviewEl.textContent = money(Math.max(0, total - sena));
     }
     manoObraEl.addEventListener("input", updateTotalPreview);
     materialesEl.addEventListener("input", updateTotalPreview);
@@ -941,8 +994,7 @@
             const scale = img.width > maxW ? maxW / img.width : 1;
             canvas.width = Math.round(img.width * scale);
             canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
             const compressed = canvas.toDataURL("image/jpeg", 0.65);
             if (compressed.length > 650000) {
               showToast("La imagen es muy pesada. Probá con otra más chica.", "error");
@@ -984,14 +1036,12 @@
 
     function formatMapsLink(address) {
       const addr = String(address || "").trim();
-      if (!addr) return "";
-      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`;
+      return addr ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}` : "";
     }
 
     function todayISO() {
       const now = new Date();
-      const offset = now.getTimezoneOffset() * 60000;
-      return new Date(now - offset).toISOString().split("T")[0];
+      return new Date(now - now.getTimezoneOffset() * 60000).toISOString().split("T")[0];
     }
 
     function formatDateAR(iso) {
@@ -1025,7 +1075,7 @@
         if (!unsubscribe) listenJobs();
       } else if (user) {
         signOut(auth);
-        authError.textContent = "Cuenta no autorizada para esta agenda (" + (user.email || "") + ").";
+        authError.textContent = "Cuenta no autorizada (" + (user.email || "") + ").";
         authError.classList.remove("hidden");
       } else {
         authScreen.classList.remove("hidden");
@@ -1045,38 +1095,62 @@
       });
     }
 
-    function openForm(job = null) {
-      document.getElementById("form-title").textContent = job ? "Editar intervención / presupuesto" : "Registrar nueva intervención / presupuesto";
-      document.getElementById("job-id").value = job ? job.id : "";
-      document.getElementById("cliente").value = job ? (job.cliente || "") : "";
-      document.getElementById("telefono").value = job ? (job.telefono || "") : "";
-      document.getElementById("direccion").value = job ? (job.direccion || "") : "";
-      document.getElementById("area").value = job && job.area ? job.area : "Refrigeración Comercial y Familiar";
-      document.getElementById("equipo").value = job ? (job.equipo || "") : "";
-      document.getElementById("refrigerante").value = job && job.refrigerante ? job.refrigerante : "";
-      document.getElementById("fecha").value = job && job.fecha ? job.fecha : todayISO();
-      document.getElementById("estado").value = job && job.estado ? job.estado : "Diagnóstico";
-      document.getElementById("garantia_dias").value = job && job.garantia_dias !== undefined ? String(job.garantia_dias) : "90";
-      document.getElementById("proxima_revision").value = job && job.proxima_revision ? job.proxima_revision : "";
-      manoObraEl.value = job && job.mano_obra ? job.mano_obra : "";
-      materialesEl.value = job && job.materiales ? job.materiales : "";
-      senaEl.value = job && job.sena ? job.sena : "";
-      document.getElementById("trabajo").value = job ? (job.trabajo || "") : "";
-
-      if (job && isSafeImageDataUrl(job.foto)) {
-        currentFotoBase64 = job.foto;
-        fotoPreview.src = job.foto;
-        fotoContainer.classList.remove("hidden");
-      } else {
+    // Abre el formulario para nueva orden, editar existente, o duplicar datos de un cliente (Punto 3)
+    function openForm(job = null, cloneForClient = false) {
+      if (cloneForClient && job) {
+        document.getElementById("form-title").textContent = `Nueva orden para: ${job.cliente || ""}`;
+        document.getElementById("job-id").value = "";
+        document.getElementById("cliente").value = job.cliente || "";
+        document.getElementById("telefono").value = job.telefono || "";
+        document.getElementById("direccion").value = job.direccion || "";
+        document.getElementById("area").value = job.area || "Refrigeración Comercial y Familiar";
+        document.getElementById("equipo").value = job.equipo || "";
+        document.getElementById("refrigerante").value = job.refrigerante || "";
+        document.getElementById("fecha").value = todayISO();
+        document.getElementById("estado").value = "Diagnóstico";
+        document.getElementById("garantia_dias").value = "90";
+        document.getElementById("proxima_revision").value = "";
+        manoObraEl.value = "";
+        materialesEl.value = "";
+        senaEl.value = "";
+        document.getElementById("trabajo").value = "";
         currentFotoBase64 = "";
         fotoInput.value = "";
         fotoPreview.src = "";
         fotoContainer.classList.add("hidden");
+      } else {
+        document.getElementById("form-title").textContent = job ? "Editar intervención / presupuesto" : "Registrar nueva intervención / presupuesto";
+        document.getElementById("job-id").value = job ? job.id : "";
+        document.getElementById("cliente").value = job ? (job.cliente || "") : "";
+        document.getElementById("telefono").value = job ? (job.telefono || "") : "";
+        document.getElementById("direccion").value = job ? (job.direccion || "") : "";
+        document.getElementById("area").value = job && job.area ? job.area : "Refrigeración Comercial y Familiar";
+        document.getElementById("equipo").value = job ? (job.equipo || "") : "";
+        document.getElementById("refrigerante").value = job && job.refrigerante ? job.refrigerante : "";
+        document.getElementById("fecha").value = job && job.fecha ? job.fecha : todayISO();
+        document.getElementById("estado").value = job && job.estado ? job.estado : "Diagnóstico";
+        document.getElementById("garantia_dias").value = job && job.garantia_dias !== undefined ? String(job.garantia_dias) : "90";
+        document.getElementById("proxima_revision").value = job && job.proxima_revision ? job.proxima_revision : "";
+        manoObraEl.value = job && job.mano_obra ? job.mano_obra : "";
+        materialesEl.value = job && job.materiales ? job.materiales : "";
+        senaEl.value = job && job.sena ? job.sena : "";
+        document.getElementById("trabajo").value = job ? (job.trabajo || "") : "";
+
+        if (job && isSafeImageDataUrl(job.foto)) {
+          currentFotoBase64 = job.foto;
+          fotoPreview.src = job.foto;
+          fotoContainer.classList.remove("hidden");
+        } else {
+          currentFotoBase64 = "";
+          fotoInput.value = "";
+          fotoPreview.src = "";
+          fotoContainer.classList.add("hidden");
+        }
       }
 
       updateTotalPreview();
       formPanel.classList.add("open");
-      formPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      formPanel.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function closeForm() {
@@ -1104,12 +1178,10 @@
         showToast("Completá cliente y detalle del trabajo.", "error");
         return;
       }
-
       const mano_obra = safeNumber(manoObraEl.value);
       const materiales = safeNumber(materialesEl.value);
       const sena = safeNumber(senaEl.value);
       const total = mano_obra + materiales;
-      const saldo = Math.max(0, total - sena);
       const data = {
         cliente,
         telefono: document.getElementById("telefono").value.trim(),
@@ -1125,7 +1197,7 @@
         materiales,
         sena,
         total,
-        saldo,
+        saldo: Math.max(0, total - sena),
         foto: isSafeImageDataUrl(currentFotoBase64) ? currentFotoBase64 : "",
         trabajo,
         actualizado: new Date().toISOString()
@@ -1309,45 +1381,77 @@
         const wa = formatWaLink(j.telefono);
         const maps = formatMapsLink(j.direccion);
         const hasFoto = isSafeImageDataUrl(j.foto);
+        const isExpanded = expandedIds.has(j.id);
+
         return `
-          <article class="job-card st-${sk}">
-            <div class="job-top">
-              <div>
-                ${j.area ? `<div class="job-area">${esc(j.area)}</div>` : ""}
+          <article class="job-card st-${sk} ${isExpanded ? "expanded" : ""}" data-card-id="${esc(j.id)}">
+            <button type="button" class="job-header-btn js-toggle-card" data-id="${esc(j.id)}">
+              <div class="job-header-left">
                 <div class="job-client">${esc(j.cliente)}</div>
                 <div class="job-meta">${esc(formatDateAR(j.fecha))}${j.equipo ? " • " + esc(j.equipo) : ""}</div>
               </div>
+              <div class="job-header-right">
+                <span class="badge badge-${sk}">${esc(j.estado)}</span>
+                <span class="chevron">▼</span>
+              </div>
+            </button>
+
+            <div class="job-body">
+              ${j.area ? `<div class="job-area">${esc(j.area)}</div>` : ""}
               <div class="badges">
                 ${total > 0 && saldo === 0 ? `<span class="badge badge-price">Pagado ${money(total)}</span>` : ""}
-                ${total > 0 && saldo > 0 ? `<span class="badge badge-debt">Saldo ${money(saldo)}</span>` : ""}
-                ${garantia > 0 ? `<span class="badge badge-warranty">Gar. ${garantia}d</span>` : ""}
+                ${total > 0 && saldo > 0 ? `<span class="badge badge-debt">Saldo ${money(saldo)} (de ${money(total)})</span>` : ""}
+                ${garantia > 0 ? `<span class="badge badge-warranty">Garantía ${garantia}d</span>` : ""}
                 ${j.refrigerante ? `<span class="badge badge-gas">${esc(j.refrigerante)}</span>` : ""}
-                <span class="badge badge-${sk}">${esc(j.estado)}</span>
               </div>
-            </div>
-            <div class="job-details">
-              <div style="flex:1; min-width:200px;">
-                ${j.direccion ? `<div><strong>Ubicación:</strong> ${esc(j.direccion)}</div>` : ""}
-                <div><strong>Trabajo:</strong> ${esc(j.trabajo)}</div>
-                ${j.proxima_revision ? `<div><strong>Próx. revisión:</strong> ${esc(formatDateAR(j.proxima_revision))}</div>` : ""}
+              <div class="job-details">
+                <div style="flex:1; min-width:200px;">
+                  ${j.direccion ? `<div><strong>Ubicación:</strong> ${esc(j.direccion)}</div>` : ""}
+                  ${j.telefono ? `<div><strong>Tel/WhatsApp:</strong> ${esc(j.telefono)}</div>` : ""}
+                  <div><strong>Trabajo:</strong> ${esc(j.trabajo)}</div>
+                  ${j.proxima_revision ? `<div><strong>Próx. revisión:</strong> ${esc(formatDateAR(j.proxima_revision))}</div>` : ""}
+                </div>
+                ${hasFoto ? `<img src="${esc(j.foto)}" alt="Foto del equipo" class="photo-thumb js-open-photo" data-id="${esc(j.id)}" title="Tocá para ampliar" />` : ""}
               </div>
-              ${hasFoto ? `<img src="${esc(j.foto)}" alt="Foto del equipo" class="photo-thumb js-open-photo" data-id="${esc(j.id)}" title="Tocá para ampliar" />` : ""}
-            </div>
-            <div class="job-footer">
-              <div class="job-links">
-                <button type="button" class="btn-pdf" data-id="${esc(j.id)}">Presupuesto PDF</button>
-                ${hasFoto ? `<button type="button" class="btn-secondary js-open-photo" data-id="${esc(j.id)}" style="padding:7px 11px; font-size:12px;">Ver foto</button>` : ""}
-                ${wa ? `<a class="btn btn-wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
-                ${maps ? `<a class="btn btn-map" href="${esc(maps)}" target="_blank" rel="noopener">Maps</a>` : ""}
-              </div>
-              <div class="job-links">
-                <button type="button" class="btn-secondary btn-edit" data-id="${esc(j.id)}" style="padding:6px 10px; font-size:12px;">Editar</button>
-                <button type="button" class="btn-danger btn-del" data-id="${esc(j.id)}" style="padding:6px 10px; font-size:12px;">Eliminar</button>
+              <div class="job-footer">
+                <div class="job-links">
+                  <button type="button" class="btn-pdf" data-id="${esc(j.id)}">Presupuesto PDF</button>
+                  <button type="button" class="btn-violet js-clone-client" data-id="${esc(j.id)}" style="padding:7px 11px; font-size:12px;">+ Nueva orden</button>
+                  ${hasFoto ? `<button type="button" class="btn-secondary js-open-photo" data-id="${esc(j.id)}" style="padding:7px 11px; font-size:12px;">Ver foto</button>` : ""}
+                  ${wa ? `<a class="btn btn-wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+                  ${maps ? `<a class="btn btn-map" href="${esc(maps)}" target="_blank" rel="noopener">Maps</a>` : ""}
+                </div>
+                <div class="job-links">
+                  <button type="button" class="btn-secondary btn-edit" data-id="${esc(j.id)}" style="padding:6px 10px; font-size:12px;">Editar</button>
+                  <button type="button" class="btn-danger btn-del" data-id="${esc(j.id)}" style="padding:6px 10px; font-size:12px;">Eliminar</button>
+                </div>
               </div>
             </div>
           </article>
         `;
       }).join("");
+
+      // Toggle acordeón al tocar el nombre del cliente
+      jobsList.querySelectorAll(".js-toggle-card").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          const card = btn.closest(".job-card");
+          if (expandedIds.has(id)) {
+            expandedIds.delete(id);
+            card.classList.remove("expanded");
+          } else {
+            expandedIds.add(id);
+            card.classList.add("expanded");
+          }
+        });
+      });
+
+      jobsList.querySelectorAll(".js-clone-client").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const found = jobs.find(x => x.id === btn.dataset.id);
+          if (found) openForm(found, true);
+        });
+      });
 
       jobsList.querySelectorAll(".js-open-photo").forEach(el => {
         el.addEventListener("click", () => {
@@ -1366,7 +1470,7 @@
       jobsList.querySelectorAll(".btn-edit").forEach(btn => {
         btn.addEventListener("click", () => {
           const found = jobs.find(x => x.id === btn.dataset.id);
-          if (found) openForm(found);
+          if (found) openForm(found, false);
         });
       });
 
@@ -1375,6 +1479,7 @@
           if (!confirm("¿Eliminar esta orden?")) return;
           try {
             await deleteDoc(doc(db, "trabajos_sandelf", btn.dataset.id));
+            expandedIds.delete(btn.dataset.id);
             showToast("Orden eliminada");
           } catch (err) {
             showToast("Error al eliminar: " + err.message, "error");
