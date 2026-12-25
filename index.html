@@ -167,13 +167,16 @@
     .finance-card .f-val { font-size: 21px; font-weight: 900; color: var(--done); margin-top: 2px; }
     .finance-card.pending .f-val { color: var(--diag); }
 
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #e2e8f0; padding: 4px; border-radius: 12px; margin-bottom: 12px; }
-    .tab-btn { background: transparent; color: var(--text-soft); border: none; border-radius: 9px; padding: 10px 12px; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; background: #e2e8f0; padding: 4px; border-radius: 12px; margin-bottom: 12px; }
+    @media (max-width: 560px) { .tabs { grid-template-columns: 1fr; } }
+    .tab-btn { background: transparent; color: var(--text-soft); border: none; border-radius: 9px; padding: 10px 10px; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
     .tab-btn:hover { color: var(--text); }
     .tab-btn.active { background: var(--surface); color: var(--red); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
+    .tab-btn.active.today-tab { color: var(--violet); }
     .tab-btn.active.done-tab { color: var(--done); }
-    .tab-count { background: #cbd5e1; color: var(--text); font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+    .tab-count { background: #cbd5e1; color: var(--text); font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
     .tab-btn.active .tab-count { background: #fee2e2; color: var(--red); }
+    .tab-btn.active.today-tab .tab-count { background: var(--plan-bg); color: var(--violet); }
     .tab-btn.active.done-tab .tab-count { background: var(--done-bg); color: var(--done); }
 
     .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
@@ -193,12 +196,32 @@
     }
     #form-panel.open { display: block; }
     #form-panel h2 { font-size: 15px; margin-bottom: 14px; color: var(--violet); text-transform: uppercase; letter-spacing: 0.5px; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+
+    .form-section {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .form-section-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--violet);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-group.full { grid-column: 1 / -1; }
     .form-group label { font-size: 12px; color: var(--text-soft); font-weight: 700; }
     .form-group input, .form-group select, .form-group textarea {
-      background: var(--surface-2);
+      background: #ffffff;
       border: 1px solid var(--border-strong);
       color: var(--text);
       padding: 10px;
@@ -207,7 +230,7 @@
       outline: none;
     }
     .form-group textarea { resize: vertical; min-height: 70px; }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--violet); background: #ffffff; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--violet); }
 
     .templates-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
     .tpl-btn { background: #f5f3ff; color: var(--violet); border: 1px solid #ddd6fe; border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
@@ -281,7 +304,9 @@
     .job-header-btn:hover { background: var(--surface-2); }
     .job-header-left { min-width: 0; flex: 1; }
     .job-client { font-size: 16px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .job-meta { font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 500; }
+    .job-meta { font-size: 12px; color: var(--muted); margin-top: 3px; font-weight: 500; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .time-pill { background: var(--plan-bg); color: var(--violet); font-weight: 800; font-size: 11px; padding: 1px 7px; border-radius: 999px; }
+    .zone-pill { background: #e2e8f0; color: var(--text-soft); font-weight: 700; font-size: 11px; padding: 1px 7px; border-radius: 999px; }
     .job-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .chevron { font-size: 12px; color: var(--muted); transition: transform 0.2s; font-weight: 800; }
     .job-card.expanded .chevron { transform: rotate(180deg); color: var(--violet); }
@@ -456,109 +481,137 @@
       <form id="job-form">
         <input type="hidden" id="job-id" />
         <input type="hidden" id="numero_presupuesto" />
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="cliente">Cliente / Establecimiento *</label>
-            <input type="text" id="cliente" required maxlength="120" placeholder="Ej: Supermercado / Juan Pérez" />
-          </div>
-          <div class="form-group">
-            <label for="telefono">Teléfono / WhatsApp</label>
-            <input type="tel" id="telefono" maxlength="30" placeholder="Ej: 3513166998" />
-          </div>
-          <div class="form-group full">
-            <label for="direccion">Dirección / Ubicación</label>
-            <input type="text" id="direccion" maxlength="180" placeholder="Ej: Av. Colón 1234, Córdoba Capital" />
-          </div>
-          <div class="form-group">
-            <label for="area">Área de especialización</label>
-            <select id="area">
-              <option value="Refrigeración Comercial y Familiar">01 · Refrigeración Comercial y Familiar</option>
-              <option value="Refrigeración Industrial y Cámaras">02 · Refrigeración Industrial y Cámaras</option>
-              <option value="Aire Acondicionado y Centrales">03 · Aire Acondicionado y Sistemas Centrales</option>
-              <option value="Aire Acondicionado del Automotor">04 · Aire Acondicionado del Automotor</option>
-              <option value="Lavarropas Automáticos">05 · Lavarropas Automáticos</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="equipo">Equipo / Marca / Modelo</label>
-            <input type="text" id="equipo" maxlength="120" placeholder="Ej: Split Inverter 3000F / Cámara baja temp." />
-          </div>
-          <div class="form-group">
-            <label for="refrigerante">Gas refrigerante</label>
-            <select id="refrigerante">
-              <option value="">No aplica / A definir</option>
-              <option value="R-410A">R-410A (Mezcla HFC)</option>
-              <option value="R-32">R-32 (HFC nueva generación)</option>
-              <option value="R-22">R-22 (HCFC)</option>
-              <option value="R-134a">R-134a (Comercial / Automotor)</option>
-              <option value="R-600a">R-600a (Isobutano familiar)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="fecha">Fecha</label>
-            <input type="date" id="fecha" />
-          </div>
-          <div class="form-group">
-            <label for="estado">Etapa de trabajo</label>
-            <select id="estado">
-              <option value="Diagnóstico">01 · Diagnóstico</option>
-              <option value="Plan de intervención">02 · Plan de intervención</option>
-              <option value="Ejecución">03 · Ejecución</option>
-              <option value="Finalizado">04 · Verificación / Finalizado</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="garantia_dias">Garantía (días)</label>
-            <select id="garantia_dias">
-              <option value="0">Sin especificar</option>
-              <option value="30">30 días</option>
-              <option value="60">60 días</option>
-              <option value="90" selected>90 días</option>
-              <option value="180">180 días</option>
-              <option value="365">1 año (365 días)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="proxima_revision">Próxima revisión (preventivo)</label>
-            <input type="date" id="proxima_revision" />
-          </div>
-          <div class="form-group full">
-            <label>Plantillas rápidas (rellenan detalle y valores base editables)</label>
-            <div class="templates-bar" id="templates-bar"></div>
-          </div>
-          <div class="form-group">
-            <label for="mano_obra">Mano de obra ($)</label>
-            <input type="number" id="mano_obra" min="0" step="1" inputmode="numeric" placeholder="0" />
-          </div>
-          <div class="form-group">
-            <label for="materiales">Repuestos / Materiales ($)</label>
-            <input type="number" id="materiales" min="0" step="1" inputmode="numeric" placeholder="0" />
-          </div>
-          <div class="form-group">
-            <label for="sena">Seña / Entregado ($)</label>
-            <input type="number" id="sena" min="0" step="1" inputmode="numeric" placeholder="0" />
-          </div>
-          <div class="form-group full">
-            <label for="materiales_desc">Detalle de repuestos / materiales usados (aparece en el PDF)</label>
-            <textarea id="materiales_desc" maxlength="600" placeholder="Ej: 1 capacitor 35uF, 1.5 m caño cobre 1/4, carga 450g R-410A, cinta aisladora..."></textarea>
-          </div>
-          <div class="form-group full">
-            <div class="budget-total-box">
-              <span>TOTAL: <strong id="total-preview">$0</strong></span>
-              <span style="color:#b45309;">SALDO: <strong id="saldo-preview">$0</strong></span>
+
+        <!-- BLOQUE 1: CLIENTE Y VISITA -->
+        <div class="form-section">
+          <div class="form-section-title">1. Cliente y Visita</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="cliente">Cliente / Establecimiento *</label>
+              <input type="text" id="cliente" required maxlength="120" placeholder="Ej: Juan Pérez" />
+            </div>
+            <div class="form-group">
+              <label for="telefono">Teléfono / WhatsApp</label>
+              <input type="tel" id="telefono" maxlength="30" placeholder="Ej: 3513166998" />
+            </div>
+            <div class="form-group">
+              <label for="zona">Barrio / Zona</label>
+              <input type="text" id="zona" maxlength="60" placeholder="Ej: Nueva Córdoba, Alta Córdoba..." />
+            </div>
+            <div class="form-group">
+              <label for="direccion">Dirección</label>
+              <input type="text" id="direccion" maxlength="180" placeholder="Ej: Av. Colón 1234" />
+            </div>
+            <div class="form-group">
+              <label for="fecha">Fecha de visita</label>
+              <input type="date" id="fecha" />
+            </div>
+            <div class="form-group">
+              <label for="hora">Hora de visita (opcional)</label>
+              <input type="time" id="hora" />
             </div>
           </div>
-          <div class="form-group full">
-            <label for="foto_input">Fotos del equipo / etiqueta / antes-después (máximo 4)</label>
-            <input type="file" id="foto_input" accept="image/*" multiple />
-            <div class="photo-count-hint" id="photo-count-hint">0 de 4 fotos cargadas</div>
-            <div id="fotos-preview-grid" class="photos-grid"></div>
-          </div>
-          <div class="form-group full">
-            <label for="trabajo">Falla detectada / Trabajo realizado *</label>
-            <textarea id="trabajo" required maxlength="1500" placeholder="Describí el diagnóstico, detección de pérdidas o control de funcionamiento..."></textarea>
+        </div>
+
+        <!-- BLOQUE 2: EQUIPO Y TRABAJO -->
+        <div class="form-section">
+          <div class="form-section-title">2. Equipo y Trabajo</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="area">Área de especialización</label>
+              <select id="area">
+                <option value="Refrigeración Comercial y Familiar">01 · Refrigeración Comercial y Familiar</option>
+                <option value="Refrigeración Industrial y Cámaras">02 · Refrigeración Industrial y Cámaras</option>
+                <option value="Aire Acondicionado y Centrales">03 · Aire Acondicionado y Sistemas Centrales</option>
+                <option value="Aire Acondicionado del Automotor">04 · Aire Acondicionado del Automotor</option>
+                <option value="Lavarropas Automáticos">05 · Lavarropas Automáticos</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="equipo">Equipo / Marca / Modelo</label>
+              <input type="text" id="equipo" maxlength="120" placeholder="Ej: Split Inverter 3000F" />
+            </div>
+            <div class="form-group">
+              <label for="refrigerante">Gas refrigerante</label>
+              <select id="refrigerante">
+                <option value="">No aplica / A definir</option>
+                <option value="R-410A">R-410A (Mezcla HFC)</option>
+                <option value="R-32">R-32 (HFC nueva generación)</option>
+                <option value="R-22">R-22 (HCFC)</option>
+                <option value="R-134a">R-134a (Comercial / Automotor)</option>
+                <option value="R-600a">R-600a (Isobutano familiar)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="estado">Etapa de trabajo</label>
+              <select id="estado">
+                <option value="Diagnóstico">01 · Diagnóstico</option>
+                <option value="Plan de intervención">02 · Plan de intervención</option>
+                <option value="Ejecución">03 · Ejecución</option>
+                <option value="Finalizado">04 · Verificación / Finalizado</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Plantillas rápidas</label>
+              <div class="templates-bar" id="templates-bar"></div>
+            </div>
+            <div class="form-group full">
+              <label for="trabajo">Falla detectada / Trabajo realizado *</label>
+              <textarea id="trabajo" required maxlength="1500" placeholder="Describí el diagnóstico, detección de pérdidas o control de funcionamiento..."></textarea>
+            </div>
           </div>
         </div>
+
+        <!-- BLOQUE 3: COSTOS, GARANTÍA Y FOTOS -->
+        <div class="form-section">
+          <div class="form-section-title">3. Costos, Garantía y Fotos</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="mano_obra">Mano de obra ($)</label>
+              <input type="number" id="mano_obra" min="0" step="1" inputmode="numeric" placeholder="0" />
+            </div>
+            <div class="form-group">
+              <label for="materiales">Repuestos / Materiales ($)</label>
+              <input type="number" id="materiales" min="0" step="1" inputmode="numeric" placeholder="0" />
+            </div>
+            <div class="form-group">
+              <label for="sena">Seña / Entregado ($)</label>
+              <input type="number" id="sena" min="0" step="1" inputmode="numeric" placeholder="0" />
+            </div>
+            <div class="form-group">
+              <label for="garantia_dias">Garantía (días)</label>
+              <select id="garantia_dias">
+                <option value="0">Sin especificar</option>
+                <option value="30">30 días</option>
+                <option value="60">60 días</option>
+                <option value="90" selected>90 días</option>
+                <option value="180">180 días</option>
+                <option value="365">1 año (365 días)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="proxima_revision">Próxima revisión (preventivo)</label>
+              <input type="date" id="proxima_revision" />
+            </div>
+            <div class="form-group full">
+              <label for="materiales_desc">Detalle de repuestos / materiales usados (aparece en el PDF)</label>
+              <textarea id="materiales_desc" maxlength="600" placeholder="Ej: 1 capacitor 35uF, 1.5 m caño cobre 1/4, carga 450g R-410A..."></textarea>
+            </div>
+            <div class="form-group full">
+              <div class="budget-total-box">
+                <span>TOTAL: <strong id="total-preview">$0</strong></span>
+                <span style="color:#b45309;">SALDO: <strong id="saldo-preview">$0</strong></span>
+              </div>
+            </div>
+            <div class="form-group full">
+              <label for="foto_input">Fotos del equipo / etiqueta (máximo 4)</label>
+              <input type="file" id="foto_input" accept="image/*" multiple />
+              <div class="photo-count-hint" id="photo-count-hint">0 de 4 fotos cargadas</div>
+              <div id="fotos-preview-grid" class="photos-grid"></div>
+            </div>
+          </div>
+        </div>
+
         <div class="form-actions">
           <button type="button" id="btn-cancel" class="btn-secondary">Cancelar</button>
           <button type="submit" id="btn-save" class="btn-primary">Guardar orden</button>
@@ -567,16 +620,19 @@
     </section>
 
     <div class="tabs">
+      <button type="button" class="tab-btn today-tab" id="tab-today">
+        Hoy (Ruta) <span class="tab-count" id="count-today">0</span>
+      </button>
       <button type="button" class="tab-btn active" id="tab-active">
-        Presupuestos / En proceso <span class="tab-count" id="count-active">0</span>
+        En proceso <span class="tab-count" id="count-active">0</span>
       </button>
       <button type="button" class="tab-btn done-tab" id="tab-done">
-        Trabajos Finalizados <span class="tab-count" id="count-done">0</span>
+        Finalizados <span class="tab-count" id="count-done">0</span>
       </button>
     </div>
 
     <div class="controls">
-      <input type="text" id="search-input" placeholder="Buscar por N.° interno, cliente, dirección, equipo o gas..." />
+      <input type="text" id="search-input" placeholder="Buscar por N.° interno, cliente, barrio, equipo o gas..." />
       <select id="filter-substatus">
         <option value="Todos">Todas las etapas</option>
         <option value="Diagnóstico">01 · Diagnóstico</option>
@@ -701,6 +757,7 @@
     const jobsList = document.getElementById("jobs-list");
     const searchInput = document.getElementById("search-input");
     const filterSubStatus = document.getElementById("filter-substatus");
+    const tabTodayBtn = document.getElementById("tab-today");
     const tabActiveBtn = document.getElementById("tab-active");
     const tabDoneBtn = document.getElementById("tab-done");
     const financeBar = document.getElementById("finance-bar");
@@ -877,21 +934,17 @@
       renderFormPhotos();
     });
 
-    tabActiveBtn.addEventListener("click", () => {
-      activeTab = "active";
-      tabActiveBtn.classList.add("active");
-      tabDoneBtn.classList.remove("active");
-      filterSubStatus.classList.remove("hidden");
+    function setTab(tab) {
+      activeTab = tab;
+      tabTodayBtn.classList.toggle("active", tab === "today");
+      tabActiveBtn.classList.toggle("active", tab === "active");
+      tabDoneBtn.classList.toggle("active", tab === "done");
+      filterSubStatus.classList.toggle("hidden", tab !== "active");
       render();
-    });
-
-    tabDoneBtn.addEventListener("click", () => {
-      activeTab = "done";
-      tabDoneBtn.classList.add("active");
-      tabActiveBtn.classList.remove("active");
-      filterSubStatus.classList.add("hidden");
-      render();
-    });
+    }
+    tabTodayBtn.addEventListener("click", () => setTab("today"));
+    tabActiveBtn.addEventListener("click", () => setTab("active"));
+    tabDoneBtn.addEventListener("click", () => setTab("done"));
 
     let toastTimer = null;
     function showToast(msg, type = "success") {
@@ -952,9 +1005,9 @@
       return `https://wa.me/${full}`;
     }
 
-    function formatMapsLink(address) {
-      const addr = String(address || "").trim();
-      return addr ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}` : "";
+    function formatMapsLink(address, zona) {
+      const query = [address, zona].filter(Boolean).join(", ").trim();
+      return query ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}` : "";
     }
 
     function todayISO() {
@@ -1020,7 +1073,9 @@
         document.getElementById("numero_presupuesto").value = "";
         document.getElementById("cliente").value = job.cliente || "";
         document.getElementById("telefono").value = job.telefono || "";
+        document.getElementById("zona").value = job.zona || "";
         document.getElementById("direccion").value = job.direccion || "";
+        document.getElementById("hora").value = "";
         document.getElementById("area").value = job.area || "Refrigeración Comercial y Familiar";
         document.getElementById("equipo").value = job.equipo || "";
         document.getElementById("refrigerante").value = job.refrigerante || "";
@@ -1043,7 +1098,9 @@
         document.getElementById("numero_presupuesto").value = nextNum;
         document.getElementById("cliente").value = job ? (job.cliente || "") : "";
         document.getElementById("telefono").value = job ? (job.telefono || "") : "";
+        document.getElementById("zona").value = job ? (job.zona || "") : "";
         document.getElementById("direccion").value = job ? (job.direccion || "") : "";
+        document.getElementById("hora").value = job ? (job.hora || "") : "";
         document.getElementById("area").value = job && job.area ? job.area : "Refrigeración Comercial y Familiar";
         document.getElementById("equipo").value = job ? (job.equipo || "") : "";
         document.getElementById("refrigerante").value = job && job.refrigerante ? job.refrigerante : "";
@@ -1102,7 +1159,9 @@
       const data = {
         cliente,
         telefono: document.getElementById("telefono").value.trim(),
+        zona: document.getElementById("zona").value.trim(),
         direccion: document.getElementById("direccion").value.trim(),
+        hora: document.getElementById("hora").value || "",
         area: document.getElementById("area").value,
         equipo: document.getElementById("equipo").value.trim(),
         refrigerante: document.getElementById("refrigerante").value,
@@ -1177,7 +1236,7 @@
               <p>
                 <strong>${esc(j.cliente || "-")}</strong><br>
                 ${j.telefono ? `Tel/WhatsApp: ${esc(j.telefono)}<br>` : ""}
-                ${j.direccion ? `Dirección: ${esc(j.direccion)}` : ""}
+                ${j.direccion ? `Dirección: ${esc(j.direccion)}${j.zona ? ` (${esc(j.zona)})` : ""}` : (j.zona ? `Zona: ${esc(j.zona)}` : "")}
               </p>
             </div>
             <div class="pdf-box red-accent">
@@ -1256,8 +1315,12 @@
     function render() {
       const q = searchInput.value.trim().toLowerCase();
       const subStatus = filterSubStatus.value;
-      const currentMonth = todayISO().slice(0, 7);
+      const today = todayISO();
+      const currentMonth = today.slice(0, 7);
 
+      const todayJobs = jobs
+        .filter(j => j.fecha === today && statusKey(j.estado) !== "Finalizado")
+        .sort((a, b) => String(a.hora || "99:99").localeCompare(String(b.hora || "99:99")));
       const activeJobs = jobs.filter(j => statusKey(j.estado) !== "Finalizado");
       const doneJobs = jobs.filter(j => statusKey(j.estado) === "Finalizado");
 
@@ -1266,6 +1329,7 @@
       document.getElementById("stat-exec").textContent = jobs.filter(j => statusKey(j.estado) === "Plan" || statusKey(j.estado) === "Ejecucion").length;
       document.getElementById("stat-done").textContent = doneJobs.length;
 
+      document.getElementById("count-today").textContent = todayJobs.length;
       document.getElementById("count-active").textContent = activeJobs.length;
       document.getElementById("count-done").textContent = doneJobs.length;
 
@@ -1282,16 +1346,21 @@
       document.getElementById("fin-month").textContent = money(facturadoMes);
       document.getElementById("fin-pending").textContent = money(pendienteCobro);
 
-      const baseList = activeTab === "done" ? doneJobs : activeJobs;
+      const baseList = activeTab === "today" ? todayJobs : (activeTab === "done" ? doneJobs : activeJobs);
       const filtered = baseList.filter(j => {
-        const matchSub = activeTab === "done" || subStatus === "Todos" || j.estado === subStatus;
+        const matchSub = activeTab !== "active" || subStatus === "Todos" || j.estado === subStatus;
         const num = formatPresupuestoNum(j);
-        const text = `${num} ${j.cliente || ""} ${j.telefono || ""} ${j.direccion || ""} ${j.area || ""} ${j.equipo || ""} ${j.refrigerante || ""} ${j.trabajo || ""} ${j.materiales_desc || ""}`.toLowerCase();
+        const text = `${num} ${j.cliente || ""} ${j.telefono || ""} ${j.zona || ""} ${j.direccion || ""} ${j.area || ""} ${j.equipo || ""} ${j.refrigerante || ""} ${j.trabajo || ""} ${j.materiales_desc || ""}`.toLowerCase();
         return matchSub && (!q || text.includes(q));
       });
 
       if (!filtered.length) {
-        jobsList.innerHTML = `<div class="empty-state">${activeTab === "done" ? "Todavía no hay trabajos finalizados con ese filtro." : "No hay presupuestos ni órdenes en proceso con ese filtro."}</div>`;
+        const emptyMsg = activeTab === "today"
+          ? "No tenés visitas pendientes cargadas para hoy."
+          : (activeTab === "done"
+            ? "Todavía no hay trabajos finalizados con ese filtro."
+            : "No hay presupuestos ni órdenes en proceso con ese filtro.");
+        jobsList.innerHTML = `<div class="empty-state">${emptyMsg}</div>`;
         return;
       }
 
@@ -1303,7 +1372,7 @@
         const saldo = Math.max(0, total - sena);
         const garantia = safeNumber(j.garantia_dias);
         const wa = formatWaLink(j.telefono);
-        const maps = formatMapsLink(j.direccion);
+        const maps = formatMapsLink(j.direccion, j.zona);
         const fotos = getJobFotos(j);
         const isExpanded = expandedIds.has(j.id);
 
@@ -1312,7 +1381,12 @@
             <button type="button" class="job-header-btn js-toggle-card" data-id="${esc(j.id)}">
               <div class="job-header-left">
                 <div class="job-client">${esc(j.cliente)}</div>
-                <div class="job-meta">${esc(formatDateAR(j.fecha))}${j.equipo ? " • " + esc(j.equipo) : ""}</div>
+                <div class="job-meta">
+                  ${j.hora ? `<span class="time-pill">${esc(j.hora)} hs</span>` : ""}
+                  <span>${esc(formatDateAR(j.fecha))}</span>
+                  ${j.zona ? `<span class="zone-pill">${esc(j.zona)}</span>` : ""}
+                  ${j.equipo ? `<span>• ${esc(j.equipo)}</span>` : ""}
+                </div>
               </div>
               <div class="job-header-right">
                 <span class="badge badge-${sk}">${esc(j.estado)}</span>
@@ -1330,7 +1404,7 @@
                 ${j.refrigerante ? `<span class="badge badge-gas">${esc(j.refrigerante)}</span>` : ""}
               </div>
               <div class="job-details">
-                ${j.direccion ? `<div><strong>Ubicación:</strong> ${esc(j.direccion)}</div>` : ""}
+                ${j.direccion ? `<div><strong>Ubicación:</strong> ${esc(j.direccion)}${j.zona ? ` (${esc(j.zona)})` : ""}</div>` : ""}
                 ${j.telefono ? `<div><strong>Tel/WhatsApp:</strong> ${esc(j.telefono)}</div>` : ""}
                 <div><strong>Trabajo:</strong> ${esc(j.trabajo)}</div>
                 ${j.materiales_desc ? `<div><strong>Materiales:</strong> ${esc(j.materiales_desc)}</div>` : ""}
@@ -1442,12 +1516,12 @@
     document.getElementById("btn-export").addEventListener("click", () => {
       try {
         if (!jobs.length) return showToast("No hay datos para exportar", "error");
-        const headers = ["N.° Interno", "Fecha", "Cliente", "Teléfono", "Dirección", "Área", "Equipo", "Gas", "Estado", "Garantía (días)", "Próx. revisión", "Mano de obra", "Materiales ($)", "Detalle materiales", "Total", "Seña", "Saldo", "Trabajo"];
+        const headers = ["N.° Interno", "Fecha", "Hora", "Barrio/Zona", "Cliente", "Teléfono", "Dirección", "Área", "Equipo", "Gas", "Estado", "Garantía (días)", "Próx. revisión", "Mano de obra", "Materiales ($)", "Detalle materiales", "Total", "Seña", "Saldo", "Trabajo"];
         const rows = jobs.map(j => {
           const tot = safeNumber(j.total || (safeNumber(j.mano_obra) + safeNumber(j.materiales)));
           const sena = safeNumber(j.sena);
           return [
-            formatPresupuestoNum(j), j.fecha, j.cliente, j.telefono, j.direccion, j.area || "", j.equipo,
+            formatPresupuestoNum(j), j.fecha, j.hora || "", j.zona || "", j.cliente, j.telefono, j.direccion, j.area || "", j.equipo,
             j.refrigerante || "", j.estado, safeNumber(j.garantia_dias), j.proxima_revision || "",
             safeNumber(j.mano_obra), safeNumber(j.materiales), j.materiales_desc || "", tot, sena, Math.max(0, tot - sena), j.trabajo
           ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",");
