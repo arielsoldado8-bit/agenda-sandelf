@@ -125,6 +125,8 @@
     .btn-primary:hover { background: var(--red-hover); }
     .btn-violet { background: var(--violet); color: #fff; }
     .btn-violet:hover { background: var(--violet-hover); }
+    .btn-done { background: var(--done); color: #fff; padding: 7px 12px; font-size: 12px; }
+    .btn-done:hover { background: #047857; }
     .btn-secondary { background: var(--surface-2); color: var(--text-soft); border: 1px solid var(--border-strong); }
     .btn-secondary:hover { background: #e2e8f0; }
     .btn-danger { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
@@ -136,7 +138,6 @@
     .btn-pdf { background: var(--red); color: #fff; padding: 7px 12px; font-size: 12px; }
     .btn-pdf:hover { background: var(--red-hover); }
 
-    /* Stats compactas */
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
     @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); } }
     .stat-card {
@@ -153,73 +154,21 @@
     .stat-card .label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600; }
     .stat-card .value { font-size: 22px; font-weight: 800; margin-top: 2px; color: var(--text); }
 
-    /* Bloque financiero privado (oculto por defecto) */
     .finance-wrapper { margin-bottom: 16px; }
-    .finance-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .finance-header span {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .finance-toggle-btn {
-      padding: 5px 12px;
-      font-size: 12px;
-      background: var(--surface);
-      color: var(--text-soft);
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-    }
+    .finance-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .finance-header span { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .finance-toggle-btn { padding: 5px 12px; font-size: 12px; background: var(--surface); color: var(--text-soft); border: 1px solid var(--border-strong); border-radius: 999px; }
     .finance-toggle-btn:hover { background: #e2e8f0; }
 
-    .finance-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-    }
-    .finance-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--done);
-      border-radius: var(--radius);
-      padding: 13px 16px;
-      box-shadow: var(--shadow);
-    }
+    .finance-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .finance-card { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--done); border-radius: var(--radius); padding: 13px 16px; box-shadow: var(--shadow); }
     .finance-card.pending { border-left-color: var(--diag); }
     .finance-card .f-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700; }
     .finance-card .f-val { font-size: 21px; font-weight: 900; color: var(--done); margin-top: 2px; }
     .finance-card.pending .f-val { color: var(--diag); }
 
-    /* Pestañas */
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: #e2e8f0;
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 12px;
-    }
-    .tab-btn {
-      background: transparent;
-      color: var(--text-soft);
-      border: none;
-      border-radius: 9px;
-      padding: 10px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-    }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #e2e8f0; padding: 4px; border-radius: 12px; margin-bottom: 12px; }
+    .tab-btn { background: transparent; color: var(--text-soft); border: none; border-radius: 9px; padding: 10px 12px; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
     .tab-btn:hover { color: var(--text); }
     .tab-btn.active { background: var(--surface); color: var(--red); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
     .tab-btn.active.done-tab { color: var(--done); }
@@ -228,19 +177,10 @@
     .tab-btn.active.done-tab .tab-count { background: var(--done-bg); color: var(--done); }
 
     .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .controls input, .controls select {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-      outline: none;
-    }
+    .controls input, .controls select { background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 14px; outline: none; }
     .controls input { flex: 1; min-width: 200px; }
     .controls input:focus, .controls select:focus { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12); }
 
-    /* Formulario */
     #form-panel {
       background: var(--surface);
       border: 1px solid var(--border-strong);
@@ -266,29 +206,11 @@
       font-size: 14px;
       outline: none;
     }
-    .form-group textarea { resize: vertical; min-height: 75px; }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      border-color: var(--violet);
-      background: #ffffff;
-    }
+    .form-group textarea { resize: vertical; min-height: 70px; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--violet); background: #ffffff; }
 
-    /* Plantillas rápidas */
-    .templates-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 2px;
-    }
-    .tpl-btn {
-      background: #f5f3ff;
-      color: var(--violet);
-      border: 1px solid #ddd6fe;
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .templates-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .tpl-btn { background: #f5f3ff; color: var(--violet); border: 1px solid #ddd6fe; border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
     .tpl-btn:hover { background: #ede9fe; border-color: var(--violet); }
 
     .budget-total-box {
@@ -305,19 +227,30 @@
       align-items: center;
       justify-content: space-between;
     }
-    .photo-preview-wrap { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
-    .photo-thumb {
-      width: 72px;
-      height: 72px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 2px solid var(--border-strong);
-      cursor: pointer;
-    }
+
+    .photos-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .photo-item { position: relative; width: 76px; height: 76px; }
+    .photo-thumb { width: 76px; height: 76px; object-fit: cover; border-radius: 8px; border: 2px solid var(--border-strong); cursor: pointer; display: block; }
     .photo-thumb:hover { border-color: var(--violet); }
+    .photo-remove-btn {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border-radius: 50%;
+      background: #dc2626;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    .photo-count-hint { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
     .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 
-    /* Lista limpia en formato Acordeón (Nombre primero, detalles al tocar) */
     #jobs-list { display: grid; gap: 8px; }
     .job-card {
       background: var(--surface);
@@ -326,7 +259,6 @@
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: var(--shadow);
-      transition: border-color 0.15s;
     }
     .job-card.st-Diagnostico { border-left-color: var(--diag); }
     .job-card.st-Plan { border-left-color: var(--plan); }
@@ -354,12 +286,7 @@
     .chevron { font-size: 12px; color: var(--muted); transition: transform 0.2s; font-weight: 800; }
     .job-card.expanded .chevron { transform: rotate(180deg); color: var(--violet); }
 
-    .job-body {
-      display: none;
-      padding: 0 16px 16px;
-      border-top: 1px solid var(--border);
-      background: #fcfdff;
-    }
+    .job-body { display: none; padding: 0 16px 16px; border-top: 1px solid var(--border); background: #fcfdff; }
     .job-card.expanded .job-body { display: block; }
 
     .job-area { font-size: 11px; font-weight: 700; color: var(--violet); text-transform: uppercase; letter-spacing: 0.4px; margin-top: 12px; margin-bottom: 6px; }
@@ -369,43 +296,21 @@
     .badge-Plan { background: var(--plan-bg); color: #5b21b6; }
     .badge-Ejecucion { background: var(--exec-bg); color: #991b1b; }
     .badge-Finalizado { background: var(--done-bg); color: #065f46; }
+    .badge-num { background: #e2e8f0; color: #0f172a; }
     .badge-gas { background: #ede9fe; color: #5b21b6; }
     .badge-price { background: #d1fae5; color: #065f46; }
     .badge-debt { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
     .badge-warranty { background: #e0f2fe; color: #0369a1; }
 
-    .job-details { font-size: 13.5px; color: var(--text-soft); line-height: 1.5; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .job-details { font-size: 13.5px; color: var(--text-soft); line-height: 1.5; margin-bottom: 12px; }
     .job-details strong { color: var(--text); font-weight: 700; }
 
-    .job-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border-strong);
-    }
+    .job-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px dashed var(--border-strong); }
     .job-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius);
-    }
+    .empty-state { text-align: center; padding: 40px 20px; color: var(--muted); background: var(--surface); border: 1px dashed var(--border-strong); border-radius: var(--radius); }
 
-    footer {
-      margin-top: 28px;
-      padding: 16px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      border-top: 1px solid var(--border-strong);
-      line-height: 1.6;
-    }
+    footer { margin-top: 28px; padding: 16px; text-align: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border-strong); line-height: 1.6; }
     footer strong { color: var(--text); }
     footer a { color: var(--violet); text-decoration: none; font-weight: 600; }
 
@@ -430,73 +335,16 @@
     #toast.success { background: #047857; }
     .hidden { display: none !important; }
 
-    /* ===== VISOR MODAL DE FOTOS ===== */
-    #photo-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.9);
-      z-index: 3000;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      gap: 14px;
-    }
+    #photo-modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.92); z-index: 3000; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; gap: 14px; }
     #photo-modal.open { display: flex; }
-    #photo-modal img {
-      max-width: 96vw;
-      max-height: 78vh;
-      border-radius: 10px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
-      background: #fff;
-    }
+    #photo-modal img { max-width: 96vw; max-height: 78vh; border-radius: 10px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6); background: #fff; }
     .photo-modal-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
-    /* ===== MODAL VISTA PREVIA PDF ===== */
-    #pdf-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.72);
-      z-index: 2000;
-      overflow-y: auto;
-      padding: 20px 12px;
-      display: none;
-    }
+    #pdf-modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); z-index: 2000; overflow-y: auto; padding: 20px 12px; display: none; }
     #pdf-modal.open { display: block; }
-    .pdf-toolbar {
-      max-width: 794px;
-      margin: 0 auto 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      box-shadow: var(--shadow-md);
-    }
-    .pdf-sheet {
-      max-width: 794px;
-      margin: 0 auto;
-      background: #ffffff;
-      color: #0f172a;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-    .pdf-header {
-      background: #0b1630;
-      color: #ffffff;
-      padding: 26px 32px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      border-bottom: 6px solid #d62828;
-    }
+    .pdf-toolbar { max-width: 794px; margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; box-shadow: var(--shadow-md); }
+    .pdf-sheet { max-width: 794px; margin: 0 auto; background: #ffffff; color: #0f172a; border-radius: 8px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
+    .pdf-header { background: #0b1630; color: #ffffff; padding: 26px 32px; display: flex; justify-content: space-between; align-items: center; gap: 20px; border-bottom: 6px solid #d62828; }
     .pdf-brand { display: flex; align-items: center; gap: 16px; }
     .pdf-logo { width: 78px; height: 78px; border-radius: 50%; object-fit: cover; border: 3px solid #d62828; background: #fff; }
     .pdf-brand h2 { font-size: 26px; font-weight: 900; letter-spacing: 1.5px; margin: 0; }
@@ -504,8 +352,7 @@
     .pdf-brand .pdf-contact { font-size: 11px; color: #cbd5e1; margin-top: 6px; line-height: 1.45; }
     .pdf-doc-info { text-align: right; }
     .pdf-doc-info .pdf-tag { display: inline-block; background: #7c3aed; color: #ffffff; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 6px; letter-spacing: 1px; text-transform: uppercase; }
-    .pdf-doc-info .pdf-num { font-size: 14px; font-weight: 800; margin-top: 8px; }
-    .pdf-doc-info .pdf-date { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+    .pdf-doc-info .pdf-date { font-size: 12px; color: #cbd5e1; margin-top: 8px; }
     .pdf-body { padding: 28px 32px; }
     .pdf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
     .pdf-box { border: 1px solid #cbd5e1; border-left: 4px solid #7c3aed; border-radius: 6px; padding: 12px 14px; background: #f8fafc; }
@@ -608,6 +455,7 @@
       <h2 id="form-title">Registrar nueva intervención / presupuesto</h2>
       <form id="job-form">
         <input type="hidden" id="job-id" />
+        <input type="hidden" id="numero_presupuesto" />
         <div class="form-grid">
           <div class="form-group">
             <label for="cliente">Cliente / Establecimiento *</label>
@@ -680,15 +528,19 @@
           </div>
           <div class="form-group">
             <label for="mano_obra">Mano de obra ($)</label>
-            <input type="number" id="mano_obra" min="0" step="100" placeholder="0" />
+            <input type="number" id="mano_obra" min="0" step="1" inputmode="numeric" placeholder="0" />
           </div>
           <div class="form-group">
             <label for="materiales">Repuestos / Materiales ($)</label>
-            <input type="number" id="materiales" min="0" step="100" placeholder="0" />
+            <input type="number" id="materiales" min="0" step="1" inputmode="numeric" placeholder="0" />
           </div>
           <div class="form-group">
             <label for="sena">Seña / Entregado ($)</label>
-            <input type="number" id="sena" min="0" step="100" placeholder="0" />
+            <input type="number" id="sena" min="0" step="1" inputmode="numeric" placeholder="0" />
+          </div>
+          <div class="form-group full">
+            <label for="materiales_desc">Detalle de repuestos / materiales usados (aparece en el PDF)</label>
+            <textarea id="materiales_desc" maxlength="600" placeholder="Ej: 1 capacitor 35uF, 1.5 m caño cobre 1/4, carga 450g R-410A, cinta aisladora..."></textarea>
           </div>
           <div class="form-group full">
             <div class="budget-total-box">
@@ -697,16 +549,14 @@
             </div>
           </div>
           <div class="form-group full">
-            <label for="foto_input">Foto del equipo / etiqueta / antes-después (opcional)</label>
-            <input type="file" id="foto_input" accept="image/*" />
-            <div id="foto-preview-container" class="photo-preview-wrap hidden">
-              <img id="foto-preview" class="photo-thumb" alt="Vista previa" />
-              <button type="button" id="btn-remove-foto" class="btn-danger" style="padding:6px 10px; font-size:12px;">Quitar foto</button>
-            </div>
+            <label for="foto_input">Fotos del equipo / etiqueta / antes-después (máximo 4)</label>
+            <input type="file" id="foto_input" accept="image/*" multiple />
+            <div class="photo-count-hint" id="photo-count-hint">0 de 4 fotos cargadas</div>
+            <div id="fotos-preview-grid" class="photos-grid"></div>
           </div>
           <div class="form-group full">
             <label for="trabajo">Falla detectada / Trabajo realizado *</label>
-            <textarea id="trabajo" required maxlength="1500" placeholder="Describí el diagnóstico, detección de pérdidas, repuestos o control de funcionamiento..."></textarea>
+            <textarea id="trabajo" required maxlength="1500" placeholder="Describí el diagnóstico, detección de pérdidas o control de funcionamiento..."></textarea>
           </div>
         </div>
         <div class="form-actions">
@@ -726,7 +576,7 @@
     </div>
 
     <div class="controls">
-      <input type="text" id="search-input" placeholder="Buscar por nombre de cliente, dirección, equipo o gas..." />
+      <input type="text" id="search-input" placeholder="Buscar por N.° interno, cliente, dirección, equipo o gas..." />
       <select id="filter-substatus">
         <option value="Todos">Todas las etapas</option>
         <option value="Diagnóstico">01 · Diagnóstico</option>
@@ -788,37 +638,43 @@
     };
 
     const ALLOWED_EMAIL = "arielsoldado8@gmail.com";
+    const MAX_PHOTOS = 4;
 
-    // Plantillas rápidas de tareas frecuentes (editables)
     const QUICK_TEMPLATES = [
       {
         label: "Limpieza + control gas",
         text: "Mantenimiento preventivo: limpieza de filtros, serpentina evaporadora y condensadora, control de drenaje, consumo eléctrico y presiones de gas refrigerante.",
+        mat_desc: "Productos de limpieza dieléctrica/desengrasante.",
         mo: 45000, mat: 0
       },
       {
         label: "Pérdida + soldadura + R-410A",
         text: "Detección de pérdida mediante presurización con nitrógeno, reparación/soldadura, vacío profundo del circuito y recarga completa de gas refrigerante R-410A.",
+        mat_desc: "Nitrógeno para prueba, varilla de plata/cobre y carga de gas R-410A.",
         mo: 95000, mat: 45000, gas: "R-410A"
       },
       {
         label: "Cambio capacitor / plaqueta",
-        text: "Diagnóstico eléctrico, reemplazo de componente defectuoso (capacitor / plaqueta electrónica), prueba de arranque y control de amperaje.",
+        text: "Diagnóstico eléctrico, reemplazo de componente defectuoso, prueba de arranque y control de amperaje.",
+        mat_desc: "Capacitor / placa electrónica de reemplazo.",
         mo: 55000, mat: 25000
       },
       {
         label: "Rodamientos / bomba lavarropas",
-        text: "Desarme de equipo, reemplazo de repuesto (rodamientos / retén / bomba de desagote), prueba de llenado, lavado y centrifugado.",
+        text: "Desarme de equipo, reemplazo de repuesto, prueba de llenado, lavado y centrifugado.",
+        mat_desc: "Kit de rodamientos, retén / bomba de desagote.",
         mo: 75000, mat: 35000, area: "Lavarropas Automáticos"
       },
       {
         label: "A/C Automotor + carga",
         text: "Prueba de estanqueidad en circuito de aire acondicionado automotor, vacío y carga de gas refrigerante R-134a con control de temperatura en salida.",
+        mat_desc: "Gas refrigerante R-134a y aceite lubricante para compresor.",
         mo: 60000, mat: 30000, gas: "R-134a", area: "Aire Acondicionado del Automotor"
       },
       {
         label: "Visita / Diagnóstico",
         text: "Visita técnica en domicilio, inspección general del equipo, medición de parámetros y elaboración de diagnóstico y presupuesto.",
+        mat_desc: "",
         mo: 25000, mat: 0
       }
     ];
@@ -831,7 +687,7 @@
     const jobsCol = collection(db, "trabajos_sandelf");
     let jobs = [];
     let unsubscribe = null;
-    let currentFotoBase64 = "";
+    let currentFotos = [];
     let activeTab = "active";
     let showFinance = false;
     const expandedIds = new Set();
@@ -856,23 +712,23 @@
     const totalPreviewEl = document.getElementById("total-preview");
     const saldoPreviewEl = document.getElementById("saldo-preview");
     const fotoInput = document.getElementById("foto_input");
-    const fotoPreview = document.getElementById("foto-preview");
-    const fotoContainer = document.getElementById("foto-preview-container");
+    const fotosPreviewGrid = document.getElementById("fotos-preview-grid");
+    const photoCountHint = document.getElementById("photo-count-hint");
     const photoModal = document.getElementById("photo-modal");
     const photoModalImg = document.getElementById("photo-modal-img");
     const photoModalDownload = document.getElementById("photo-modal-download");
     const pdfModal = document.getElementById("pdf-modal");
     const pdfContent = document.getElementById("pdf-content");
 
-    // Render botones de plantillas rápidas
     const templatesBar = document.getElementById("templates-bar");
-    QUICK_TEMPLATES.forEach((tpl, idx) => {
+    QUICK_TEMPLATES.forEach((tpl) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "tpl-btn";
       btn.textContent = tpl.label;
       btn.addEventListener("click", () => {
         document.getElementById("trabajo").value = tpl.text;
+        document.getElementById("materiales_desc").value = tpl.mat_desc || "";
         manoObraEl.value = tpl.mo || "";
         materialesEl.value = tpl.mat || "";
         if (tpl.gas) document.getElementById("refrigerante").value = tpl.gas;
@@ -899,15 +755,37 @@
       return typeof url === "string" && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(url);
     }
 
-    function openPhotoModal(src, cliente = "equipo") {
+    function getJobFotos(j) {
+      if (Array.isArray(j.fotos) && j.fotos.length) {
+        return j.fotos.filter(isSafeImageDataUrl).slice(0, MAX_PHOTOS);
+      }
+      if (isSafeImageDataUrl(j.foto)) return [j.foto];
+      return [];
+    }
+
+    function formatPresupuestoNum(j) {
+      const n = Number(j.numero_presupuesto);
+      if (Number.isInteger(n) && n > 0) return String(n).padStart(4, "0");
+      return String(j.id || "0001").slice(-5).toUpperCase();
+    }
+
+    function getNextPresupuestoNum() {
+      const maxNum = jobs.reduce((max, j) => {
+        const n = Number(j.numero_presupuesto);
+        return Number.isInteger(n) && n > max ? n : max;
+      }, 0);
+      return maxNum + 1;
+    }
+
+    function openPhotoModal(src, cliente = "equipo", idx = 0) {
       if (!isSafeImageDataUrl(src)) {
-        showToast("No se pudo abrir la foto (formato inválido).", "error");
+        showToast("No se pudo abrir la foto.", "error");
         return;
       }
       photoModalImg.src = src;
       photoModalDownload.href = src;
       const safeName = String(cliente).replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 30) || "equipo";
-      photoModalDownload.download = `sandelf_${safeName}.jpg`;
+      photoModalDownload.download = `sandelf_${safeName}_${idx + 1}.jpg`;
       photoModal.classList.add("open");
     }
     function closePhotoModal() {
@@ -916,9 +794,87 @@
     }
     document.getElementById("photo-modal-close").addEventListener("click", closePhotoModal);
     photoModal.addEventListener("click", (e) => { if (e.target === photoModal) closePhotoModal(); });
-    fotoPreview.addEventListener("click", () => { if (currentFotoBase64) openPhotoModal(currentFotoBase64, "vista_previa"); });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") { closePhotoModal(); pdfModal.classList.remove("open"); }
+    });
+
+    function renderFormPhotos() {
+      photoCountHint.textContent = `${currentFotos.length} de ${MAX_PHOTOS} fotos cargadas`;
+      fotosPreviewGrid.innerHTML = currentFotos.map((src, idx) => `
+        <div class="photo-item">
+          <img src="${esc(src)}" alt="Foto ${idx + 1}" class="photo-thumb js-form-photo" data-idx="${idx}" />
+          <button type="button" class="photo-remove-btn js-remove-form-photo" data-idx="${idx}" title="Quitar">×</button>
+        </div>
+      `).join("");
+
+      fotosPreviewGrid.querySelectorAll(".js-form-photo").forEach(img => {
+        img.addEventListener("click", () => {
+          const i = Number(img.dataset.idx);
+          if (currentFotos[i]) openPhotoModal(currentFotos[i], "vista_previa", i);
+        });
+      });
+      fotosPreviewGrid.querySelectorAll(".js-remove-form-photo").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentFotos.splice(Number(btn.dataset.idx), 1);
+          renderFormPhotos();
+        });
+      });
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("No se pudo leer la imagen."));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Formato no compatible."));
+          img.onload = () => {
+            try {
+              const canvas = document.createElement("canvas");
+              const maxW = 640;
+              const scale = img.width > maxW ? maxW / img.width : 1;
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL("image/jpeg", 0.58));
+            } catch (err) {
+              reject(err);
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    fotoInput.addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      fotoInput.value = "";
+      if (!files.length) return;
+      const available = MAX_PHOTOS - currentFotos.length;
+      if (available <= 0) {
+        showToast(`Ya cargaste el máximo de ${MAX_PHOTOS} fotos.`, "error");
+        return;
+      }
+      const toProcess = files.slice(0, available);
+      if (files.length > available) {
+        showToast(`Solo se agregaron ${available} foto(s) (máximo ${MAX_PHOTOS}).`, "error");
+      }
+      for (const file of toProcess) {
+        if (!file.type || !file.type.startsWith("image/")) continue;
+        try {
+          const dataUrl = await compressImageFile(file);
+          const totalSize = currentFotos.reduce((s, x) => s + x.length, 0) + dataUrl.length;
+          if (totalSize > 880000) {
+            showToast("Límite de tamaño alcanzado para guardar en Firestore. Probá con fotos más livianas.", "error");
+            break;
+          }
+          currentFotos.push(dataUrl);
+        } catch (err) {
+          showToast(err.message || "Error al procesar imagen.", "error");
+        }
+      }
+      renderFormPhotos();
     });
 
     tabActiveBtn.addEventListener("click", () => {
@@ -956,7 +912,7 @@
     }
 
     function safeNumber(v) {
-      const n = Number(v);
+      const n = Math.round(Number(v));
       return Number.isFinite(n) && n >= 0 ? n : 0;
     }
 
@@ -964,61 +920,23 @@
       return "$" + safeNumber(n).toLocaleString("es-AR");
     }
 
+    function sanitizeIntegerInput(el) {
+      el.addEventListener("input", () => {
+        const cleaned = el.value.replace(/\D/g, "");
+        if (el.value !== cleaned) el.value = cleaned;
+        updateTotalPreview();
+      });
+    }
+    sanitizeIntegerInput(manoObraEl);
+    sanitizeIntegerInput(materialesEl);
+    sanitizeIntegerInput(senaEl);
+
     function updateTotalPreview() {
       const total = safeNumber(manoObraEl.value) + safeNumber(materialesEl.value);
       const sena = safeNumber(senaEl.value);
       totalPreviewEl.textContent = money(total);
       saldoPreviewEl.textContent = money(Math.max(0, total - sena));
     }
-    manoObraEl.addEventListener("input", updateTotalPreview);
-    materialesEl.addEventListener("input", updateTotalPreview);
-    senaEl.addEventListener("input", updateTotalPreview);
-
-    fotoInput.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      if (!file.type || !file.type.startsWith("image/")) {
-        showToast("Seleccioná un archivo de imagen válido.", "error");
-        fotoInput.value = "";
-        return;
-      }
-      const reader = new FileReader();
-      reader.onerror = () => showToast("No se pudo leer la imagen.", "error");
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onerror = () => showToast("Formato de imagen no compatible.", "error");
-        img.onload = () => {
-          try {
-            const canvas = document.createElement("canvas");
-            const maxW = 720;
-            const scale = img.width > maxW ? maxW / img.width : 1;
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-            const compressed = canvas.toDataURL("image/jpeg", 0.65);
-            if (compressed.length > 650000) {
-              showToast("La imagen es muy pesada. Probá con otra más chica.", "error");
-              fotoInput.value = "";
-              return;
-            }
-            currentFotoBase64 = compressed;
-            fotoPreview.src = currentFotoBase64;
-            fotoContainer.classList.remove("hidden");
-          } catch (_) {
-            showToast("Error al procesar la foto.", "error");
-          }
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById("btn-remove-foto").addEventListener("click", () => {
-      currentFotoBase64 = "";
-      fotoInput.value = "";
-      fotoPreview.src = "";
-      fotoContainer.classList.add("hidden");
-    });
 
     function statusKey(estado) {
       if (estado === "Diagnóstico" || estado === "Pendiente") return "Diagnostico";
@@ -1095,11 +1013,11 @@
       });
     }
 
-    // Abre el formulario para nueva orden, editar existente, o duplicar datos de un cliente (Punto 3)
     function openForm(job = null, cloneForClient = false) {
       if (cloneForClient && job) {
         document.getElementById("form-title").textContent = `Nueva orden para: ${job.cliente || ""}`;
         document.getElementById("job-id").value = "";
+        document.getElementById("numero_presupuesto").value = "";
         document.getElementById("cliente").value = job.cliente || "";
         document.getElementById("telefono").value = job.telefono || "";
         document.getElementById("direccion").value = job.direccion || "";
@@ -1113,14 +1031,16 @@
         manoObraEl.value = "";
         materialesEl.value = "";
         senaEl.value = "";
+        document.getElementById("materiales_desc").value = "";
         document.getElementById("trabajo").value = "";
-        currentFotoBase64 = "";
-        fotoInput.value = "";
-        fotoPreview.src = "";
-        fotoContainer.classList.add("hidden");
+        currentFotos = [];
       } else {
-        document.getElementById("form-title").textContent = job ? "Editar intervención / presupuesto" : "Registrar nueva intervención / presupuesto";
+        const nextNum = job ? (job.numero_presupuesto || "") : "";
+        document.getElementById("form-title").textContent = job
+          ? `Editar orden (N.° interno ${formatPresupuestoNum(job)})`
+          : `Nueva orden (N.° interno ${String(getNextPresupuestoNum()).padStart(4, "0")})`;
         document.getElementById("job-id").value = job ? job.id : "";
+        document.getElementById("numero_presupuesto").value = nextNum;
         document.getElementById("cliente").value = job ? (job.cliente || "") : "";
         document.getElementById("telefono").value = job ? (job.telefono || "") : "";
         document.getElementById("direccion").value = job ? (job.direccion || "") : "";
@@ -1134,20 +1054,12 @@
         manoObraEl.value = job && job.mano_obra ? job.mano_obra : "";
         materialesEl.value = job && job.materiales ? job.materiales : "";
         senaEl.value = job && job.sena ? job.sena : "";
+        document.getElementById("materiales_desc").value = job ? (job.materiales_desc || "") : "";
         document.getElementById("trabajo").value = job ? (job.trabajo || "") : "";
-
-        if (job && isSafeImageDataUrl(job.foto)) {
-          currentFotoBase64 = job.foto;
-          fotoPreview.src = job.foto;
-          fotoContainer.classList.remove("hidden");
-        } else {
-          currentFotoBase64 = "";
-          fotoInput.value = "";
-          fotoPreview.src = "";
-          fotoContainer.classList.add("hidden");
-        }
+        currentFotos = job ? getJobFotos(job) : [];
       }
 
+      renderFormPhotos();
       updateTotalPreview();
       formPanel.classList.add("open");
       formPanel.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1156,9 +1068,9 @@
     function closeForm() {
       jobForm.reset();
       document.getElementById("job-id").value = "";
-      currentFotoBase64 = "";
-      fotoInput.value = "";
-      fotoContainer.classList.add("hidden");
+      document.getElementById("numero_presupuesto").value = "";
+      currentFotos = [];
+      renderFormPhotos();
       updateTotalPreview();
       formPanel.classList.remove("open");
     }
@@ -1178,6 +1090,11 @@
         showToast("Completá cliente y detalle del trabajo.", "error");
         return;
       }
+      const existingNum = Number(document.getElementById("numero_presupuesto").value);
+      const numero_presupuesto = id
+        ? (Number.isInteger(existingNum) && existingNum > 0 ? existingNum : null)
+        : getNextPresupuestoNum();
+
       const mano_obra = safeNumber(manoObraEl.value);
       const materiales = safeNumber(materialesEl.value);
       const sena = safeNumber(senaEl.value);
@@ -1195,13 +1112,16 @@
         proxima_revision: document.getElementById("proxima_revision").value || "",
         mano_obra,
         materiales,
+        materiales_desc: document.getElementById("materiales_desc").value.trim(),
         sena,
         total,
         saldo: Math.max(0, total - sena),
-        foto: isSafeImageDataUrl(currentFotoBase64) ? currentFotoBase64 : "",
+        fotos: currentFotos.filter(isSafeImageDataUrl).slice(0, MAX_PHOTOS),
+        foto: currentFotos[0] || "",
         trabajo,
         actualizado: new Date().toISOString()
       };
+      if (numero_presupuesto) data.numero_presupuesto = numero_presupuesto;
 
       btnSave.disabled = true;
       btnSave.textContent = "Guardando...";
@@ -1211,7 +1131,7 @@
           showToast("Orden actualizada");
         } else {
           await addDoc(jobsCol, data);
-          showToast("Orden guardada en la nube");
+          showToast(`Orden interna N.° ${String(numero_presupuesto).padStart(4, "0")} guardada`);
         }
         closeForm();
       } catch (err) {
@@ -1222,6 +1142,7 @@
       }
     });
 
+    // PDF para el cliente: SIN número de presupuesto interno
     function openPdfPreview(j) {
       const mo = safeNumber(j.mano_obra);
       const mat = safeNumber(j.materiales);
@@ -1229,7 +1150,6 @@
       const tot = safeNumber(j.total || (mo + mat));
       const saldo = Math.max(0, tot - sena);
       const garantia = safeNumber(j.garantia_dias);
-      const num = String(j.id || "0001").slice(-5).toUpperCase();
 
       pdfContent.innerHTML = `
         <div class="pdf-header">
@@ -1246,7 +1166,6 @@
           </div>
           <div class="pdf-doc-info">
             <span class="pdf-tag">Presupuesto</span>
-            <div class="pdf-num">N.° ${esc(num)}</div>
             <div class="pdf-date">Fecha: ${esc(formatDateAR(j.fecha || todayISO()))}</div>
           </div>
         </div>
@@ -1292,7 +1211,10 @@
                 <td>${money(mo)}</td>
               </tr>
               <tr>
-                <td>Repuestos / Materiales</td>
+                <td>
+                  <strong>Repuestos / Materiales</strong>
+                  ${j.materiales_desc ? `<br><span style="font-size:12px; color:#475569;">${esc(j.materiales_desc)}</span>` : ""}
+                </td>
                 <td>${money(mat)}</td>
               </tr>
             </tbody>
@@ -1363,7 +1285,8 @@
       const baseList = activeTab === "done" ? doneJobs : activeJobs;
       const filtered = baseList.filter(j => {
         const matchSub = activeTab === "done" || subStatus === "Todos" || j.estado === subStatus;
-        const text = `${j.cliente || ""} ${j.telefono || ""} ${j.direccion || ""} ${j.area || ""} ${j.equipo || ""} ${j.refrigerante || ""} ${j.trabajo || ""}`.toLowerCase();
+        const num = formatPresupuestoNum(j);
+        const text = `${num} ${j.cliente || ""} ${j.telefono || ""} ${j.direccion || ""} ${j.area || ""} ${j.equipo || ""} ${j.refrigerante || ""} ${j.trabajo || ""} ${j.materiales_desc || ""}`.toLowerCase();
         return matchSub && (!q || text.includes(q));
       });
 
@@ -1374,13 +1297,14 @@
 
       jobsList.innerHTML = filtered.map(j => {
         const sk = statusKey(j.estado);
+        const num = formatPresupuestoNum(j);
         const total = safeNumber(j.total || (safeNumber(j.mano_obra) + safeNumber(j.materiales)));
         const sena = safeNumber(j.sena);
         const saldo = Math.max(0, total - sena);
         const garantia = safeNumber(j.garantia_dias);
         const wa = formatWaLink(j.telefono);
         const maps = formatMapsLink(j.direccion);
-        const hasFoto = isSafeImageDataUrl(j.foto);
+        const fotos = getJobFotos(j);
         const isExpanded = expandedIds.has(j.id);
 
         return `
@@ -1399,25 +1323,31 @@
             <div class="job-body">
               ${j.area ? `<div class="job-area">${esc(j.area)}</div>` : ""}
               <div class="badges">
+                <span class="badge badge-num">Interno #${esc(num)}</span>
                 ${total > 0 && saldo === 0 ? `<span class="badge badge-price">Pagado ${money(total)}</span>` : ""}
                 ${total > 0 && saldo > 0 ? `<span class="badge badge-debt">Saldo ${money(saldo)} (de ${money(total)})</span>` : ""}
                 ${garantia > 0 ? `<span class="badge badge-warranty">Garantía ${garantia}d</span>` : ""}
                 ${j.refrigerante ? `<span class="badge badge-gas">${esc(j.refrigerante)}</span>` : ""}
               </div>
               <div class="job-details">
-                <div style="flex:1; min-width:200px;">
-                  ${j.direccion ? `<div><strong>Ubicación:</strong> ${esc(j.direccion)}</div>` : ""}
-                  ${j.telefono ? `<div><strong>Tel/WhatsApp:</strong> ${esc(j.telefono)}</div>` : ""}
-                  <div><strong>Trabajo:</strong> ${esc(j.trabajo)}</div>
-                  ${j.proxima_revision ? `<div><strong>Próx. revisión:</strong> ${esc(formatDateAR(j.proxima_revision))}</div>` : ""}
-                </div>
-                ${hasFoto ? `<img src="${esc(j.foto)}" alt="Foto del equipo" class="photo-thumb js-open-photo" data-id="${esc(j.id)}" title="Tocá para ampliar" />` : ""}
+                ${j.direccion ? `<div><strong>Ubicación:</strong> ${esc(j.direccion)}</div>` : ""}
+                ${j.telefono ? `<div><strong>Tel/WhatsApp:</strong> ${esc(j.telefono)}</div>` : ""}
+                <div><strong>Trabajo:</strong> ${esc(j.trabajo)}</div>
+                ${j.materiales_desc ? `<div><strong>Materiales:</strong> ${esc(j.materiales_desc)}</div>` : ""}
+                ${j.proxima_revision ? `<div><strong>Próx. revisión:</strong> ${esc(formatDateAR(j.proxima_revision))}</div>` : ""}
+                ${fotos.length ? `
+                  <div class="photos-grid">
+                    ${fotos.map((src, idx) => `
+                      <img src="${esc(src)}" alt="Foto ${idx + 1}" class="photo-thumb js-open-photo" data-id="${esc(j.id)}" data-idx="${idx}" title="Tocá para ampliar" />
+                    `).join("")}
+                  </div>
+                ` : ""}
               </div>
               <div class="job-footer">
                 <div class="job-links">
-                  <button type="button" class="btn-pdf" data-id="${esc(j.id)}">Presupuesto PDF</button>
+                  ${sk !== "Finalizado" ? `<button type="button" class="btn-done js-mark-done" data-id="${esc(j.id)}">✓ Finalizar</button>` : ""}
+                  <button type="button" class="btn-pdf" data-id="${esc(j.id)}">PDF</button>
                   <button type="button" class="btn-violet js-clone-client" data-id="${esc(j.id)}" style="padding:7px 11px; font-size:12px;">+ Nueva orden</button>
-                  ${hasFoto ? `<button type="button" class="btn-secondary js-open-photo" data-id="${esc(j.id)}" style="padding:7px 11px; font-size:12px;">Ver foto</button>` : ""}
                   ${wa ? `<a class="btn btn-wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
                   ${maps ? `<a class="btn btn-map" href="${esc(maps)}" target="_blank" rel="noopener">Maps</a>` : ""}
                 </div>
@@ -1431,7 +1361,6 @@
         `;
       }).join("");
 
-      // Toggle acordeón al tocar el nombre del cliente
       jobsList.querySelectorAll(".js-toggle-card").forEach(btn => {
         btn.addEventListener("click", () => {
           const id = btn.dataset.id;
@@ -1446,6 +1375,22 @@
         });
       });
 
+      jobsList.querySelectorAll(".js-mark-done").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          btn.disabled = true;
+          try {
+            await updateDoc(doc(db, "trabajos_sandelf", btn.dataset.id), {
+              estado: "Finalizado",
+              actualizado: new Date().toISOString()
+            });
+            showToast("Trabajo marcado como finalizado");
+          } catch (err) {
+            btn.disabled = false;
+            showToast("Error al finalizar: " + err.message, "error");
+          }
+        });
+      });
+
       jobsList.querySelectorAll(".js-clone-client").forEach(btn => {
         btn.addEventListener("click", () => {
           const found = jobs.find(x => x.id === btn.dataset.id);
@@ -1456,7 +1401,10 @@
       jobsList.querySelectorAll(".js-open-photo").forEach(el => {
         el.addEventListener("click", () => {
           const found = jobs.find(x => x.id === el.dataset.id);
-          if (found && found.foto) openPhotoModal(found.foto, found.cliente);
+          if (!found) return;
+          const fotos = getJobFotos(found);
+          const idx = Number(el.dataset.idx) || 0;
+          if (fotos[idx]) openPhotoModal(fotos[idx], found.cliente, idx);
         });
       });
 
@@ -1494,14 +1442,14 @@
     document.getElementById("btn-export").addEventListener("click", () => {
       try {
         if (!jobs.length) return showToast("No hay datos para exportar", "error");
-        const headers = ["Fecha", "Cliente", "Teléfono", "Dirección", "Área", "Equipo", "Gas", "Estado", "Garantía (días)", "Próx. revisión", "Mano de obra", "Materiales", "Total", "Seña", "Saldo", "Trabajo"];
+        const headers = ["N.° Interno", "Fecha", "Cliente", "Teléfono", "Dirección", "Área", "Equipo", "Gas", "Estado", "Garantía (días)", "Próx. revisión", "Mano de obra", "Materiales ($)", "Detalle materiales", "Total", "Seña", "Saldo", "Trabajo"];
         const rows = jobs.map(j => {
           const tot = safeNumber(j.total || (safeNumber(j.mano_obra) + safeNumber(j.materiales)));
           const sena = safeNumber(j.sena);
           return [
-            j.fecha, j.cliente, j.telefono, j.direccion, j.area || "", j.equipo,
+            formatPresupuestoNum(j), j.fecha, j.cliente, j.telefono, j.direccion, j.area || "", j.equipo,
             j.refrigerante || "", j.estado, safeNumber(j.garantia_dias), j.proxima_revision || "",
-            safeNumber(j.mano_obra), safeNumber(j.materiales), tot, sena, Math.max(0, tot - sena), j.trabajo
+            safeNumber(j.mano_obra), safeNumber(j.materiales), j.materiales_desc || "", tot, sena, Math.max(0, tot - sena), j.trabajo
           ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",");
         });
         const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
