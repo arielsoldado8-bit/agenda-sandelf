@@ -25,6 +25,8 @@
       --red-hover: #b91c1c;
       --violet: #6d28d9;
       --violet-hover: #5b21b6;
+      --visit: #0284c7;
+      --visit-bg: #e0f2fe;
       --diag: #d97706;
       --diag-bg: #fef3c7;
       --plan: #6d28d9;
@@ -36,6 +38,38 @@
       --radius: 12px;
       --shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --tabs-bg: #e2e8f0;
+      --badge-num-bg: #e2e8f0;
+      --badge-num-text: #0f172a;
+      --input-bg: #ffffff;
+      --job-body-bg: #fcfdff;
+      --tpl-bg: #f5f3ff;
+      --tpl-border: #ddd6fe;
+    }
+
+    body.dark-mode {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #162032;
+      --border: #334155;
+      --border-strong: #475569;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --visit-bg: #0c4a6e;
+      --diag-bg: #451a03;
+      --plan-bg: #2e1065;
+      --exec-bg: #450a0a;
+      --done-bg: #064e3b;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --tabs-bg: #0b1120;
+      --badge-num-bg: #334155;
+      --badge-num-text: #e2e8f0;
+      --input-bg: #0f172a;
+      --job-body-bg: #172033;
+      --tpl-bg: #2e1065;
+      --tpl-border: #5b21b6;
     }
 
     * {
@@ -50,6 +84,7 @@
       color: var(--text);
       min-height: 100vh;
       padding: 16px;
+      transition: background 0.2s, color 0.2s;
     }
 
     .container { max-width: 960px; margin: 0 auto; }
@@ -102,6 +137,7 @@
     .header-brand { display: flex; align-items: center; gap: 12px; }
     .header-brand h1 { font-size: 21px; font-weight: 900; letter-spacing: 1.2px; line-height: 1.1; color: var(--text); }
     .header-brand span { display: block; font-size: 10.5px; color: var(--violet); font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-top: 2px; }
+    body.dark-mode .header-brand span { color: #c4b5fd; }
     .header-brand small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
     .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
@@ -123,18 +159,22 @@
     button:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-primary { background: var(--red); color: #fff; }
     .btn-primary:hover { background: var(--red-hover); }
+    .btn-visit { background: var(--visit); color: #fff; }
+    .btn-visit:hover { background: #0369a1; }
     .btn-violet { background: var(--violet); color: #fff; }
     .btn-violet:hover { background: var(--violet-hover); }
     .btn-done { background: var(--done); color: #fff; padding: 7px 12px; font-size: 12px; }
     .btn-done:hover { background: #047857; }
     .btn-secondary { background: var(--surface-2); color: var(--text-soft); border: 1px solid var(--border-strong); }
-    .btn-secondary:hover { background: #e2e8f0; }
+    .btn-secondary:hover { background: var(--border); }
     .btn-danger { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
     .btn-danger:hover { background: #fee2e2; }
+    body.dark-mode .btn-danger { background: #450a0a; color: #fca5a5; border-color: #7f1d1d; }
     .btn-wa { background: #16a34a; color: #fff; padding: 7px 12px; font-size: 12px; }
     .btn-wa:hover { background: #15803d; }
-    .btn-map { background: #f1f5f9; color: var(--violet); border: 1px solid #ddd6fe; padding: 7px 12px; font-size: 12px; }
-    .btn-map:hover { background: #ede9fe; }
+    .btn-map { background: var(--surface-2); color: var(--violet); border: 1px solid var(--tpl-border); padding: 7px 12px; font-size: 12px; }
+    body.dark-mode .btn-map { color: #c4b5fd; }
+    .btn-map:hover { background: var(--tpl-bg); }
     .btn-pdf { background: var(--red); color: #fff; padding: 7px 12px; font-size: 12px; }
     .btn-pdf:hover { background: var(--red-hover); }
 
@@ -143,7 +183,7 @@
     .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--violet);
+      border-top: 3px solid var(--visit);
       border-radius: var(--radius);
       padding: 10px 12px;
       box-shadow: var(--shadow);
@@ -158,7 +198,7 @@
     .finance-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .finance-header span { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
     .finance-toggle-btn { padding: 5px 12px; font-size: 12px; background: var(--surface); color: var(--text-soft); border: 1px solid var(--border-strong); border-radius: 999px; }
-    .finance-toggle-btn:hover { background: #e2e8f0; }
+    .finance-toggle-btn:hover { background: var(--border); }
 
     .finance-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
     .finance-card { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--done); border-radius: var(--radius); padding: 13px 16px; box-shadow: var(--shadow); }
@@ -167,22 +207,25 @@
     .finance-card .f-val { font-size: 21px; font-weight: 900; color: var(--done); margin-top: 2px; }
     .finance-card.pending .f-val { color: var(--diag); }
 
-    .tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; background: #e2e8f0; padding: 4px; border-radius: 12px; margin-bottom: 12px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; background: var(--tabs-bg); padding: 4px; border-radius: 12px; margin-bottom: 12px; }
     @media (max-width: 560px) { .tabs { grid-template-columns: 1fr; } }
     .tab-btn { background: transparent; color: var(--text-soft); border: none; border-radius: 9px; padding: 10px 10px; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
     .tab-btn:hover { color: var(--text); }
-    .tab-btn.active { background: var(--surface); color: var(--red); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
+    .tab-btn.active { background: var(--surface); color: var(--red); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12); }
     .tab-btn.active.today-tab { color: var(--violet); }
+    body.dark-mode .tab-btn.active.today-tab { color: #c4b5fd; }
     .tab-btn.active.done-tab { color: var(--done); }
-    .tab-count { background: #cbd5e1; color: var(--text); font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
-    .tab-btn.active .tab-count { background: #fee2e2; color: var(--red); }
+    .tab-count { background: var(--border-strong); color: var(--text); font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    .tab-btn.active .tab-count { background: var(--exec-bg); color: var(--red); }
     .tab-btn.active.today-tab .tab-count { background: var(--plan-bg); color: var(--violet); }
+    body.dark-mode .tab-btn.active.today-tab .tab-count { color: #e9d5ff; }
     .tab-btn.active.done-tab .tab-count { background: var(--done-bg); color: var(--done); }
+    body.dark-mode .tab-btn.active.done-tab .tab-count { color: #a7f3d0; }
 
     .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     .controls input, .controls select { background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 14px; outline: none; }
     .controls input { flex: 1; min-width: 200px; }
-    .controls input:focus, .controls select:focus { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12); }
+    .controls input:focus, .controls select:focus { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15); }
 
     #form-panel {
       background: var(--surface);
@@ -196,6 +239,7 @@
     }
     #form-panel.open { display: block; }
     #form-panel h2 { font-size: 15px; margin-bottom: 14px; color: var(--violet); text-transform: uppercase; letter-spacing: 0.5px; }
+    body.dark-mode #form-panel h2 { color: #c4b5fd; }
 
     .form-section {
       border: 1px solid var(--border);
@@ -215,13 +259,25 @@
       align-items: center;
       gap: 6px;
     }
+    body.dark-mode .form-section-title { color: #c4b5fd; }
+
+    .visit-hint {
+      font-size: 12px;
+      color: var(--visit);
+      background: var(--visit-bg);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    body.dark-mode .visit-hint { color: #bae6fd; }
 
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
     .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-group.full { grid-column: 1 / -1; }
     .form-group label { font-size: 12px; color: var(--text-soft); font-weight: 700; }
     .form-group input, .form-group select, .form-group textarea {
-      background: #ffffff;
+      background: var(--input-bg);
       border: 1px solid var(--border-strong);
       color: var(--text);
       padding: 10px;
@@ -233,12 +289,13 @@
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--violet); }
 
     .templates-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-    .tpl-btn { background: #f5f3ff; color: var(--violet); border: 1px solid #ddd6fe; border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
-    .tpl-btn:hover { background: #ede9fe; border-color: var(--violet); }
+    .tpl-btn { background: var(--tpl-bg); color: var(--violet); border: 1px solid var(--tpl-border); border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    body.dark-mode .tpl-btn { color: #e9d5ff; }
+    .tpl-btn:hover { background: var(--plan-bg); border-color: var(--violet); }
 
     .budget-total-box {
-      background: #f5f3ff;
-      border: 1px solid #ddd6fe;
+      background: var(--tpl-bg);
+      border: 1px solid var(--tpl-border);
       border-radius: 8px;
       padding: 12px 14px;
       font-size: 14px;
@@ -250,6 +307,7 @@
       align-items: center;
       justify-content: space-between;
     }
+    body.dark-mode .budget-total-box { color: #e9d5ff; }
 
     .photos-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
     .photo-item { position: relative; width: 76px; height: 76px; }
@@ -283,6 +341,7 @@
       overflow: hidden;
       box-shadow: var(--shadow);
     }
+    .job-card.st-Visita { border-left-color: var(--visit); }
     .job-card.st-Diagnostico { border-left-color: var(--diag); }
     .job-card.st-Plan { border-left-color: var(--plan); }
     .job-card.st-Ejecucion { border-left-color: var(--exec); }
@@ -306,26 +365,38 @@
     .job-client { font-size: 16px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .job-meta { font-size: 12px; color: var(--muted); margin-top: 3px; font-weight: 500; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .time-pill { background: var(--plan-bg); color: var(--violet); font-weight: 800; font-size: 11px; padding: 1px 7px; border-radius: 999px; }
-    .zone-pill { background: #e2e8f0; color: var(--text-soft); font-weight: 700; font-size: 11px; padding: 1px 7px; border-radius: 999px; }
+    body.dark-mode .time-pill { color: #e9d5ff; }
+    .zone-pill { background: var(--badge-num-bg); color: var(--text-soft); font-weight: 700; font-size: 11px; padding: 1px 7px; border-radius: 999px; }
     .job-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .chevron { font-size: 12px; color: var(--muted); transition: transform 0.2s; font-weight: 800; }
     .job-card.expanded .chevron { transform: rotate(180deg); color: var(--violet); }
 
-    .job-body { display: none; padding: 0 16px 16px; border-top: 1px solid var(--border); background: #fcfdff; }
+    .job-body { display: none; padding: 0 16px 16px; border-top: 1px solid var(--border); background: var(--job-body-bg); }
     .job-card.expanded .job-body { display: block; }
 
     .job-area { font-size: 11px; font-weight: 700; color: var(--violet); text-transform: uppercase; letter-spacing: 0.4px; margin-top: 12px; margin-bottom: 6px; }
+    body.dark-mode .job-area { color: #c4b5fd; }
     .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
     .badge { font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.3px; }
+    .badge-Visita { background: var(--visit-bg); color: #0369a1; }
+    body.dark-mode .badge-Visita { color: #bae6fd; }
     .badge-Diagnostico { background: var(--diag-bg); color: #92400e; }
+    body.dark-mode .badge-Diagnostico { color: #fde68a; }
     .badge-Plan { background: var(--plan-bg); color: #5b21b6; }
+    body.dark-mode .badge-Plan { color: #e9d5ff; }
     .badge-Ejecucion { background: var(--exec-bg); color: #991b1b; }
+    body.dark-mode .badge-Ejecucion { color: #fecaca; }
     .badge-Finalizado { background: var(--done-bg); color: #065f46; }
-    .badge-num { background: #e2e8f0; color: #0f172a; }
-    .badge-gas { background: #ede9fe; color: #5b21b6; }
-    .badge-price { background: #d1fae5; color: #065f46; }
-    .badge-debt { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    body.dark-mode .badge-Finalizado { color: #a7f3d0; }
+    .badge-num { background: var(--badge-num-bg); color: var(--badge-num-text); }
+    .badge-ref { background: var(--plan-bg); color: #5b21b6; }
+    body.dark-mode .badge-ref { color: #e9d5ff; }
+    .badge-price { background: var(--done-bg); color: #065f46; }
+    body.dark-mode .badge-price { color: #a7f3d0; }
+    .badge-debt { background: var(--diag-bg); color: #92400e; border: 1px solid #f59e0b; }
+    body.dark-mode .badge-debt { color: #fde68a; }
     .badge-warranty { background: #e0f2fe; color: #0369a1; }
+    body.dark-mode .badge-warranty { background: #0c4a6e; color: #bae6fd; }
 
     .job-details { font-size: 13.5px; color: var(--text-soft); line-height: 1.5; margin-bottom: 12px; }
     .job-details strong { color: var(--text); font-weight: 700; }
@@ -338,6 +409,7 @@
     footer { margin-top: 28px; padding: 16px; text-align: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border-strong); line-height: 1.6; }
     footer strong { color: var(--text); }
     footer a { color: var(--violet); text-decoration: none; font-weight: 600; }
+    body.dark-mode footer a { color: #c4b5fd; }
 
     #toast {
       position: fixed;
@@ -365,9 +437,10 @@
     #photo-modal img { max-width: 96vw; max-height: 78vh; border-radius: 10px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6); background: #fff; }
     .photo-modal-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
+    /* PDF siempre en modo claro para entrega e impresión profesional */
     #pdf-modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); z-index: 2000; overflow-y: auto; padding: 20px 12px; display: none; }
     #pdf-modal.open { display: block; }
-    .pdf-toolbar { max-width: 794px; margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; box-shadow: var(--shadow-md); }
+    .pdf-toolbar { max-width: 794px; margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25); color: #0f172a; }
     .pdf-sheet { max-width: 794px; margin: 0 auto; background: #ffffff; color: #0f172a; border-radius: 8px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
     .pdf-header { background: #0b1630; color: #ffffff; padding: 26px 32px; display: flex; justify-content: space-between; align-items: center; gap: 20px; border-bottom: 6px solid #d62828; }
     .pdf-brand { display: flex; align-items: center; gap: 16px; }
@@ -399,7 +472,7 @@
     .pdf-footer { background: #f1f5f9; border-top: 2px solid #7c3aed; padding: 12px 32px; text-align: center; font-size: 11px; color: #475569; }
 
     @media print {
-      body { background: #fff !important; padding: 0 !important; }
+      body { background: #fff !important; color: #0f172a !important; padding: 0 !important; }
       #auth-screen, #app, #toast, #photo-modal, .pdf-toolbar { display: none !important; }
       #pdf-modal { position: static !important; display: block !important; background: #fff !important; padding: 0 !important; overflow: visible !important; }
       .pdf-sheet { box-shadow: none !important; border-radius: 0 !important; max-width: 100% !important; }
@@ -434,7 +507,9 @@
         </div>
       </div>
       <div class="header-actions">
+        <button id="btn-quick-visit" class="btn-visit">📅 Agendar visita</button>
         <button id="btn-toggle-form" class="btn-primary">+ Nueva orden</button>
+        <button id="btn-toggle-theme" class="btn-secondary" title="Cambiar modo claro/oscuro">🌙 Noche</button>
         <button id="btn-export" class="btn-violet">Exportar CSV</button>
         <button id="btn-logout" class="btn-secondary">Salir</button>
       </div>
@@ -442,8 +517,8 @@
 
     <div class="stats">
       <div class="stat-card">
-        <div class="label">Total</div>
-        <div class="value" id="stat-total">0</div>
+        <div class="label">Visitas</div>
+        <div class="value" style="color:var(--visit)" id="stat-visit">0</div>
       </div>
       <div class="stat-card">
         <div class="label">Diagnóstico</div>
@@ -478,6 +553,9 @@
 
     <section id="form-panel">
       <h2 id="form-title">Registrar nueva intervención / presupuesto</h2>
+      <div id="visit-hint" class="visit-hint hidden">
+        Modo rápido: agendá solo los datos de la visita. Cuando llegues al domicilio, abrís la orden en Editar y cargás equipo, falla y presupuesto.
+      </div>
       <form id="job-form">
         <input type="hidden" id="job-id" />
         <input type="hidden" id="numero_presupuesto" />
@@ -510,11 +588,21 @@
               <label for="hora">Hora de visita (opcional)</label>
               <input type="time" id="hora" />
             </div>
+            <div class="form-group">
+              <label for="estado">Etapa de trabajo</label>
+              <select id="estado">
+                <option value="Visita agendada">00 · Visita agendada (sin revisar)</option>
+                <option value="Diagnóstico">01 · Diagnóstico</option>
+                <option value="Plan de intervención">02 · Plan de intervención</option>
+                <option value="Ejecución">03 · Ejecución</option>
+                <option value="Finalizado">04 · Verificación / Finalizado</option>
+              </select>
+            </div>
           </div>
         </div>
 
         <!-- BLOQUE 2: EQUIPO Y TRABAJO -->
-        <div class="form-section">
+        <div class="form-section" id="sec-equipo">
           <div class="form-section-title">2. Equipo y Trabajo</div>
           <div class="form-grid">
             <div class="form-group">
@@ -532,38 +620,29 @@
               <input type="text" id="equipo" maxlength="120" placeholder="Ej: Split Inverter 3000F" />
             </div>
             <div class="form-group">
-              <label for="refrigerante">Gas refrigerante</label>
+              <label for="refrigerante">Refrigerante</label>
               <select id="refrigerante">
                 <option value="">No aplica / A definir</option>
-                <option value="R-410A">R-410A (Mezcla HFC)</option>
-                <option value="R-32">R-32 (HFC nueva generación)</option>
+                <option value="R-410A">R-410A (HFC)</option>
+                <option value="R-32">R-32 (HFC)</option>
                 <option value="R-22">R-22 (HCFC)</option>
                 <option value="R-134a">R-134a (Comercial / Automotor)</option>
-                <option value="R-600a">R-600a (Isobutano familiar)</option>
+                <option value="R-600a">R-600a (Isobutano)</option>
               </select>
             </div>
-            <div class="form-group">
-              <label for="estado">Etapa de trabajo</label>
-              <select id="estado">
-                <option value="Diagnóstico">01 · Diagnóstico</option>
-                <option value="Plan de intervención">02 · Plan de intervención</option>
-                <option value="Ejecución">03 · Ejecución</option>
-                <option value="Finalizado">04 · Verificación / Finalizado</option>
-              </select>
-            </div>
-            <div class="form-group full">
-              <label>Plantillas rápidas</label>
+            <div class="form-group full" id="tpl-group">
+              <label>Plantillas técnicas rápidas</label>
               <div class="templates-bar" id="templates-bar"></div>
             </div>
             <div class="form-group full">
-              <label for="trabajo">Falla detectada / Trabajo realizado *</label>
-              <textarea id="trabajo" required maxlength="1500" placeholder="Describí el diagnóstico, detección de pérdidas o control de funcionamiento..."></textarea>
+              <label for="trabajo" id="label-trabajo">Falla detectada / Trabajo realizado *</label>
+              <textarea id="trabajo" maxlength="1500" placeholder="Describí el diagnóstico, prueba de estanqueidad, vacío o intervención realizada..."></textarea>
             </div>
           </div>
         </div>
 
         <!-- BLOQUE 3: COSTOS, GARANTÍA Y FOTOS -->
-        <div class="form-section">
+        <div class="form-section" id="sec-costos">
           <div class="form-section-title">3. Costos, Garantía y Fotos</div>
           <div class="form-grid">
             <div class="form-group">
@@ -632,9 +711,10 @@
     </div>
 
     <div class="controls">
-      <input type="text" id="search-input" placeholder="Buscar por N.° interno, cliente, barrio, equipo o gas..." />
+      <input type="text" id="search-input" placeholder="Buscar por N.° interno, cliente, barrio, equipo o refrigerante..." />
       <select id="filter-substatus">
         <option value="Todos">Todas las etapas</option>
+        <option value="Visita agendada">00 · Visita agendada</option>
         <option value="Diagnóstico">01 · Diagnóstico</option>
         <option value="Plan de intervención">02 · Plan de intervención</option>
         <option value="Ejecución">03 · Ejecución</option>
@@ -662,7 +742,7 @@
   <!-- Vista previa e impresión del Presupuesto en PDF -->
   <div id="pdf-modal" role="dialog" aria-modal="true" aria-label="Vista previa PDF">
     <div class="pdf-toolbar">
-      <span style="font-size:13px; font-weight:700; color:var(--text);">Vista previa de Presupuesto PDF</span>
+      <span style="font-size:13px; font-weight:700; color:#0f172a;">Vista previa de Presupuesto PDF</span>
       <div style="display:flex; gap:8px;">
         <button id="btn-print-pdf" class="btn-primary">Guardar PDF / Imprimir</button>
         <button id="btn-close-pdf" class="btn-secondary">Cerrar</button>
@@ -698,38 +778,38 @@
 
     const QUICK_TEMPLATES = [
       {
-        label: "Limpieza + control gas",
-        text: "Mantenimiento preventivo: limpieza de filtros, serpentina evaporadora y condensadora, control de drenaje, consumo eléctrico y presiones de gas refrigerante.",
-        mat_desc: "Productos de limpieza dieléctrica/desengrasante.",
+        label: "Mantenimiento preventivo A/A",
+        text: "Servicio de mantenimiento preventivo: limpieza y desinfección de serpentina evaporadora y condensadora, lavado de filtros, despeje de drenaje de condensado. Verificación de presiones de trabajo del refrigerante, consumo nominal del compresor y salto térmico (ΔT).",
+        mat_desc: "Desengrasante dieléctrico y producto bactericida para serpentinas.",
         mo: 45000, mat: 0
       },
       {
-        label: "Pérdida + soldadura + R-410A",
-        text: "Detección de pérdida mediante presurización con nitrógeno, reparación/soldadura, vacío profundo del circuito y recarga completa de gas refrigerante R-410A.",
-        mat_desc: "Nitrógeno para prueba, varilla de plata/cobre y carga de gas R-410A.",
-        mo: 95000, mat: 45000, gas: "R-410A"
+        label: "Estanqueidad + vacío + R-410A",
+        text: "Presurización del circuito frigorífico con nitrógeno seco para detección de fuga. Reparación mediante soldadura fuerte (bronce/plata), prueba de hermeticidad, vacío profundo con bomba y vacuómetro digital, y carga por balanza de refrigerante R-410A.",
+        mat_desc: "Nitrógeno seco, varilla de plata/cobre y carga de refrigerante R-410A.",
+        mo: 95000, mat: 45000, ref: "R-410A"
       },
       {
-        label: "Cambio capacitor / plaqueta",
-        text: "Diagnóstico eléctrico, reemplazo de componente defectuoso, prueba de arranque y control de amperaje.",
-        mat_desc: "Capacitor / placa electrónica de reemplazo.",
+        label: "Falla eléctrica / Plaqueta",
+        text: "Diagnóstico electromecánico de placa electrónica / capacitores / relés. Reemplazo de componente averiado, verificación de aislación, control de tensión de alimentación y prueba de arranque en régimen nominal.",
+        mat_desc: "Componente electrónico / capacitor de marcha de reemplazo.",
         mo: 55000, mat: 25000
       },
       {
-        label: "Rodamientos / bomba lavarropas",
-        text: "Desarme de equipo, reemplazo de repuesto, prueba de llenado, lavado y centrifugado.",
+        label: "Mecánica lavarropas",
+        text: "Desarme integral de conjunto cuba/tambor, reemplazo de kit de rodamientos y retén / bomba de desagote. Prueba funcional de electroválvulas, ciclo de lavado, descarga y centrifugado.",
         mat_desc: "Kit de rodamientos, retén / bomba de desagote.",
         mo: 75000, mat: 35000, area: "Lavarropas Automáticos"
       },
       {
-        label: "A/C Automotor + carga",
-        text: "Prueba de estanqueidad en circuito de aire acondicionado automotor, vacío y carga de gas refrigerante R-134a con control de temperatura en salida.",
-        mat_desc: "Gas refrigerante R-134a y aceite lubricante para compresor.",
-        mo: 60000, mat: 30000, gas: "R-134a", area: "Aire Acondicionado del Automotor"
+        label: "Climatización automotor",
+        text: "Control de estanqueidad en circuito de climatización vehicular, vacío profundo y carga de refrigerante R-134a según especificación del fabricante. Verificación de acoplamiento de compresor y temperatura en tobera.",
+        mat_desc: "Refrigerante R-134a y aceite lubricante POE/PAG para compresor.",
+        mo: 60000, mat: 30000, ref: "R-134a", area: "Aire Acondicionado del Automotor"
       },
       {
-        label: "Visita / Diagnóstico",
-        text: "Visita técnica en domicilio, inspección general del equipo, medición de parámetros y elaboración de diagnóstico y presupuesto.",
+        label: "Inspección técnica y diagnóstico",
+        text: "Visita técnica en domicilio, relevamiento de equipo, medición de parámetros eléctricos y termodinámicos, identificación de falla y emisión de informe/presupuesto.",
         mat_desc: "",
         mo: 25000, mat: 0
       }
@@ -752,7 +832,12 @@
     const authError = document.getElementById("auth-error");
     const appEl = document.getElementById("app");
     const formPanel = document.getElementById("form-panel");
+    const visitHint = document.getElementById("visit-hint");
     const jobForm = document.getElementById("job-form");
+    const estadoSelect = document.getElementById("estado");
+    const secCostos = document.getElementById("sec-costos");
+    const tplGroup = document.getElementById("tpl-group");
+    const labelTrabajo = document.getElementById("label-trabajo");
     const btnSave = document.getElementById("btn-save");
     const jobsList = document.getElementById("jobs-list");
     const searchInput = document.getElementById("search-input");
@@ -762,6 +847,7 @@
     const tabDoneBtn = document.getElementById("tab-done");
     const financeBar = document.getElementById("finance-bar");
     const btnToggleFinance = document.getElementById("btn-toggle-finance");
+    const btnToggleTheme = document.getElementById("btn-toggle-theme");
     const toastEl = document.getElementById("toast");
     const manoObraEl = document.getElementById("mano_obra");
     const materialesEl = document.getElementById("materiales");
@@ -777,6 +863,33 @@
     const pdfModal = document.getElementById("pdf-modal");
     const pdfContent = document.getElementById("pdf-content");
 
+    // Modo oscuro persistente
+    let darkMode = false;
+    try { darkMode = localStorage.getItem("sandelf_dark_mode") === "1"; } catch (_) {}
+    function applyTheme() {
+      document.body.classList.toggle("dark-mode", darkMode);
+      btnToggleTheme.textContent = darkMode ? "☀️ Día" : "🌙 Noche";
+    }
+    applyTheme();
+    btnToggleTheme.addEventListener("click", () => {
+      darkMode = !darkMode;
+      try { localStorage.setItem("sandelf_dark_mode", darkMode ? "1" : "0"); } catch (_) {}
+      applyTheme();
+    });
+
+    // Alternar formulario simplificado para "Visita agendada"
+    function syncVisitModeUI() {
+      const isVisit = estadoSelect.value === "Visita agendada";
+      visitHint.classList.toggle("hidden", !isVisit);
+      secCostos.classList.toggle("hidden", isVisit);
+      tplGroup.classList.toggle("hidden", isVisit);
+      labelTrabajo.textContent = isVisit
+        ? "Motivo / comentario breve (opcional)"
+        : "Falla detectada / Trabajo realizado *";
+      btnSave.textContent = isVisit ? "Agendar visita" : "Guardar orden";
+    }
+    estadoSelect.addEventListener("change", syncVisitModeUI);
+
     const templatesBar = document.getElementById("templates-bar");
     QUICK_TEMPLATES.forEach((tpl) => {
       const btn = document.createElement("button");
@@ -788,7 +901,7 @@
         document.getElementById("materiales_desc").value = tpl.mat_desc || "";
         manoObraEl.value = tpl.mo || "";
         materialesEl.value = tpl.mat || "";
-        if (tpl.gas) document.getElementById("refrigerante").value = tpl.gas;
+        if (tpl.ref) document.getElementById("refrigerante").value = tpl.ref;
         if (tpl.area) document.getElementById("area").value = tpl.area;
         updateTotalPreview();
         showToast(`Plantilla "${tpl.label}" cargada`);
@@ -992,6 +1105,7 @@
     }
 
     function statusKey(estado) {
+      if (estado === "Visita agendada") return "Visita";
       if (estado === "Diagnóstico" || estado === "Pendiente") return "Diagnostico";
       if (estado === "Plan de intervención") return "Plan";
       if (estado === "Ejecución" || estado === "En proceso") return "Ejecucion";
@@ -1066,8 +1180,30 @@
       });
     }
 
-    function openForm(job = null, cloneForClient = false) {
-      if (cloneForClient && job) {
+    function openForm(job = null, cloneForClient = false, quickVisit = false) {
+      if (quickVisit) {
+        document.getElementById("form-title").textContent = "Agendar visita rápida";
+        document.getElementById("job-id").value = "";
+        document.getElementById("numero_presupuesto").value = "";
+        document.getElementById("cliente").value = "";
+        document.getElementById("telefono").value = "";
+        document.getElementById("zona").value = "";
+        document.getElementById("direccion").value = "";
+        document.getElementById("fecha").value = todayISO();
+        document.getElementById("hora").value = "";
+        estadoSelect.value = "Visita agendada";
+        document.getElementById("area").value = "Aire Acondicionado y Centrales";
+        document.getElementById("equipo").value = "";
+        document.getElementById("refrigerante").value = "";
+        document.getElementById("garantia_dias").value = "90";
+        document.getElementById("proxima_revision").value = "";
+        manoObraEl.value = "";
+        materialesEl.value = "";
+        senaEl.value = "";
+        document.getElementById("materiales_desc").value = "";
+        document.getElementById("trabajo").value = "";
+        currentFotos = [];
+      } else if (cloneForClient && job) {
         document.getElementById("form-title").textContent = `Nueva orden para: ${job.cliente || ""}`;
         document.getElementById("job-id").value = "";
         document.getElementById("numero_presupuesto").value = "";
@@ -1080,7 +1216,7 @@
         document.getElementById("equipo").value = job.equipo || "";
         document.getElementById("refrigerante").value = job.refrigerante || "";
         document.getElementById("fecha").value = todayISO();
-        document.getElementById("estado").value = "Diagnóstico";
+        estadoSelect.value = "Diagnóstico";
         document.getElementById("garantia_dias").value = "90";
         document.getElementById("proxima_revision").value = "";
         manoObraEl.value = "";
@@ -1105,7 +1241,7 @@
         document.getElementById("equipo").value = job ? (job.equipo || "") : "";
         document.getElementById("refrigerante").value = job && job.refrigerante ? job.refrigerante : "";
         document.getElementById("fecha").value = job && job.fecha ? job.fecha : todayISO();
-        document.getElementById("estado").value = job && job.estado ? job.estado : "Diagnóstico";
+        estadoSelect.value = job && job.estado ? job.estado : "Diagnóstico";
         document.getElementById("garantia_dias").value = job && job.garantia_dias !== undefined ? String(job.garantia_dias) : "90";
         document.getElementById("proxima_revision").value = job && job.proxima_revision ? job.proxima_revision : "";
         manoObraEl.value = job && job.mano_obra ? job.mano_obra : "";
@@ -1116,6 +1252,7 @@
         currentFotos = job ? getJobFotos(job) : [];
       }
 
+      syncVisitModeUI();
       renderFormPhotos();
       updateTotalPreview();
       formPanel.classList.add("open");
@@ -1129,32 +1266,47 @@
       currentFotos = [];
       renderFormPhotos();
       updateTotalPreview();
+      syncVisitModeUI();
       formPanel.classList.remove("open");
     }
 
+    document.getElementById("btn-quick-visit").addEventListener("click", () => {
+      openForm(null, false, true);
+    });
     document.getElementById("btn-toggle-form").addEventListener("click", () => {
       if (formPanel.classList.contains("open")) closeForm();
-      else openForm();
+      else openForm(null, false, false);
     });
     document.getElementById("btn-cancel").addEventListener("click", closeForm);
 
     jobForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const id = document.getElementById("job-id").value;
+      const estado = estadoSelect.value;
+      const isVisit = estado === "Visita agendada";
       const cliente = document.getElementById("cliente").value.trim();
-      const trabajo = document.getElementById("trabajo").value.trim();
-      if (!cliente || !trabajo) {
-        showToast("Completá cliente y detalle del trabajo.", "error");
+      let trabajo = document.getElementById("trabajo").value.trim();
+
+      if (!cliente) {
+        showToast("Completá el nombre del cliente.", "error");
         return;
       }
+      if (!isVisit && !trabajo) {
+        showToast("Completá la falla detectada o el trabajo realizado.", "error");
+        return;
+      }
+      if (isVisit && !trabajo) {
+        trabajo = "Visita técnica agendada (pendiente de revisión en domicilio).";
+      }
+
       const existingNum = Number(document.getElementById("numero_presupuesto").value);
       const numero_presupuesto = id
         ? (Number.isInteger(existingNum) && existingNum > 0 ? existingNum : null)
         : getNextPresupuestoNum();
 
-      const mano_obra = safeNumber(manoObraEl.value);
-      const materiales = safeNumber(materialesEl.value);
-      const sena = safeNumber(senaEl.value);
+      const mano_obra = isVisit ? 0 : safeNumber(manoObraEl.value);
+      const materiales = isVisit ? 0 : safeNumber(materialesEl.value);
+      const sena = isVisit ? 0 : safeNumber(senaEl.value);
       const total = mano_obra + materiales;
       const data = {
         cliente,
@@ -1166,12 +1318,12 @@
         equipo: document.getElementById("equipo").value.trim(),
         refrigerante: document.getElementById("refrigerante").value,
         fecha: document.getElementById("fecha").value || todayISO(),
-        estado: document.getElementById("estado").value,
-        garantia_dias: safeNumber(document.getElementById("garantia_dias").value),
-        proxima_revision: document.getElementById("proxima_revision").value || "",
+        estado,
+        garantia_dias: isVisit ? 0 : safeNumber(document.getElementById("garantia_dias").value),
+        proxima_revision: isVisit ? "" : (document.getElementById("proxima_revision").value || ""),
         mano_obra,
         materiales,
-        materiales_desc: document.getElementById("materiales_desc").value.trim(),
+        materiales_desc: isVisit ? "" : document.getElementById("materiales_desc").value.trim(),
         sena,
         total,
         saldo: Math.max(0, total - sena),
@@ -1190,14 +1342,14 @@
           showToast("Orden actualizada");
         } else {
           await addDoc(jobsCol, data);
-          showToast(`Orden interna N.° ${String(numero_presupuesto).padStart(4, "0")} guardada`);
+          showToast(isVisit ? "Visita agendada en la ruta" : `Orden interna N.° ${String(numero_presupuesto).padStart(4, "0")} guardada`);
         }
         closeForm();
       } catch (err) {
         showToast("Error al guardar: " + err.message, "error");
       } finally {
         btnSave.disabled = false;
-        btnSave.textContent = "Guardar orden";
+        syncVisitModeUI();
       }
     });
 
@@ -1324,7 +1476,7 @@
       const activeJobs = jobs.filter(j => statusKey(j.estado) !== "Finalizado");
       const doneJobs = jobs.filter(j => statusKey(j.estado) === "Finalizado");
 
-      document.getElementById("stat-total").textContent = jobs.length;
+      document.getElementById("stat-visit").textContent = jobs.filter(j => statusKey(j.estado) === "Visita").length;
       document.getElementById("stat-diag").textContent = jobs.filter(j => statusKey(j.estado) === "Diagnostico").length;
       document.getElementById("stat-exec").textContent = jobs.filter(j => statusKey(j.estado) === "Plan" || statusKey(j.estado) === "Ejecucion").length;
       document.getElementById("stat-done").textContent = doneJobs.length;
@@ -1359,7 +1511,7 @@
           ? "No tenés visitas pendientes cargadas para hoy."
           : (activeTab === "done"
             ? "Todavía no hay trabajos finalizados con ese filtro."
-            : "No hay presupuestos ni órdenes en proceso con ese filtro.");
+            : "No hay visitas ni órdenes en proceso con ese filtro.");
         jobsList.innerHTML = `<div class="empty-state">${emptyMsg}</div>`;
         return;
       }
@@ -1401,12 +1553,12 @@
                 ${total > 0 && saldo === 0 ? `<span class="badge badge-price">Pagado ${money(total)}</span>` : ""}
                 ${total > 0 && saldo > 0 ? `<span class="badge badge-debt">Saldo ${money(saldo)} (de ${money(total)})</span>` : ""}
                 ${garantia > 0 ? `<span class="badge badge-warranty">Garantía ${garantia}d</span>` : ""}
-                ${j.refrigerante ? `<span class="badge badge-gas">${esc(j.refrigerante)}</span>` : ""}
+                ${j.refrigerante ? `<span class="badge badge-ref">${esc(j.refrigerante)}</span>` : ""}
               </div>
               <div class="job-details">
                 ${j.direccion ? `<div><strong>Ubicación:</strong> ${esc(j.direccion)}${j.zona ? ` (${esc(j.zona)})` : ""}</div>` : ""}
                 ${j.telefono ? `<div><strong>Tel/WhatsApp:</strong> ${esc(j.telefono)}</div>` : ""}
-                <div><strong>Trabajo:</strong> ${esc(j.trabajo)}</div>
+                <div><strong>Detalle:</strong> ${esc(j.trabajo)}</div>
                 ${j.materiales_desc ? `<div><strong>Materiales:</strong> ${esc(j.materiales_desc)}</div>` : ""}
                 ${j.proxima_revision ? `<div><strong>Próx. revisión:</strong> ${esc(formatDateAR(j.proxima_revision))}</div>` : ""}
                 ${fotos.length ? `
@@ -1468,7 +1620,7 @@
       jobsList.querySelectorAll(".js-clone-client").forEach(btn => {
         btn.addEventListener("click", () => {
           const found = jobs.find(x => x.id === btn.dataset.id);
-          if (found) openForm(found, true);
+          if (found) openForm(found, true, false);
         });
       });
 
@@ -1492,7 +1644,7 @@
       jobsList.querySelectorAll(".btn-edit").forEach(btn => {
         btn.addEventListener("click", () => {
           const found = jobs.find(x => x.id === btn.dataset.id);
-          if (found) openForm(found, false);
+          if (found) openForm(found, false, false);
         });
       });
 
@@ -1516,7 +1668,7 @@
     document.getElementById("btn-export").addEventListener("click", () => {
       try {
         if (!jobs.length) return showToast("No hay datos para exportar", "error");
-        const headers = ["N.° Interno", "Fecha", "Hora", "Barrio/Zona", "Cliente", "Teléfono", "Dirección", "Área", "Equipo", "Gas", "Estado", "Garantía (días)", "Próx. revisión", "Mano de obra", "Materiales ($)", "Detalle materiales", "Total", "Seña", "Saldo", "Trabajo"];
+        const headers = ["N.° Interno", "Fecha", "Hora", "Barrio/Zona", "Cliente", "Teléfono", "Dirección", "Área", "Equipo", "Refrigerante", "Estado", "Garantía (días)", "Próx. revisión", "Mano de obra", "Materiales ($)", "Detalle materiales", "Total", "Seña", "Saldo", "Detalle"];
         const rows = jobs.map(j => {
           const tot = safeNumber(j.total || (safeNumber(j.mano_obra) + safeNumber(j.materiales)));
           const sena = safeNumber(j.sena);
