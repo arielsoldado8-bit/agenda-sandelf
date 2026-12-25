@@ -447,6 +447,7 @@
     .pdf-logo { width: 78px; height: 78px; border-radius: 50%; object-fit: cover; border: 3px solid #d62828; background: #fff; }
     .pdf-brand h2 { font-size: 26px; font-weight: 900; letter-spacing: 1.5px; margin: 0; }
     .pdf-brand .pdf-sub { font-size: 11px; color: #c4b5fd; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; margin-top: 2px; }
+    .pdf-brand .pdf-slogan { font-size: 12px; font-weight: 800; color: #f87171; letter-spacing: 0.6px; text-transform: uppercase; margin-top: 4px; }
     .pdf-brand .pdf-contact { font-size: 11px; color: #cbd5e1; margin-top: 6px; line-height: 1.45; }
     .pdf-doc-info { text-align: right; }
     .pdf-doc-info .pdf-tag { display: inline-block; background: #7c3aed; color: #ffffff; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 6px; letter-spacing: 1px; text-transform: uppercase; }
@@ -773,7 +774,10 @@
       measurementId: "G-7W8N7PZ9ET"
     };
 
-    const ALLOWED_EMAIL = "arielsoldado8@gmail.com";
+    const ALLOWED_EMAILS = [
+      "arielsoldado8@gmail.com",
+      "sandelfrefrigeracion@gmail.com"
+    ];
     const MAX_PHOTOS = 4;
 
     const QUICK_TEMPLATES = [
@@ -1154,7 +1158,7 @@
     document.getElementById("btn-logout").addEventListener("click", () => signOut(auth));
 
     onAuthStateChanged(auth, (user) => {
-      if (user && (user.email || "").toLowerCase() === ALLOWED_EMAIL) {
+      if (user && ALLOWED_EMAILS.includes((user.email || "").toLowerCase())) {
         authScreen.classList.add("hidden");
         appEl.classList.remove("hidden");
         if (!unsubscribe) listenJobs();
@@ -1353,7 +1357,7 @@
       }
     });
 
-    // PDF para el cliente: SIN número de presupuesto interno
+    // PDF para el cliente: con "Locos de la refrigeración" y sin N.° interno
     function openPdfPreview(j) {
       const mo = safeNumber(j.mano_obra);
       const mat = safeNumber(j.materiales);
@@ -1369,6 +1373,7 @@
             <div>
               <h2>SANDELF</h2>
               <div class="pdf-sub">Refrigeración · Climatización · Sistemas Centrales</div>
+              <div class="pdf-slogan">Locos de la refrigeración</div>
               <div class="pdf-contact">
                 Julio A. Roca 964, B.° Observatorio · Córdoba Capital<br>
                 WhatsApp: 351 316-6998 / 351 519-8123 · @sandelf_reparacion
@@ -1454,7 +1459,7 @@
         </div>
 
         <div class="pdf-footer">
-          SANDELF · Servicio Técnico Especializado · Julio A. Roca 964, B.° Observatorio, Córdoba Capital · Argentina
+          SANDELF · Locos de la refrigeración · Servicio Técnico Especializado · Julio A. Roca 964, B.° Observatorio, Córdoba Capital · Argentina
         </div>
       `;
 
