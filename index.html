@@ -739,6 +739,8 @@
                 <option value="Aire Acondicionado y Centrales">03 · Aire Acondicionado y Sistemas Centrales</option>
                 <option value="Aire Acondicionado del Automotor">04 · Aire Acondicionado del Automotor</option>
                 <option value="Lavarropas Automáticos">05 · Lavarropas Automáticos</option>
+                <option value="Microondas">06 · Microondas</option>
+                <option value="Camiones (A/A y Equipos de Frío)">07 · Camiones (A/A y Equipos de Frío)</option>
               </select>
             </div>
             <div class="form-group">
@@ -942,6 +944,18 @@
         text: "Control de estanqueidad en circuito de climatización vehicular, vacío profundo y carga de refrigerante R-134a según especificación del fabricante. Verificación de acoplamiento de compresor y temperatura en tobera.",
         mat_desc: "Refrigerante R-134a y aceite lubricante POE/PAG para compresor.",
         mo: 60000, mat: 30000, ref: "R-134a", area: "Aire Acondicionado del Automotor"
+      },
+      {
+        label: "Microondas (alta tensión / magnetrón)",
+        text: "Revisión de etapa de alta tensión (magnetrón, diodo, capacitor y transformador), control de fusibles, microswitches de puerta y placa de comando. Prueba de calentamiento y seguridad.",
+        mat_desc: "Magnetrón / capacitor de alta tensión / fusible térmico.",
+        mo: 40000, mat: 25000, area: "Microondas"
+      },
+      {
+        label: "Camión (A/A cabina / equipo de frío)",
+        text: "Revisión de circuito frigorífico en camión: prueba de estanqueidad con nitrógeno seco, control de mangueras/conexiones, compresor y electroventiladores. Vacío profundo y carga de refrigerante según especificación del equipo.",
+        mat_desc: "Refrigerante R-134a, aceite POE/PAG y sellos / válvulas.",
+        mo: 85000, mat: 45000, ref: "R-134a", area: "Camiones (A/A y Equipos de Frío)"
       },
       {
         label: "Inspección técnica y diagnóstico",
