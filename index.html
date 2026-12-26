@@ -195,17 +195,102 @@
     .stat-card .value { font-size: 22px; font-weight: 800; margin-top: 2px; color: var(--text); }
 
     .finance-wrapper { margin-bottom: 16px; }
-    .finance-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .finance-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
     .finance-header span { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .finance-header-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .finance-toggle-btn { padding: 5px 12px; font-size: 12px; background: var(--surface); color: var(--text-soft); border: 1px solid var(--border-strong); border-radius: 999px; }
     .finance-toggle-btn:hover { background: var(--border); }
 
-    .finance-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .finance-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px; }
     .finance-card { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--done); border-radius: var(--radius); padding: 13px 16px; box-shadow: var(--shadow); }
+    .finance-card.gross { border-left-color: var(--violet); }
     .finance-card.pending { border-left-color: var(--diag); }
-    .finance-card .f-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700; }
-    .finance-card .f-val { font-size: 21px; font-weight: 900; color: var(--done); margin-top: 2px; }
+    .finance-card .f-label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700; }
+    .finance-card .f-val { font-size: 20px; font-weight: 900; color: var(--done); margin-top: 2px; }
+    .finance-card.gross .f-val { color: var(--violet); }
+    body.dark-mode .finance-card.gross .f-val { color: #c4b5fd; }
     .finance-card.pending .f-val { color: var(--diag); }
+    .finance-card .f-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .helpers-weekly-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--visit);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .helpers-weekly-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .helpers-weekly-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 640px) { .helpers-weekly-grid { grid-template-columns: repeat(2, 1fr); } }
+    .helper-week-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+    }
+    .helper-week-card .hw-name { font-size: 12px; font-weight: 700; color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .helper-week-card .hw-val { font-size: 16px; font-weight: 900; color: var(--visit); margin-top: 2px; }
+    body.dark-mode .helper-week-card .hw-val { color: #7dd3fc; }
+
+    .helpers-config-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .helpers-config-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 12px; }
+    @media (max-width: 640px) { .helpers-config-grid { grid-template-columns: repeat(2, 1fr); } }
+    .helpers-config-grid input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .helpers-check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .helper-check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      user-select: none;
+    }
+    .helper-check-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--violet);
+      cursor: pointer;
+    }
 
     .tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; background: var(--tabs-bg); padding: 4px; border-radius: 12px; margin-bottom: 12px; }
     @media (max-width: 560px) { .tabs { grid-template-columns: 1fr; } }
@@ -298,7 +383,7 @@
       border: 1px solid var(--tpl-border);
       border-radius: 8px;
       padding: 12px 14px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--violet);
       display: flex;
@@ -397,6 +482,8 @@
     body.dark-mode .badge-debt { color: #fde68a; }
     .badge-warranty { background: #e0f2fe; color: #0369a1; }
     body.dark-mode .badge-warranty { background: #0c4a6e; color: #bae6fd; }
+    .badge-helper { background: var(--visit-bg); color: #0369a1; }
+    body.dark-mode .badge-helper { color: #bae6fd; }
 
     .job-details { font-size: 13.5px; color: var(--text-soft); line-height: 1.5; margin-bottom: 12px; }
     .job-details strong { color: var(--text); font-weight: 700; }
@@ -538,16 +625,54 @@
     <div class="finance-wrapper">
       <div class="finance-header">
         <span>Resumen de caja (privado)</span>
-        <button type="button" id="btn-toggle-finance" class="finance-toggle-btn">Mostrar importes</button>
-      </div>
-      <div class="finance-bar hidden" id="finance-bar">
-        <div class="finance-card">
-          <div class="f-label">Facturado este mes</div>
-          <div class="f-val" id="fin-month">$0</div>
+        <div class="finance-header-actions">
+          <button type="button" id="btn-config-helpers" class="finance-toggle-btn">Configurar ayudantes</button>
+          <button type="button" id="btn-toggle-finance" class="finance-toggle-btn">Mostrar importes</button>
         </div>
-        <div class="finance-card pending">
-          <div class="f-label">Pendiente de cobro (saldos)</div>
-          <div class="f-val" id="fin-pending">$0</div>
+      </div>
+
+      <!-- Panel para renombrar los 4 ayudantes -->
+      <div id="helpers-config-panel" class="helpers-config-panel hidden">
+        <div style="font-size:12px; font-weight:800; color:var(--violet); text-transform:uppercase; letter-spacing:0.4px;">
+          Nombres de los 4 ayudantes (cobran 15% de la mano de obra)
+        </div>
+        <div class="helpers-config-grid">
+          <input type="text" id="cfg-helper-0" maxlength="40" placeholder="Ayudante 1" />
+          <input type="text" id="cfg-helper-1" maxlength="40" placeholder="Ayudante 2" />
+          <input type="text" id="cfg-helper-2" maxlength="40" placeholder="Ayudante 3" />
+          <input type="text" id="cfg-helper-3" maxlength="40" placeholder="Ayudante 4" />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" id="btn-cancel-helpers" class="btn-secondary" style="padding:6px 12px; font-size:12px;">Cancelar</button>
+          <button type="button" id="btn-save-helpers" class="btn-violet" style="padding:6px 12px; font-size:12px;">Guardar nombres</button>
+        </div>
+      </div>
+
+      <div class="hidden" id="finance-bar">
+        <div class="finance-bar">
+          <div class="finance-card">
+            <div class="f-label">Ganancia neta este mes</div>
+            <div class="f-val" id="fin-profit">$0</div>
+            <div class="f-sub">Mano de obra − 15% ayudantes (sin repuestos)</div>
+          </div>
+          <div class="finance-card gross">
+            <div class="f-label">Facturado bruto este mes</div>
+            <div class="f-val" id="fin-month">$0</div>
+            <div class="f-sub">Mano de obra + repuestos</div>
+          </div>
+          <div class="finance-card pending">
+            <div class="f-label">Pendiente de cobro (saldos)</div>
+            <div class="f-val" id="fin-pending">$0</div>
+            <div class="f-sub">Total adeudado por clientes</div>
+          </div>
+        </div>
+
+        <div class="helpers-weekly-box">
+          <div class="helpers-weekly-title">
+            <span>Ganancia semanal de ayudantes (15% mano de obra)</span>
+            <span id="week-range-label" style="font-weight:600; color:var(--muted);"></span>
+          </div>
+          <div class="helpers-weekly-grid" id="helpers-weekly-grid"></div>
         </div>
       </div>
     </div>
@@ -642,16 +767,16 @@
           </div>
         </div>
 
-        <!-- BLOQUE 3: COSTOS, GARANTÍA Y FOTOS -->
+        <!-- BLOQUE 3: COSTOS, AYUDANTES, GARANTÍA Y FOTOS -->
         <div class="form-section" id="sec-costos">
-          <div class="form-section-title">3. Costos, Garantía y Fotos</div>
+          <div class="form-section-title">3. Costos, Ayudantes, Garantía y Fotos</div>
           <div class="form-grid">
             <div class="form-group">
               <label for="mano_obra">Mano de obra ($)</label>
               <input type="number" id="mano_obra" min="0" step="1" inputmode="numeric" placeholder="0" />
             </div>
             <div class="form-group">
-              <label for="materiales">Repuestos / Materiales ($)</label>
+              <label for="materiales">Repuestos / Materiales ($ — no es ganancia)</label>
               <input type="number" id="materiales" min="0" step="1" inputmode="numeric" placeholder="0" />
             </div>
             <div class="form-group">
@@ -674,12 +799,18 @@
               <input type="date" id="proxima_revision" />
             </div>
             <div class="form-group full">
+              <label>Ayudantes en este trabajo (cada uno cobra 15% de la mano de obra)</label>
+              <div class="helpers-check-grid" id="helpers-check-grid"></div>
+            </div>
+            <div class="form-group full">
               <label for="materiales_desc">Detalle de repuestos / materiales usados (aparece en el PDF)</label>
               <textarea id="materiales_desc" maxlength="600" placeholder="Ej: 1 capacitor 35uF, 1.5 m caño cobre 1/4, carga 450g R-410A..."></textarea>
             </div>
             <div class="form-group full">
               <div class="budget-total-box">
-                <span>TOTAL: <strong id="total-preview">$0</strong></span>
+                <span>TOTAL CLIENTE: <strong id="total-preview">$0</strong></span>
+                <span style="color:#0284c7;">AYUDANTES (15% c/u): <strong id="ayudantes-preview">$0</strong></span>
+                <span style="color:#059669;">GANANCIA NETA: <strong id="ganancia-preview">$0</strong></span>
                 <span style="color:#b45309;">SALDO: <strong id="saldo-preview">$0</strong></span>
               </div>
             </div>
@@ -760,7 +891,7 @@
       getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
-      getFirestore, collection, addDoc, updateDoc, deleteDoc, doc,
+      getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, setDoc,
       onSnapshot, enableIndexedDbPersistence
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
@@ -779,6 +910,7 @@
       "sandelfrefrigeracion@gmail.com"
     ];
     const MAX_PHOTOS = 4;
+    const HELPER_RATE = 0.15;
 
     const QUICK_TEMPLATES = [
       {
@@ -825,8 +957,12 @@
     enableIndexedDbPersistence(db).catch(() => {});
 
     const jobsCol = collection(db, "trabajos_sandelf");
+    const configDocRef = doc(db, "config_sandelf", "ayudantes");
+
     let jobs = [];
+    let helperNames = ["Ayudante 1", "Ayudante 2", "Ayudante 3", "Ayudante 4"];
     let unsubscribe = null;
+    let unsubscribeConfig = null;
     let currentFotos = [];
     let activeTab = "active";
     let showFinance = false;
@@ -851,12 +987,19 @@
     const tabDoneBtn = document.getElementById("tab-done");
     const financeBar = document.getElementById("finance-bar");
     const btnToggleFinance = document.getElementById("btn-toggle-finance");
+    const btnConfigHelpers = document.getElementById("btn-config-helpers");
+    const helpersConfigPanel = document.getElementById("helpers-config-panel");
+    const helpersCheckGrid = document.getElementById("helpers-check-grid");
+    const helpersWeeklyGrid = document.getElementById("helpers-weekly-grid");
+    const weekRangeLabel = document.getElementById("week-range-label");
     const btnToggleTheme = document.getElementById("btn-toggle-theme");
     const toastEl = document.getElementById("toast");
     const manoObraEl = document.getElementById("mano_obra");
     const materialesEl = document.getElementById("materiales");
     const senaEl = document.getElementById("sena");
     const totalPreviewEl = document.getElementById("total-preview");
+    const ayudantesPreviewEl = document.getElementById("ayudantes-preview");
+    const gananciaPreviewEl = document.getElementById("ganancia-preview");
     const saldoPreviewEl = document.getElementById("saldo-preview");
     const fotoInput = document.getElementById("foto_input");
     const fotosPreviewGrid = document.getElementById("fotos-preview-grid");
@@ -880,6 +1023,72 @@
       try { localStorage.setItem("sandelf_dark_mode", darkMode ? "1" : "0"); } catch (_) {}
       applyTheme();
     });
+
+    // Helper para checkboxes de ayudantes en el formulario
+    function getSelectedHelpersFromForm() {
+      return Array.from(helpersCheckGrid.querySelectorAll("input[type='checkbox']:checked"))
+        .map(cb => Number(cb.value))
+        .filter(i => Number.isInteger(i) && i >= 0 && i < 4);
+    }
+
+    function renderHelperCheckboxes(selectedIndices = []) {
+      const selSet = new Set(Array.isArray(selectedIndices) ? selectedIndices.map(Number) : []);
+      helpersCheckGrid.innerHTML = helperNames.map((name, idx) => `
+        <label class="helper-check-item">
+          <input type="checkbox" value="${idx}" ${selSet.has(idx) ? "checked" : ""} />
+          <span>${esc(name)}</span>
+        </label>
+      `).join("");
+      helpersCheckGrid.querySelectorAll("input[type='checkbox']").forEach(cb => {
+        cb.addEventListener("change", updateTotalPreview);
+      });
+    }
+    renderHelperCheckboxes([]);
+
+    // Configurar nombres de los 4 ayudantes (guardado en Firestore)
+    btnConfigHelpers.addEventListener("click", () => {
+      const willOpen = helpersConfigPanel.classList.contains("hidden");
+      if (willOpen) {
+        for (let i = 0; i < 4; i++) {
+          document.getElementById(`cfg-helper-${i}`).value = helperNames[i] || `Ayudante ${i + 1}`;
+        }
+      }
+      helpersConfigPanel.classList.toggle("hidden", !willOpen);
+    });
+    document.getElementById("btn-cancel-helpers").addEventListener("click", () => {
+      helpersConfigPanel.classList.add("hidden");
+    });
+    document.getElementById("btn-save-helpers").addEventListener("click", async () => {
+      const newNames = [0, 1, 2, 3].map(i => {
+        const val = document.getElementById(`cfg-helper-${i}`).value.trim();
+        return val || `Ayudante ${i + 1}`;
+      });
+      try {
+        await setDoc(configDocRef, { nombres: newNames }, { merge: true });
+        helperNames = newNames;
+        const currentSelected = getSelectedHelpersFromForm();
+        renderHelperCheckboxes(currentSelected);
+        helpersConfigPanel.classList.add("hidden");
+        render();
+        showToast("Nombres de ayudantes guardados");
+      } catch (err) {
+        showToast("Error al guardar ayudantes: " + err.message, "error");
+      }
+    });
+
+    // Semana actual (Lunes a Domingo) en formato YYYY-MM-DD
+    function getCurrentWeekBounds() {
+      const now = new Date();
+      const local = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const day = local.getDay(); // 0=Dom, 1=Lun, ...
+      const diffToMonday = day === 0 ? -6 : 1 - day;
+      const monday = new Date(local);
+      monday.setDate(local.getDate() + diffToMonday);
+      const sunday = new Date(monday);
+      sunday.setDate(monday.getDate() + 6);
+      const toISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      return { start: toISO(monday), end: toISO(sunday) };
+    }
 
     // Alternar formulario simplificado para "Visita agendada"
     function syncVisitModeUI() {
@@ -1102,9 +1311,18 @@
     sanitizeIntegerInput(senaEl);
 
     function updateTotalPreview() {
-      const total = safeNumber(manoObraEl.value) + safeNumber(materialesEl.value);
+      const mo = safeNumber(manoObraEl.value);
+      const mat = safeNumber(materialesEl.value);
+      const total = mo + mat;
       const sena = safeNumber(senaEl.value);
+      const selected = getSelectedHelpersFromForm();
+      const comisionPorAyudante = Math.round(mo * HELPER_RATE);
+      const totalComisionAyudantes = comisionPorAyudante * selected.length;
+      const gananciaNeta = Math.max(0, mo - totalComisionAyudantes);
+
       totalPreviewEl.textContent = money(total);
+      ayudantesPreviewEl.textContent = `${money(totalComisionAyudantes)} (${selected.length}×${money(comisionPorAyudante)})`;
+      gananciaPreviewEl.textContent = money(gananciaNeta);
       saldoPreviewEl.textContent = money(Math.max(0, total - sena));
     }
 
@@ -1162,6 +1380,7 @@
         authScreen.classList.add("hidden");
         appEl.classList.remove("hidden");
         if (!unsubscribe) listenJobs();
+        if (!unsubscribeConfig) listenConfig();
       } else if (user) {
         signOut(auth);
         authError.textContent = "Cuenta no autorizada (" + (user.email || "") + ").";
@@ -1170,8 +1389,20 @@
         authScreen.classList.remove("hidden");
         appEl.classList.add("hidden");
         if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+        if (unsubscribeConfig) { unsubscribeConfig(); unsubscribeConfig = null; }
       }
     });
+
+    function listenConfig() {
+      unsubscribeConfig = onSnapshot(configDocRef, (snap) => {
+        if (snap.exists() && Array.isArray(snap.data().nombres) && snap.data().nombres.length === 4) {
+          helperNames = snap.data().nombres.map((n, i) => String(n || "").trim() || `Ayudante ${i + 1}`);
+          const currentSelected = getSelectedHelpersFromForm();
+          renderHelperCheckboxes(currentSelected);
+          render();
+        }
+      }, () => {});
+    }
 
     function listenJobs() {
       unsubscribe = onSnapshot(jobsCol, (snap) => {
@@ -1185,6 +1416,7 @@
     }
 
     function openForm(job = null, cloneForClient = false, quickVisit = false) {
+      let selectedHelpers = [];
       if (quickVisit) {
         document.getElementById("form-title").textContent = "Agendar visita rápida";
         document.getElementById("job-id").value = "";
@@ -1254,8 +1486,10 @@
         document.getElementById("materiales_desc").value = job ? (job.materiales_desc || "") : "";
         document.getElementById("trabajo").value = job ? (job.trabajo || "") : "";
         currentFotos = job ? getJobFotos(job) : [];
+        selectedHelpers = job && Array.isArray(job.ayudantes) ? job.ayudantes : [];
       }
 
+      renderHelperCheckboxes(selectedHelpers);
       syncVisitModeUI();
       renderFormPhotos();
       updateTotalPreview();
@@ -1268,6 +1502,7 @@
       document.getElementById("job-id").value = "";
       document.getElementById("numero_presupuesto").value = "";
       currentFotos = [];
+      renderHelperCheckboxes([]);
       renderFormPhotos();
       updateTotalPreview();
       syncVisitModeUI();
@@ -1311,7 +1546,12 @@
       const mano_obra = isVisit ? 0 : safeNumber(manoObraEl.value);
       const materiales = isVisit ? 0 : safeNumber(materialesEl.value);
       const sena = isVisit ? 0 : safeNumber(senaEl.value);
+      const ayudantes = isVisit ? [] : getSelectedHelpersFromForm();
+      const comision_por_ayudante = Math.round(mano_obra * HELPER_RATE);
+      const total_ayudantes = comision_por_ayudante * ayudantes.length;
+      const ganancia_neta = Math.max(0, mano_obra - total_ayudantes);
       const total = mano_obra + materiales;
+
       const data = {
         cliente,
         telefono: document.getElementById("telefono").value.trim(),
@@ -1328,6 +1568,10 @@
         mano_obra,
         materiales,
         materiales_desc: isVisit ? "" : document.getElementById("materiales_desc").value.trim(),
+        ayudantes,
+        comision_por_ayudante,
+        total_ayudantes,
+        ganancia_neta,
         sena,
         total,
         saldo: Math.max(0, total - sena),
@@ -1357,7 +1601,7 @@
       }
     });
 
-    // PDF para el cliente: con "Locos de la refrigeración" y sin N.° interno
+    // PDF para el cliente: con "Locos de la refrigeración" y sin N.° interno ni datos de ayudantes
     function openPdfPreview(j) {
       const mo = safeNumber(j.mano_obra);
       const mat = safeNumber(j.materiales);
@@ -1474,6 +1718,7 @@
       const subStatus = filterSubStatus.value;
       const today = todayISO();
       const currentMonth = today.slice(0, 7);
+      const week = getCurrentWeekBounds();
 
       const todayJobs = jobs
         .filter(j => j.fecha === today && statusKey(j.estado) !== "Finalizado")
@@ -1490,9 +1735,20 @@
       document.getElementById("count-active").textContent = activeJobs.length;
       document.getElementById("count-done").textContent = doneJobs.length;
 
-      const facturadoMes = jobs
-        .filter(j => String(j.fecha || "").startsWith(currentMonth))
-        .reduce((acc, j) => acc + safeNumber(j.total || (safeNumber(j.mano_obra) + safeNumber(j.materiales))), 0);
+      // Facturación mensual: ganancia neta SIN repuestos y descontando 15% por ayudante
+      let facturadoBrutoMes = 0;
+      let gananciaNetaMes = 0;
+      jobs.forEach(j => {
+        if (String(j.fecha || "").startsWith(currentMonth)) {
+          const mo = safeNumber(j.mano_obra);
+          const mat = safeNumber(j.materiales);
+          const tot = safeNumber(j.total || (mo + mat));
+          const ayuList = Array.isArray(j.ayudantes) ? j.ayudantes : [];
+          const comisionTotal = ayuList.length * Math.round(mo * HELPER_RATE);
+          facturadoBrutoMes += tot;
+          gananciaNetaMes += Math.max(0, mo - comisionTotal);
+        }
+      });
 
       const pendienteCobro = jobs.reduce((acc, j) => {
         const tot = safeNumber(j.total || (safeNumber(j.mano_obra) + safeNumber(j.materiales)));
@@ -1500,8 +1756,32 @@
         return acc + Math.max(0, tot - sena);
       }, 0);
 
-      document.getElementById("fin-month").textContent = money(facturadoMes);
+      document.getElementById("fin-profit").textContent = money(gananciaNetaMes);
+      document.getElementById("fin-month").textContent = money(facturadoBrutoMes);
       document.getElementById("fin-pending").textContent = money(pendienteCobro);
+
+      // Ganancia semanal de cada uno de los 4 ayudantes (Lunes a Domingo)
+      const weeklyTotals = [0, 0, 0, 0];
+      jobs.forEach(j => {
+        const f = String(j.fecha || "");
+        if (f >= week.start && f <= week.end) {
+          const mo = safeNumber(j.mano_obra);
+          const perHelper = Math.round(mo * HELPER_RATE);
+          const ayuList = Array.isArray(j.ayudantes) ? j.ayudantes : [];
+          ayuList.forEach(idx => {
+            const i = Number(idx);
+            if (Number.isInteger(i) && i >= 0 && i < 4) weeklyTotals[i] += perHelper;
+          });
+        }
+      });
+
+      weekRangeLabel.textContent = `${formatDateAR(week.start)} al ${formatDateAR(week.end)}`;
+      helpersWeeklyGrid.innerHTML = helperNames.map((name, idx) => `
+        <div class="helper-week-card">
+          <div class="hw-name">${esc(name)}</div>
+          <div class="hw-val">${money(weeklyTotals[idx])}</div>
+        </div>
+      `).join("");
 
       const baseList = activeTab === "today" ? todayJobs : (activeTab === "done" ? doneJobs : activeJobs);
       const filtered = baseList.filter(j => {
@@ -1524,10 +1804,14 @@
       jobsList.innerHTML = filtered.map(j => {
         const sk = statusKey(j.estado);
         const num = formatPresupuestoNum(j);
-        const total = safeNumber(j.total || (safeNumber(j.mano_obra) + safeNumber(j.materiales)));
+        const mo = safeNumber(j.mano_obra);
+        const total = safeNumber(j.total || (mo + safeNumber(j.materiales)));
         const sena = safeNumber(j.sena);
         const saldo = Math.max(0, total - sena);
         const garantia = safeNumber(j.garantia_dias);
+        const ayuList = Array.isArray(j.ayudantes) ? j.ayudantes.map(Number).filter(i => i >= 0 && i < 4) : [];
+        const ayuNames = ayuList.map(i => helperNames[i] || `Ayudante ${i + 1}`);
+        const comisionEach = Math.round(mo * HELPER_RATE);
         const wa = formatWaLink(j.telefono);
         const maps = formatMapsLink(j.direccion, j.zona);
         const fotos = getJobFotos(j);
@@ -1559,6 +1843,7 @@
                 ${total > 0 && saldo > 0 ? `<span class="badge badge-debt">Saldo ${money(saldo)} (de ${money(total)})</span>` : ""}
                 ${garantia > 0 ? `<span class="badge badge-warranty">Garantía ${garantia}d</span>` : ""}
                 ${j.refrigerante ? `<span class="badge badge-ref">${esc(j.refrigerante)}</span>` : ""}
+                ${ayuNames.length ? `<span class="badge badge-helper">Ayudantes: ${esc(ayuNames.join(", "))} (${money(comisionEach)} c/u)</span>` : ""}
               </div>
               <div class="job-details">
                 ${j.direccion ? `<div><strong>Ubicación:</strong> ${esc(j.direccion)}${j.zona ? ` (${esc(j.zona)})` : ""}</div>` : ""}
@@ -1673,14 +1958,20 @@
     document.getElementById("btn-export").addEventListener("click", () => {
       try {
         if (!jobs.length) return showToast("No hay datos para exportar", "error");
-        const headers = ["N.° Interno", "Fecha", "Hora", "Barrio/Zona", "Cliente", "Teléfono", "Dirección", "Área", "Equipo", "Refrigerante", "Estado", "Garantía (días)", "Próx. revisión", "Mano de obra", "Materiales ($)", "Detalle materiales", "Total", "Seña", "Saldo", "Detalle"];
+        const headers = ["N.° Interno", "Fecha", "Hora", "Barrio/Zona", "Cliente", "Teléfono", "Dirección", "Área", "Equipo", "Refrigerante", "Estado", "Garantía (días)", "Próx. revisión", "Mano de obra", "Ayudantes", "Comisión ayudantes (15% c/u)", "Ganancia neta", "Materiales ($)", "Detalle materiales", "Total cliente", "Seña", "Saldo", "Detalle"];
         const rows = jobs.map(j => {
-          const tot = safeNumber(j.total || (safeNumber(j.mano_obra) + safeNumber(j.materiales)));
+          const mo = safeNumber(j.mano_obra);
+          const mat = safeNumber(j.materiales);
+          const tot = safeNumber(j.total || (mo + mat));
           const sena = safeNumber(j.sena);
+          const ayuList = Array.isArray(j.ayudantes) ? j.ayudantes.map(Number).filter(i => i >= 0 && i < 4) : [];
+          const ayuNames = ayuList.map(i => helperNames[i] || `Ayudante ${i + 1}`).join(" / ");
+          const comisionTotal = ayuList.length * Math.round(mo * HELPER_RATE);
+          const ganancia = Math.max(0, mo - comisionTotal);
           return [
             formatPresupuestoNum(j), j.fecha, j.hora || "", j.zona || "", j.cliente, j.telefono, j.direccion, j.area || "", j.equipo,
             j.refrigerante || "", j.estado, safeNumber(j.garantia_dias), j.proxima_revision || "",
-            safeNumber(j.mano_obra), safeNumber(j.materiales), j.materiales_desc || "", tot, sena, Math.max(0, tot - sena), j.trabajo
+            mo, ayuNames, comisionTotal, ganancia, mat, j.materiales_desc || "", tot, sena, Math.max(0, tot - sena), j.trabajo
           ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",");
         });
         const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
